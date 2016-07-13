@@ -19,7 +19,7 @@
  * Copyright 2016 Fairphone B.V.
  */
 
-package com.fairphone.hiccup;
+package com.fairphone.hiccup_app;
 
 import android.content.Context;
 

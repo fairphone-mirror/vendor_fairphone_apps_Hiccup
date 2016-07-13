@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.fairphone.hiccup">
+    package="com.fairphone.hiccup_app">
 
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.DEVICE_POWER" />
@@ -15,7 +15,9 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
-        <activity android:name=".HiccupMainActivity">
+        <uses-library android:name="com.fairphone.hiccup" />
+
+        <activity android:name="com.fairphone.hiccup_app.HiccupMainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -23,7 +25,7 @@
         </activity>
 
         <receiver
-            android:name=".HiccupReceiver"
+            android:name="com.fairphone.hiccup_app.HiccupReceiver"
             android:enabled="true"
             android:exported="true"
             android:permission="android.permission.RECEIVE_BOOT_COMPLETED">
@@ -37,7 +39,7 @@
         </receiver>
 
         <service
-            android:name=".HiccupService"
+            android:name="com.fairphone.hiccup_app.HiccupService"
             android:exported="false"></service>
     </application>
 

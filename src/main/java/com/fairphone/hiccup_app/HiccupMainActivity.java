@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.fairphone.hiccup;
+package com.fairphone.hiccup_app;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -22,7 +22,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.Bundle;
 import android.support.v4.content.LocalBroadcastManager;
-import android.support.v7.app.AppCompatActivity;
+import android.support.v7.app.ActionBarActivity;
 import android.text.Editable;
 import android.text.Html;
 import android.text.TextWatcher;
@@ -33,7 +33,10 @@ import android.widget.EditText;
 import android.widget.Switch;
 import android.widget.TextView;
 
-public class HiccupMainActivity extends AppCompatActivity implements CompoundButton.OnCheckedChangeListener, View.OnClickListener, TextWatcher {
+import com.fairphone.hiccup.HiccupdService;
+import com.fairphone.hiccup_app.R;
+
+public class HiccupMainActivity extends ActionBarActivity implements CompoundButton.OnCheckedChangeListener, View.OnClickListener, TextWatcher {
 
     private BroadcastReceiver mReceiver;
     private Switch mEnableLoggingSwitch;

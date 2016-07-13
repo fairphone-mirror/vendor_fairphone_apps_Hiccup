@@ -5,4 +5,12 @@
     <string name="CRASH_REPORTING_ENABLED">crash_reporting_enabled</string>
     <string name="LOGGING_ENABLED">logging_enabled</string>
     <string name="AUXDATA">aux_data</string>
+    <string name="upload_now">Upload Now!</string>
+    <string name="simulate_crash">Simulate Crash!</string>
+    <string name="send_stability_information">Send Stability Information</string>
+    <string name="sending_stability_information_helps_the_fairphone_software_team_to_improve_the_stability_of_the_phone_this_will_information_will_only_include_information_on_crash_occurrence">Sending stability information helps the Fairphone Software team to improve the stability of the phone. This will information will only include information on crash occurrence.</string>
+    <string name="include_logfiles">Include Logfiles</string>
+    <string name="including_logfiles_in_the_crashreport_makes_it_easier_for_the_fairphone_team_to_assess_the_reason_for_crashes">Including Logfiles in the Crashreport makes it easier for the Fairphone team to assess the reason for crashes.</string>
+    <string name="extra_information">Extra Information</string>
+    <string name="device_information">Device Information:</string>
 </resources>

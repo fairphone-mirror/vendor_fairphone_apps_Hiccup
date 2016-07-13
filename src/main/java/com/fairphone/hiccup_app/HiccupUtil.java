@@ -14,13 +14,16 @@
  * limitations under the License.
  */
 
-package com.fairphone.hiccup;
+package com.fairphone.hiccup_app;
 
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.util.Log;
+
+import com.fairphone.hiccup.HiccupdService;
+import com.fairphone.hiccup_app.R;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -177,11 +180,13 @@ class HiccupUtil {
         MultipartBody.Builder builder = new MultipartBody.Builder();
         builder.setType(MultipartBody.FORM);
 
-        if (crashReport.getLogFilesPath().equals("")) {
+        if (!"".equals(crashReport.getLogFilesPath())) {
             File file = new File(crashReport.getLogFilesPath());
             LOG("Uploading: " + crashReport.getLogFilesPath());
             builder.addFormDataPart("crashreport", file.getName(),
                     RequestBody.create(MediaType.parse("application/zip"), file));
+        } else {
+            LOG("No logs to upload...");
         }
 
         builder.addFormDataPart("uuid", uuid);

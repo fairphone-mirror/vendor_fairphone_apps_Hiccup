@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.fairphone.hiccup;
+package com.fairphone.hiccup_app;
 
 import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;

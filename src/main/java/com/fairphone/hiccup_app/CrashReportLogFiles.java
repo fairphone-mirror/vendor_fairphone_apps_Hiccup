@@ -14,11 +14,14 @@
  * limitations under the License.
  */
 
-package com.fairphone.hiccup;
+package com.fairphone.hiccup_app;
 
 import android.content.Context;
 import android.system.ErrnoException;
 import android.system.Os;
+
+import com.fairphone.hiccup.HiccupdService;
+import com.fairphone.hiccup.LogFile;
 
 import java.io.BufferedOutputStream;
 import java.io.File;

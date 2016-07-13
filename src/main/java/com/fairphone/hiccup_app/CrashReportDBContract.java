@@ -15,7 +15,7 @@
  */
 
 
-package com.fairphone.hiccup;
+package com.fairphone.hiccup_app;
 
 import android.provider.BaseColumns;
 

@@ -7,7 +7,7 @@
     android:paddingLeft="@dimen/activity_horizontal_margin"
     android:paddingRight="@dimen/activity_horizontal_margin"
     android:paddingTop="@dimen/activity_vertical_margin"
-    tools:context=".HiccupMainActivity">
+    tools:context="com.fairphone.hiccup_app.HiccupMainActivity">
 
     <Button
         android:id="@+id/uploadButton"
@@ -16,7 +16,7 @@
         android:layout_alignParentBottom="true"
         android:layout_alignParentEnd="true"
         android:elevation="0dp"
-        android:text="Upload Now!" />
+        android:text="@string/upload_now" />
 
     <Button
         android:id="@+id/getLogsButton"
@@ -25,7 +25,7 @@
         android:layout_alignParentBottom="true"
         android:layout_alignParentStart="true"
         android:elevation="0dp"
-        android:text="Simulate Crash!" />
+        android:text="@string/simulate_crash" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -51,7 +51,7 @@
                 android:layout_height="wrap_content"
                 android:layout_alignBottom="@+id/sendCrashReportSwitch"
                 android:layout_marginEnd="9dp"
-                android:text="Send Stability Information"
+                android:text="@string/send_stability_information"
                 android:textAllCaps="false"
                 android:textAppearance="@android:style/TextAppearance.Material.Menu" />
 
@@ -60,7 +60,7 @@
                 android:layout_height="wrap_content"
                 android:layout_alignParentStart="true"
                 android:layout_below="@+id/sendCrashReportSwitch"
-                android:text="Sending stability information helps the Fairphone Software team to improve the stability of the phone. This will information will only include information on crash occurrence." />
+                android:text="@string/sending_stability_information_helps_the_fairphone_software_team_to_improve_the_stability_of_the_phone_this_will_information_will_only_include_information_on_crash_occurrence" />
         </RelativeLayout>
 
         <RelativeLayout
@@ -80,7 +80,7 @@
                 android:layout_alignBaseline="@+id/enableLoggingSwitch"
                 android:layout_alignBottom="@+id/enableLoggingSwitch"
                 android:layout_alignParentStart="true"
-                android:text="Include Logfiles"
+                android:text="@string/include_logfiles"
                 android:textAppearance="@android:style/TextAppearance.Material.Menu" />
 
             <TextView
@@ -88,7 +88,7 @@
                 android:layout_height="wrap_content"
                 android:layout_alignParentStart="true"
                 android:layout_below="@+id/textView5"
-                android:text="Including Logfiles in the Crashreport makes it easier for the Fairphone team to assess the reason for crashes." />
+                android:text="@string/including_logfiles_in_the_crashreport_makes_it_easier_for_the_fairphone_team_to_assess_the_reason_for_crashes" />
 
         </RelativeLayout>
 
@@ -106,7 +106,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="11dp"
-                    android:text="Extra Information"
+                    android:text="@string/extra_information"
                     android:textAppearance="@android:style/TextAppearance.Material.Menu" />
 
                 <EditText
@@ -132,14 +132,13 @@
                 android:layout_marginBottom="10dp"
                 android:layout_marginTop="20dp"
                 android:elevation="16dp"
-                android:text="Device Information:"
+                android:text="@string/device_information"
                 android:textAppearance="@android:style/TextAppearance.Material" />
 
             <TextView
                 android:id="@+id/dev_info_textview"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="TextView" />
+                android:layout_height="wrap_content" />
         </LinearLayout>
 
     </LinearLayout>

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.fairphone.hiccup;
+package com.fairphone.hiccup_app;
 
 import android.app.IntentService;
 import android.app.NotificationManager;
@@ -23,6 +23,7 @@ import android.content.SharedPreferences;
 import android.os.SystemClock;
 import android.support.v4.app.NotificationCompat;
 
+import com.fairphone.hiccup_app.R;
 
 
 public class HiccupService extends IntentService implements HiccupUtil.CrashReportUploadCallback {
