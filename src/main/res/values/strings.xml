@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Hiccup</string>
+    <string name="PREF_NAME">com.fairphone.com.shared_preferences</string>
+    <string name="WAS_PROPERLY_SHUTDOWN">shutdown_OK</string>
+    <string name="CRASH_REPORTING_ENABLED">crash_reporting_enabled</string>
+    <string name="LOGGING_ENABLED">logging_enabled</string>
+    <string name="AUXDATA">aux_data</string>
+</resources>

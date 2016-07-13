@@ -1,0 +1,150 @@
+/**
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+ *
+ *  http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ *
+ * Copyright 2016 Fairphone B.V.
+ */
+
+package com.fairphone.hiccup;
+
+import android.content.Context;
+
+import java.util.Date;
+
+
+public class CrashReport {
+    private long id;
+
+    private String logfilesPath;
+    private String bootReason;
+    private String powerOnReason;
+    private String powerOffReason;
+    private String buildFingerPrint;
+    private String uptime;
+    private Date date;
+    private boolean alreadySent;
+    private String auxData;
+
+    public static CrashReport createCrashReport(Context ctx, boolean isFakeCrash) {
+        CrashReport ret = new CrashReport();
+        ret.buildFingerPrint = HiccupUtil.getBuildFingerPrint();
+
+        ret.bootReason = HiccupUtil.getBootReason();
+        if (isFakeCrash)
+            ret.bootReason = "FAKECRASH";
+
+        ret.powerOnReason = HiccupUtil.getPowerOnReason();
+        ret.powerOffReason = HiccupUtil.getPowerOffReason();
+
+        ret.date = new Date();
+        ret.alreadySent = false;
+        ret.setAuxData(HiccupUtil.getAuxData(ctx));
+        ret.setUptime(HiccupUtil.getUptime());
+        if (HiccupUtil.isLoggingEnabled(ctx)) {
+            CrashReportLogFiles logfiles = CrashReportLogFiles.createCrashReport(ctx);
+            ret.logfilesPath = logfiles.getCrashReportFile().getAbsolutePath();
+        } else {
+            ret.logfilesPath = "";
+        }
+        CrashReportDB db = new CrashReportDB(ctx);
+        return db.putCrashReport(ret);
+    }
+
+    public static void createCrashReport(Context ctx) {
+        createCrashReport(ctx, false);
+    }
+
+    public String getPowerOnReason() {
+        return powerOnReason;
+    }
+
+    public void setPowerOnReason(String powerOnReason) {
+        this.powerOnReason = powerOnReason;
+    }
+
+    public String getPowerOffReason() {
+        return powerOffReason;
+    }
+
+    public void setPowerOffReason(String powerOffReason) {
+        this.powerOffReason = powerOffReason;
+    }
+
+    public String getAuxData() {
+        return auxData;
+    }
+
+    public void setAuxData(String auxData) {
+        this.auxData = auxData;
+    }
+
+    public String getUptime() {
+        return uptime;
+    }
+
+    public void setUptime(String uptime) {
+        this.uptime = uptime;
+    }
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public String getLogFilesPath() {
+        return logfilesPath;
+    }
+
+    public void setLogfilesPath(String logfilesPath) {
+        this.logfilesPath = logfilesPath;
+    }
+
+    public String getBootReason() {
+        return bootReason;
+    }
+
+    public void setBootReason(String bootReason) {
+        this.bootReason = bootReason;
+    }
+
+    public String getBuildFingerPrint() {
+        return buildFingerPrint;
+    }
+
+    public void setBuildFingerPrint(String buildFingerPrint) {
+        this.buildFingerPrint = buildFingerPrint;
+    }
+
+    public Date getDate() {
+        return date;
+    }
+
+    public void setDate(Date date) {
+        this.date = date;
+    }
+
+    public boolean isAlreadySent() {
+        return alreadySent;
+    }
+
+    public void setAlreadySent(boolean alreadySent) {
+        this.alreadySent = alreadySent;
+    }
+}

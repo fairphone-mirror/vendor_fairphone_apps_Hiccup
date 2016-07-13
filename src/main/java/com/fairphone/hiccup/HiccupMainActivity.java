@@ -1,0 +1,186 @@
+/*
+ * Copyright (C) 2016 Fairphone B.V.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.fairphone.hiccup;
+
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.os.Bundle;
+import android.support.v4.content.LocalBroadcastManager;
+import android.support.v7.app.AppCompatActivity;
+import android.text.Editable;
+import android.text.Html;
+import android.text.TextWatcher;
+import android.view.View;
+import android.widget.Button;
+import android.widget.CompoundButton;
+import android.widget.EditText;
+import android.widget.Switch;
+import android.widget.TextView;
+
+public class HiccupMainActivity extends AppCompatActivity implements CompoundButton.OnCheckedChangeListener, View.OnClickListener, TextWatcher {
+
+    private BroadcastReceiver mReceiver;
+    private Switch mEnableLoggingSwitch;
+    private Button mUploadNowButton;
+    private int mFilesToUpload;
+    private Button mGetLogsButton;
+    private TextView mDevInfoTextField;
+    private Switch mEnableCrashReportSwitch;
+    private EditText mAuxEditText;
+    private CrashReportDB crashReportDB;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_hiccup_main);
+        crashReportDB = new CrashReportDB(this);
+
+        mEnableLoggingSwitch = (Switch) findViewById(R.id.enableLoggingSwitch);
+        mEnableLoggingSwitch.setOnCheckedChangeListener(this);
+        enableLoggingSwitchUpdate();
+
+        mEnableCrashReportSwitch = (Switch) findViewById(R.id.sendCrashReportSwitch);
+        mEnableCrashReportSwitch.setOnCheckedChangeListener(this);
+
+        mUploadNowButton = (Button) findViewById(R.id.uploadButton);
+        mUploadNowButton.setOnClickListener(this);
+
+        mGetLogsButton = (Button) findViewById(R.id.getLogsButton);
+        mGetLogsButton.setOnClickListener(this);
+
+        mDevInfoTextField = (TextView) findViewById(R.id.dev_info_textview);
+
+
+        mAuxEditText = (EditText) findViewById(R.id.auxEditText);
+        mAuxEditText.addTextChangedListener(this);
+
+        updateAll();
+
+    }
+
+    private void updateAll() {
+        devInfoTextFieldUpdate();
+        enableCrashReportSwitchUpdate();
+        enableLoggingSwitchUpdate();
+        auxEditTextUpdate();
+    }
+
+    private void auxEditTextUpdate() {
+        mAuxEditText.setText(HiccupUtil.getAuxData(this));
+    }
+
+    private void enableCrashReportSwitchUpdate() {
+        boolean isEnabled = HiccupUtil.isCrashReportingEnabled(this);
+        mEnableCrashReportSwitch.setChecked(isEnabled);
+    }
+
+    private void devInfoTextFieldUpdate() {
+        mDevInfoTextField.setText(Html.fromHtml("<b>UUID:</b>\t" + HiccupUtil.getUUID(this) + "<br>" +
+                "<b>Build-Fingerprint:</b>\t" + HiccupUtil.getBuildFingerPrint() + "<br>" +
+                "<b>Uploadable Crashreports:</b>\t" + crashReportDB.getNumNotUploadedCrashReports()));
+    }
+
+    private void enableLoggingSwitchUpdate() {
+        boolean isActive = HiccupUtil.isHiccupLogging();
+        mEnableLoggingSwitch.setChecked(isActive);
+    }
+
+    private void enableLoggingSwitchCheckedChanged(boolean isChecked) {
+        HiccupdService hiccupd = HiccupdService.getInstance();
+        HiccupUtil.setLoggingEnabled(this, isChecked);
+        if (isChecked)
+            hiccupd.startLogging();
+        else {
+            hiccupd.stopLogging();
+        }
+    }
+
+    @Override
+    public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+        if (buttonView == mEnableLoggingSwitch) {
+            enableLoggingSwitchCheckedChanged(isChecked);
+        } else if (buttonView == mEnableCrashReportSwitch) {
+            enableCrashReportSwitchChanged(isChecked);
+
+        }
+    }
+
+    private void enableCrashReportSwitchChanged(boolean isChecked) {
+        HiccupUtil.setCrashReportingEnabled(this, isChecked);
+        enableCrashReportSwitchUpdate();
+    }
+
+
+    @Override
+    public void onClick(View v) {
+        if (v == mUploadNowButton) {
+            onUploadButtonClick();
+        } else if (v == mGetLogsButton) {
+            onGetLogsButtonClick();
+        }
+
+    }
+
+    private void onGetLogsButtonClick() {
+        Intent pushIntent = new Intent(this, HiccupService.class);
+        pushIntent.setAction(HiccupService.ACTION_SIMULATE_CRASH);
+        startService(pushIntent);
+    }
+
+    private boolean onUploadButtonClick() {
+        Intent pushIntent = new Intent(this, HiccupService.class);
+        pushIntent.setAction(HiccupService.ACTION_CHECK_UPLOAD);
+        this.startService(pushIntent);
+        return true;
+    }
+
+    @Override
+    public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+    }
+
+    @Override
+    public void onTextChanged(CharSequence s, int start, int before, int count) {
+
+    }
+
+    @Override
+    public void afterTextChanged(Editable s) {
+        HiccupUtil.setAuxData(this, mAuxEditText.getText().toString());
+    }
+
+    protected void onStart() {
+        super.onStart();
+        mReceiver = new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context context, Intent intent) {
+                updateAll();
+            }
+        };
+        LocalBroadcastManager.getInstance(this).registerReceiver((mReceiver),
+                new IntentFilter(CrashReportDB.db_changed_action)
+        );
+    }
+
+    @Override
+    protected void onStop() {
+        LocalBroadcastManager.getInstance(this).unregisterReceiver(mReceiver);
+        super.onStop();
+    }
+
+}
