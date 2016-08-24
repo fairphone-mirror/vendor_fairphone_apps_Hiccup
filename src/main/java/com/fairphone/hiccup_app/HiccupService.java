@@ -23,8 +23,6 @@ import android.content.SharedPreferences;
 import android.os.SystemClock;
 import android.support.v4.app.NotificationCompat;
 
-import com.fairphone.hiccup_app.R;
-
 
 public class HiccupService extends IntentService implements HiccupUtil.CrashReportUploadCallback {
     static final String ACTION_REBOOT_COMPLETE = "com.fairphone.hiccup.action.REBOOT_COMPLETED";
@@ -63,7 +61,7 @@ public class HiccupService extends IntentService implements HiccupUtil.CrashRepo
     }
 
     private void simulate_crash() {
-        crashNotify();
+        showNewCrashReportNotification();
         CrashReport.createCrashReport(this, true);
         checkUpload();
     }
@@ -94,16 +92,7 @@ public class HiccupService extends IntentService implements HiccupUtil.CrashRepo
             mNotificationManager.cancel(mNotificationIDUpload);
             return;
         }
-
-        NotificationCompat.Builder mBuilder =
-                new NotificationCompat.Builder(this)
-                        .setSmallIcon(R.drawable.ic_hiccup_notification)
-                        .setContentTitle("Fairphone Hiccup")
-                        .setContentText("Uploading Crashreport...");
-        mBuilder.setAutoCancel(true);
-        mBuilder.setOngoing(true);
-        mNotificationManager.notify(mNotificationIDUpload, mBuilder.build());
-
+        showUploadNotification();
         CrashReport crashReport = crashReportDB.getCrashReport(ids[0]);
         HiccupUtil.uploadCrashReport(this, crashReport, this);
     }
@@ -124,19 +113,9 @@ public class HiccupService extends IntentService implements HiccupUtil.CrashRepo
     }
 
     private void registerCrash() {
-        crashNotify();
+        showNewCrashReportNotification();
         CrashReport.createCrashReport(this);
         checkUpload();
-    }
-
-    private void crashNotify() {
-        NotificationCompat.Builder mBuilder =
-                new NotificationCompat.Builder(this)
-                        .setSmallIcon(R.drawable.ic_hiccup_notification)
-                        .setContentTitle("Fairphone Hiccup")
-                        .setContentText("Crash Detected. Generated report.");
-        mBuilder.setAutoCancel(true);
-        mNotificationManager.notify(mNotificationIDReport, mBuilder.build());
     }
 
     private void handleShutdown() {
@@ -156,15 +135,48 @@ public class HiccupService extends IntentService implements HiccupUtil.CrashRepo
             pushIntent.setAction(HiccupService.ACTION_CHECK_UPLOAD);
             this.startService(pushIntent);
         } else {
-            NotificationCompat.Builder mBuilder =
-                    new NotificationCompat.Builder(this)
-                            .setSmallIcon(R.drawable.ic_hiccup_notification)
-                            .setContentTitle("Fairphone Hiccup")
-                            .setContentText("Could not upload Crashreport. Will retry later...");
-            mBuilder.setAutoCancel(true);
-            mBuilder.setOngoing(false);
-            mNotificationManager.notify(mNotificationIDUpload, mBuilder.build());
-
+            showUploadErrorNotification();
         }
+    }
+
+    private void showUploadNotification() {
+        if (!HiccupUtil.isNotificationEnabled(this)) {
+            return;
+        }
+        NotificationCompat.Builder mBuilder =
+                new NotificationCompat.Builder(this)
+                        .setSmallIcon(R.drawable.ic_hiccup_notification)
+                        .setContentTitle(getString(R.string.upload_crashreport_notification_title))
+                        .setContentText(getString(R.string.upload_crashreport_notification_text));
+        mBuilder.setAutoCancel(true);
+        mBuilder.setOngoing(true);
+        mNotificationManager.notify(mNotificationIDUpload, mBuilder.build());
+    }
+
+    private void showUploadErrorNotification() {
+        if (!HiccupUtil.isNotificationEnabled(this)) {
+            return;
+        }
+        NotificationCompat.Builder mBuilder =
+                new NotificationCompat.Builder(this)
+                        .setSmallIcon(R.drawable.ic_hiccup_notification)
+                        .setContentTitle(getString(R.string.upload_error_notification_title))
+                        .setContentText(getString(R.string.upload_error_notification_text));
+        mBuilder.setAutoCancel(true);
+        mBuilder.setOngoing(false);
+        mNotificationManager.notify(mNotificationIDUpload, mBuilder.build());
+    }
+
+    private void showNewCrashReportNotification() {
+        if (!HiccupUtil.isNotificationEnabled(this)) {
+            return;
+        }
+        NotificationCompat.Builder mBuilder =
+                new NotificationCompat.Builder(this)
+                        .setSmallIcon(R.drawable.ic_hiccup_notification)
+                        .setContentTitle(getString(R.string.crash_detected_notification_title))
+                        .setContentText(getString(R.string.crash_detected_notification_text));
+        mBuilder.setAutoCancel(true);
+        mNotificationManager.notify(mNotificationIDReport, mBuilder.build());
     }
 }

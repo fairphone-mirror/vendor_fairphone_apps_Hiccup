@@ -80,6 +80,18 @@ class HiccupUtil {
             editor.apply();
         }
     }
+    public static boolean isNotificationEnabled(Context ctx) {
+        SharedPreferences preferences = ctx.getSharedPreferences(ctx.getString(R.string.PREF_NAME), 0);
+        return preferences.getBoolean(ctx.getString(R.string.NOTIFICATION_ENABLED), false);
+    }
+
+    public static void setNotificationEnabled(Context ctx, boolean enabled) {
+        SharedPreferences preferences = ctx.getSharedPreferences(ctx.getString(R.string.PREF_NAME), 0);
+        SharedPreferences.Editor editor = preferences.edit();
+        editor.putBoolean(ctx.getString(R.string.NOTIFICATION_ENABLED), enabled);
+        editor.apply();
+    }
+
 
     public static boolean isCrashReportingEnabled(Context ctx) {
         SharedPreferences preferences = ctx.getSharedPreferences(ctx.getString(R.string.PREF_NAME), 0);
@@ -156,7 +168,7 @@ class HiccupUtil {
     static public boolean isHiccupLogging() {
         Process proc;
         try {
-            proc = Runtime.getRuntime().exec(new String[]{"/system/bin/getprop", "persist.fp.hiccup.active"});
+            proc = Runtime.getRuntime().exec(new String[]{"/system/bin/getprop", "persist.fp.hiccup.logging"});
             BufferedReader reader = new BufferedReader(new InputStreamReader(proc.getInputStream()));
             return reader.readLine().equals("1");
         } catch (IOException e) {
@@ -165,11 +177,29 @@ class HiccupUtil {
         }
     }
 
+    static private String getHiccupURL(Context ctx) {
+        String ret = "http://ag.fairphone.com:18902/crashreport/";
+        try {
+            Process proc = Runtime.getRuntime().exec(new String[]{"/system/bin/getprop", "persist.fp.hiccup.url"});
+            BufferedReader reader = new BufferedReader(new InputStreamReader(proc.getInputStream()));
+            String output = reader.readLine();
+            if (!output.isEmpty()) {
+                ret = output;
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return ret;
+    }
+
     static void uploadCrashReport(Context ctx, final CrashReport crashReport, final CrashReportUploadCallback cb) {
         URL upLoadServerUrl;
         String uuid = getUUID(ctx);
         try {
-            upLoadServerUrl = new URL("http://ag.fairphone.com:18902/crashreport/");
+            String urlString = getHiccupURL(ctx);
+
+            upLoadServerUrl = new URL(urlString);
+
         } catch (MalformedURLException e) {
             e.printStackTrace();
             return;
@@ -205,7 +235,6 @@ class HiccupUtil {
         httpClient.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(Call call, IOException e) {
-                //TODO delete crashreport if upload was successful...
                 HiccupUtil.LOG("Error uploading file (1)");
                 HiccupUtil.LOG(e.toString());
                 cb.onCrashReportUploadFinish(crashReport, false);
@@ -218,7 +247,6 @@ class HiccupUtil {
                     HiccupUtil.LOG("Error uploading File (2)");
                     cb.onCrashReportUploadFinish(crashReport, false);
                 } else {
-                    //TODO delete crashreport if upload was successful...
                     HiccupUtil.LOG("File Successfully uploaded");
                     cb.onCrashReportUploadFinish(crashReport, true);
                 }
@@ -243,5 +271,4 @@ class HiccupUtil {
     interface CrashReportUploadCallback {
         void onCrashReportUploadFinish(CrashReport crashReportLogFiles, boolean success);
     }
-
 }

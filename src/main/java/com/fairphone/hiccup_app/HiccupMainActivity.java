@@ -34,19 +34,18 @@ import android.widget.Switch;
 import android.widget.TextView;
 
 import com.fairphone.hiccup.HiccupdService;
-import com.fairphone.hiccup_app.R;
 
 public class HiccupMainActivity extends ActionBarActivity implements CompoundButton.OnCheckedChangeListener, View.OnClickListener, TextWatcher {
 
     private BroadcastReceiver mReceiver;
     private Switch mEnableLoggingSwitch;
     private Button mUploadNowButton;
-    private int mFilesToUpload;
-    private Button mGetLogsButton;
+    private Button mFakecrashButton;
     private TextView mDevInfoTextField;
     private Switch mEnableCrashReportSwitch;
     private EditText mAuxEditText;
     private CrashReportDB crashReportDB;
+    private Switch mEnableNotificationSwitch;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -56,19 +55,20 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
 
         mEnableLoggingSwitch = (Switch) findViewById(R.id.enableLoggingSwitch);
         mEnableLoggingSwitch.setOnCheckedChangeListener(this);
-        enableLoggingSwitchUpdate();
 
         mEnableCrashReportSwitch = (Switch) findViewById(R.id.sendCrashReportSwitch);
         mEnableCrashReportSwitch.setOnCheckedChangeListener(this);
 
+        mEnableNotificationSwitch = (Switch) findViewById(R.id.enableNotificationsSwitch);
+        mEnableNotificationSwitch.setOnCheckedChangeListener(this);
+
         mUploadNowButton = (Button) findViewById(R.id.uploadButton);
         mUploadNowButton.setOnClickListener(this);
 
-        mGetLogsButton = (Button) findViewById(R.id.getLogsButton);
-        mGetLogsButton.setOnClickListener(this);
+        mFakecrashButton = (Button) findViewById(R.id.fakecrashButton);
+        mFakecrashButton.setOnClickListener(this);
 
         mDevInfoTextField = (TextView) findViewById(R.id.dev_info_textview);
-
 
         mAuxEditText = (EditText) findViewById(R.id.auxEditText);
         mAuxEditText.addTextChangedListener(this);
@@ -81,6 +81,7 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
         devInfoTextFieldUpdate();
         enableCrashReportSwitchUpdate();
         enableLoggingSwitchUpdate();
+        enableNotificationSwitchUpdate();
         auxEditTextUpdate();
     }
 
@@ -104,6 +105,11 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
         mEnableLoggingSwitch.setChecked(isActive);
     }
 
+    private void enableNotificationSwitchUpdate() {
+        boolean isActive = HiccupUtil.isNotificationEnabled(this);
+        mEnableNotificationSwitch.setChecked(isActive);
+    }
+
     private void enableLoggingSwitchCheckedChanged(boolean isChecked) {
         HiccupdService hiccupd = HiccupdService.getInstance();
         HiccupUtil.setLoggingEnabled(this, isChecked);
@@ -114,13 +120,18 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
         }
     }
 
+    private void enableNotificationSwitchChanged(boolean isChecked) {
+        HiccupUtil.setNotificationEnabled(this, isChecked);
+    }
+
     @Override
     public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
         if (buttonView == mEnableLoggingSwitch) {
             enableLoggingSwitchCheckedChanged(isChecked);
         } else if (buttonView == mEnableCrashReportSwitch) {
             enableCrashReportSwitchChanged(isChecked);
-
+        } else if (buttonView == mEnableNotificationSwitch) {
+            enableNotificationSwitchChanged(isChecked);
         }
     }
 
@@ -134,7 +145,7 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
     public void onClick(View v) {
         if (v == mUploadNowButton) {
             onUploadButtonClick();
-        } else if (v == mGetLogsButton) {
+        } else if (v == mFakecrashButton) {
             onGetLogsButtonClick();
         }
 

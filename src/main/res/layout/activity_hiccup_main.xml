@@ -19,7 +19,7 @@
         android:text="@string/upload_now" />
 
     <Button
-        android:id="@+id/getLogsButton"
+        android:id="@+id/fakecrashButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
@@ -60,7 +60,7 @@
                 android:layout_height="wrap_content"
                 android:layout_alignParentStart="true"
                 android:layout_below="@+id/sendCrashReportSwitch"
-                android:text="@string/sending_stability_information_helps_the_fairphone_software_team_to_improve_the_stability_of_the_phone_this_will_information_will_only_include_information_on_crash_occurrence" />
+                android:text="@string/send_stability_information_description" />
         </RelativeLayout>
 
         <RelativeLayout
@@ -74,7 +74,7 @@
                 android:layout_alignParentEnd="true" />
 
             <TextView
-                android:id="@+id/textView5"
+                android:id="@+id/enableLoggingTextView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_alignBaseline="@+id/enableLoggingSwitch"
@@ -87,8 +87,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_alignParentStart="true"
-                android:layout_below="@+id/textView5"
-                android:text="@string/including_logfiles_in_the_crashreport_makes_it_easier_for_the_fairphone_team_to_assess_the_reason_for_crashes" />
+                android:layout_below="@+id/enableLoggingTextView"
+                android:text="@string/include_logfile_description" />
 
         </RelativeLayout>
 
@@ -117,8 +117,38 @@
                     android:inputType="textPersonName"
                     android:textAppearance="@android:style/TextAppearance.Material.Small" />
 
+
+
             </LinearLayout>
 
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <Switch
+                android:id="@+id/enableNotificationsSwitch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true" />
+
+            <TextView
+                android:id="@+id/enable_notifications_heading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignBaseline="@+id/enableNotificationsSwitch"
+                android:layout_alignBottom="@+id/enableNotificationsSwitch"
+                android:layout_alignParentStart="true"
+                android:text="@string/enable_notifications"
+                android:textAppearance="@android:style/TextAppearance.Material.Menu" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_below="@+id/enable_notifications_heading"
+                android:text="@string/enable_notifications_description" />
         </RelativeLayout>
 
         <LinearLayout

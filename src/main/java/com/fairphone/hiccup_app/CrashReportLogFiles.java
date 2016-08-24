@@ -58,6 +58,7 @@ public class CrashReportLogFiles {
      */
     static public CrashReportLogFiles createCrashReport(Context ctx) {
         List<LogFile> logFiles = getLogFiles();
+        if (logFiles.isEmpty()) return null;
         Date date = new Date();
         String basePath = ctx.getFilesDir().getAbsolutePath();
         new File(basePath + crashReportDirName).mkdirs();

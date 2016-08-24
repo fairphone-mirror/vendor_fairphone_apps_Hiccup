@@ -52,13 +52,14 @@ public class CrashReport {
 
         ret.date = new Date();
         ret.alreadySent = false;
+
         ret.setAuxData(HiccupUtil.getAuxData(ctx));
         ret.setUptime(HiccupUtil.getUptime());
+        ret.logfilesPath = "";
         if (HiccupUtil.isLoggingEnabled(ctx)) {
             CrashReportLogFiles logfiles = CrashReportLogFiles.createCrashReport(ctx);
-            ret.logfilesPath = logfiles.getCrashReportFile().getAbsolutePath();
-        } else {
-            ret.logfilesPath = "";
+            if (logfiles != null)
+                ret.logfilesPath = logfiles.getCrashReportFile().getAbsolutePath();
         }
         CrashReportDB db = new CrashReportDB(ctx);
         return db.putCrashReport(ret);
