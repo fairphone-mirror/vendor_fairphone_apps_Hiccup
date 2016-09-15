@@ -23,7 +23,6 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.support.v4.content.LocalBroadcastManager;
 
-
 class CrashReportDB {
 
     static final public String db_changed_action = "com.fairphone.hiccup.CRASHREPORT_DB_CHANGED";
@@ -63,6 +62,7 @@ class CrashReportDB {
         values.put(CrashReportDBContract.CrashReportEntry.COLUMN_NAME_AUX_DATA, report.getAuxData());
         values.put(CrashReportDBContract.CrashReportEntry.COLUMN_NAME_UPTIME, report.getUptime());
         values.put(CrashReportDBContract.CrashReportEntry.COLUMN_NAME_ALREADY_SENT, report.isAlreadySent());
+        values.put(CrashReportDBContract.CrashReportEntry.COLUMN_NAME_REPORT_TYPE, report.getReportType());
         long id;
         id = db.insert(CrashReportDBContract.CrashReportEntry.TABLE_NAME, null, values);
         report.setId(id);
@@ -86,6 +86,7 @@ class CrashReportDB {
                 CrashReportDBContract.CrashReportEntry.COLUMN_NAME_ALREADY_SENT,
                 CrashReportDBContract.CrashReportEntry.COLUMN_NAME_AUX_DATA,
                 CrashReportDBContract.CrashReportEntry.COLUMN_NAME_UPTIME,
+                CrashReportDBContract.CrashReportEntry.COLUMN_NAME_REPORT_TYPE,
         };
 
         String selection = CrashReportDBContract.CrashReportEntry._ID + " LIKE ?";
@@ -102,7 +103,7 @@ class CrashReportDB {
         CrashReport ret = new CrashReport();
         ret.setId(c.getLong(c.getColumnIndexOrThrow(CrashReportDBContract.CrashReportEntry._ID)));
         ret.setBootReason(c.getString(c.getColumnIndexOrThrow(CrashReportDBContract.CrashReportEntry.COLUMN_NAME_BOOTREASON)));
-        ret.setLogfilesPath(c.getString(c.getColumnIndexOrThrow(CrashReportDBContract.CrashReportEntry.COLUMN_NAME_LOGFILE_PATH)));
+        ret.setLogFilesPath(c.getString(c.getColumnIndexOrThrow(CrashReportDBContract.CrashReportEntry.COLUMN_NAME_LOGFILE_PATH)));
         ret.setDate(java.sql.Timestamp.valueOf(c.getString(c.getColumnIndexOrThrow(CrashReportDBContract.CrashReportEntry.COLUMN_NAME_DATE))));
         ret.setAlreadySent(Boolean.valueOf(c.getString(c.getColumnIndexOrThrow(CrashReportDBContract.CrashReportEntry.COLUMN_NAME_ALREADY_SENT))));
         ret.setBuildFingerPrint(c.getString(c.getColumnIndexOrThrow(CrashReportDBContract.CrashReportEntry.COLUMN_NAME_BUILDFINGERPRINT)));
@@ -110,6 +111,8 @@ class CrashReportDB {
         ret.setAuxData(c.getString(c.getColumnIndexOrThrow(CrashReportDBContract.CrashReportEntry.COLUMN_NAME_AUX_DATA)));
         ret.setPowerOnReason(c.getString(c.getColumnIndexOrThrow(CrashReportDBContract.CrashReportEntry.COLUMN_NAME_POWERONREASON)));
         ret.setPowerOffReason(c.getString(c.getColumnIndexOrThrow(CrashReportDBContract.CrashReportEntry.COLUMN_NAME_POWEROFFREASON)));
+        ret.setReportType(c.getString(c.getColumnIndexOrThrow(CrashReportDBContract.CrashReportEntry.COLUMN_NAME_REPORT_TYPE)));
+
 
         c.close();
         sendBroadcast();
@@ -120,7 +123,6 @@ class CrashReportDB {
 
     public CrashReport updateCrashReport(CrashReport report) {
         SQLiteDatabase db = crashReportHelper.getWritableDatabase();
-
 
         // Create a new map of values, where column names are the keys
         ContentValues values = new ContentValues();
@@ -133,6 +135,7 @@ class CrashReportDB {
         values.put(CrashReportDBContract.CrashReportEntry.COLUMN_NAME_ALREADY_SENT, report.isAlreadySent());
         values.put(CrashReportDBContract.CrashReportEntry.COLUMN_NAME_POWERONREASON, report.getPowerOnReason());
         values.put(CrashReportDBContract.CrashReportEntry.COLUMN_NAME_POWEROFFREASON, report.getPowerOffReason());
+        values.put(CrashReportDBContract.CrashReportEntry.COLUMN_NAME_REPORT_TYPE, report.getReportType());
 
         String selection = CrashReportDBContract.CrashReportEntry._ID + " LIKE ?";
         String[] selectionArgs = {String.valueOf(report.getId())};

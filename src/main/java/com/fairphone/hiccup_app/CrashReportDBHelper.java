@@ -22,7 +22,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 class CrashReportDBHelper extends SQLiteOpenHelper {
     // If you change the database schema, you must increment the database version.
-    private static final int DATABASE_VERSION = 2;
+    private static final int DATABASE_VERSION = 3;
     private static final String DATABASE_NAME = "crashreport.db";
     private static final String TEXT_TYPE = " TEXT";
     private static final String COMMA_SEP = ",";
@@ -37,6 +37,7 @@ class CrashReportDBHelper extends SQLiteOpenHelper {
                     CrashReportDBContract.CrashReportEntry.COLUMN_NAME_POWEROFFREASON + TEXT_TYPE + COMMA_SEP +
                     CrashReportDBContract.CrashReportEntry.COLUMN_NAME_DATE + " DATETIME " + COMMA_SEP +
                     CrashReportDBContract.CrashReportEntry.COLUMN_NAME_LOGFILE_PATH + TEXT_TYPE + COMMA_SEP +
+                    CrashReportDBContract.CrashReportEntry.COLUMN_NAME_REPORT_TYPE + TEXT_TYPE + COMMA_SEP +
                     CrashReportDBContract.CrashReportEntry.COLUMN_NAME_ALREADY_SENT + " BOOLEAN " +
                     " );";
     private static final String SQL_DELETE_ENTRIES =

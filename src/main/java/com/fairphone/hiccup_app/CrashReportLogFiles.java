@@ -31,6 +31,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.zip.ZipEntry;
@@ -39,7 +40,7 @@ import java.util.zip.ZipOutputStream;
 public class CrashReportLogFiles {
 
     private final static SimpleDateFormat dirNameDateFormat = new SimpleDateFormat("yyyy-MM-dd-HH:mm:ss");
-    static private final String crashReportDirName = "/crashreports/";
+    static private final String crashReportDirName = "/crashreport_logfiles/";
     private Date date;
     private String crashreportPath;
 
@@ -79,7 +80,7 @@ public class CrashReportLogFiles {
     }
 
     private static List<LogFile> getLogFiles() {
-        List<LogFile> logFiles = null;
+        List<LogFile> logFiles = new ArrayList<LogFile>();
         try {
             HiccupdService hiccupd = HiccupdService.getInstance();
             hiccupd.stopLogging();

@@ -38,25 +38,35 @@ public class CrashReport {
     private Date date;
     private boolean alreadySent;
     private String auxData;
+    private String reportType;
 
-    public static CrashReport createCrashReport(Context ctx, boolean isFakeCrash) {
+    public enum ReportType {
+        CRASH_REPORT,
+        FAKE_CRASH_REPORT,
+        PING_BACK_REPORT
+    }
+
+    public static CrashReport createCrashReport(Context ctx, ReportType type) {
         CrashReport ret = new CrashReport();
         ret.buildFingerPrint = HiccupUtil.getBuildFingerPrint();
 
-        ret.bootReason = HiccupUtil.getBootReason();
-        if (isFakeCrash)
-            ret.bootReason = "FAKECRASH";
+        switch (type) {
+            case CRASH_REPORT:      ret.reportType = "CRASH_REPORT"; break;
+            case FAKE_CRASH_REPORT: ret.reportType = "FAKE_CRASH_REPORT"; break;
+            case PING_BACK_REPORT:  ret.reportType = "PING_BACK_REPORT"; break;
+        }
 
+        ret.bootReason = HiccupUtil.getBootReason();
         ret.powerOnReason = HiccupUtil.getPowerOnReason();
         ret.powerOffReason = HiccupUtil.getPowerOffReason();
 
         ret.date = new Date();
         ret.alreadySent = false;
 
-        ret.setAuxData(HiccupUtil.getAuxData(ctx));
+        ret.setAuxData(HiccupPreferences.getAuxData(ctx));
         ret.setUptime(HiccupUtil.getUptime());
         ret.logfilesPath = "";
-        if (HiccupUtil.isLoggingEnabled(ctx)) {
+        if (HiccupPreferences.isLoggingEnabled(ctx)) {
             CrashReportLogFiles logfiles = CrashReportLogFiles.createCrashReport(ctx);
             if (logfiles != null)
                 ret.logfilesPath = logfiles.getCrashReportFile().getAbsolutePath();
@@ -66,7 +76,24 @@ public class CrashReport {
     }
 
     public static void createCrashReport(Context ctx) {
-        createCrashReport(ctx, false);
+        createCrashReport(ctx, ReportType.CRASH_REPORT);
+    }
+
+    public static void createFakeCrashReport(Context ctx) {
+        createCrashReport(ctx, ReportType.FAKE_CRASH_REPORT);
+    }
+
+    public static void createPingBackReport(Context ctx) {
+        createCrashReport(ctx, ReportType.FAKE_CRASH_REPORT);
+    }
+
+
+    public String getReportType() {
+        return reportType;
+    }
+
+    public void setReportType(String reportType) {
+        this.reportType = reportType;
     }
 
     public String getPowerOnReason() {
@@ -113,7 +140,7 @@ public class CrashReport {
         return logfilesPath;
     }
 
-    public void setLogfilesPath(String logfilesPath) {
+    public void setLogFilesPath(String logfilesPath) {
         this.logfilesPath = logfilesPath;
     }
 

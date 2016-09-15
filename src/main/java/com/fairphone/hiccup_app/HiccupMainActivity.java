@@ -86,16 +86,16 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
     }
 
     private void auxEditTextUpdate() {
-        mAuxEditText.setText(HiccupUtil.getAuxData(this));
+        mAuxEditText.setText(HiccupPreferences.getAuxData(this));
     }
 
     private void enableCrashReportSwitchUpdate() {
-        boolean isEnabled = HiccupUtil.isCrashReportingEnabled(this);
+        boolean isEnabled = HiccupPreferences.isCrashReportingEnabled(this);
         mEnableCrashReportSwitch.setChecked(isEnabled);
     }
 
     private void devInfoTextFieldUpdate() {
-        mDevInfoTextField.setText(Html.fromHtml("<b>UUID:</b>\t" + HiccupUtil.getUUID(this) + "<br>" +
+        mDevInfoTextField.setText(Html.fromHtml("<b>UUID:</b>\t" + HiccupPreferences.getUUID(this) + "<br>" +
                 "<b>Build-Fingerprint:</b>\t" + HiccupUtil.getBuildFingerPrint() + "<br>" +
                 "<b>Uploadable Crashreports:</b>\t" + crashReportDB.getNumNotUploadedCrashReports()));
     }
@@ -106,13 +106,13 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
     }
 
     private void enableNotificationSwitchUpdate() {
-        boolean isActive = HiccupUtil.isNotificationEnabled(this);
+        boolean isActive = HiccupPreferences.isNotificationEnabled(this);
         mEnableNotificationSwitch.setChecked(isActive);
     }
 
     private void enableLoggingSwitchCheckedChanged(boolean isChecked) {
         HiccupdService hiccupd = HiccupdService.getInstance();
-        HiccupUtil.setLoggingEnabled(this, isChecked);
+        HiccupPreferences.setLoggingEnabled(this, isChecked);
         if (isChecked)
             hiccupd.startLogging();
         else {
@@ -121,7 +121,7 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
     }
 
     private void enableNotificationSwitchChanged(boolean isChecked) {
-        HiccupUtil.setNotificationEnabled(this, isChecked);
+        HiccupPreferences.setNotificationEnabled(this, isChecked);
     }
 
     @Override
@@ -136,10 +136,9 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
     }
 
     private void enableCrashReportSwitchChanged(boolean isChecked) {
-        HiccupUtil.setCrashReportingEnabled(this, isChecked);
+        HiccupPreferences.setCrashReportingEnabled(this, isChecked);
         enableCrashReportSwitchUpdate();
     }
-
 
     @Override
     public void onClick(View v) {
@@ -148,12 +147,11 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
         } else if (v == mFakecrashButton) {
             onGetLogsButtonClick();
         }
-
     }
 
     private void onGetLogsButtonClick() {
         Intent pushIntent = new Intent(this, HiccupService.class);
-        pushIntent.setAction(HiccupService.ACTION_SIMULATE_CRASH);
+        pushIntent.setAction(HiccupService.ACTION_GENERATE_FAKE_CRASHREPORT);
         startService(pushIntent);
     }
 
@@ -175,7 +173,7 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
 
     @Override
     public void afterTextChanged(Editable s) {
-        HiccupUtil.setAuxData(this, mAuxEditText.getText().toString());
+        HiccupPreferences.setAuxData(this, mAuxEditText.getText().toString());
     }
 
     protected void onStart() {

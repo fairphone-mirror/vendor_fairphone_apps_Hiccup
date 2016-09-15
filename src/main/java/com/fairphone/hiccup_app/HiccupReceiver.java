@@ -31,20 +31,29 @@ public class HiccupReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
-        if (intent.getAction().equals(Intent.ACTION_BOOT_COMPLETED)) {
-            Intent pushIntent = new Intent(context, HiccupService.class);
-            pushIntent.setAction(HiccupService.ACTION_REBOOT_COMPLETE);
-            context.startService(pushIntent);
-        }
-        if (intent.getAction().equals(Intent.ACTION_SHUTDOWN)) {
-            Intent pushIntent = new Intent(context, HiccupService.class);
-            pushIntent.setAction(HiccupService.ACTION_SHUTDOWN);
-            context.startService(pushIntent);
-        }
+
         if (intent.getAction().equals("android.net.conn.CONNECTIVITY_CHANGE")) {
             Intent pushIntent = new Intent(context, HiccupService.class);
             pushIntent.setAction(HiccupService.ACTION_CHECK_UPLOAD);
             context.startService(pushIntent);
         }
+
+        /* Everything below here we only want to do if Hiccupd is running */
+        if (!HiccupUtil.isHiccupdRunning()) {
+            return;
+        }
+
+        if (intent.getAction().equals(Intent.ACTION_BOOT_COMPLETED)) {
+            Intent pushIntent = new Intent(context, HiccupService.class);
+            pushIntent.setAction(HiccupService.ACTION_REBOOT_COMPLETE);
+            context.startService(pushIntent);
+        }
+
+        if (intent.getAction().equals(Intent.ACTION_SHUTDOWN)) {
+            Intent pushIntent = new Intent(context, HiccupService.class);
+            pushIntent.setAction(HiccupService.ACTION_SHUTDOWN);
+            context.startService(pushIntent);
+        }
+
     }
 }

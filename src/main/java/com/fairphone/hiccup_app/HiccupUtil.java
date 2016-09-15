@@ -17,13 +17,13 @@
 package com.fairphone.hiccup_app;
 
 import android.content.Context;
-import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.util.Log;
 
 import com.fairphone.hiccup.HiccupdService;
-import com.fairphone.hiccup_app.R;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -31,7 +31,6 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.MalformedURLException;
 import java.net.URL;
-import java.util.UUID;
 
 import okhttp3.Call;
 import okhttp3.Callback;
@@ -71,51 +70,6 @@ class HiccupUtil {
         }
     }
 
-    private static void initIfNecessary(Context ctx) {
-        SharedPreferences preferences = ctx.getSharedPreferences(ctx.getString(R.string.PREF_NAME), 0);
-        SharedPreferences.Editor editor = preferences.edit();
-        if (preferences.getString("com.fairphone.hiccup.UUID", null) == null) {
-            editor.putString("com.fairphone.hiccup.UUID", UUID.randomUUID().toString());
-            editor.putBoolean(ctx.getString(R.string.WAS_PROPERLY_SHUTDOWN), true);
-            editor.apply();
-        }
-    }
-    public static boolean isNotificationEnabled(Context ctx) {
-        SharedPreferences preferences = ctx.getSharedPreferences(ctx.getString(R.string.PREF_NAME), 0);
-        return preferences.getBoolean(ctx.getString(R.string.NOTIFICATION_ENABLED), false);
-    }
-
-    public static void setNotificationEnabled(Context ctx, boolean enabled) {
-        SharedPreferences preferences = ctx.getSharedPreferences(ctx.getString(R.string.PREF_NAME), 0);
-        SharedPreferences.Editor editor = preferences.edit();
-        editor.putBoolean(ctx.getString(R.string.NOTIFICATION_ENABLED), enabled);
-        editor.apply();
-    }
-
-
-    public static boolean isCrashReportingEnabled(Context ctx) {
-        SharedPreferences preferences = ctx.getSharedPreferences(ctx.getString(R.string.PREF_NAME), 0);
-        return preferences.getBoolean(ctx.getString(R.string.CRASH_REPORTING_ENABLED), true);
-    }
-
-    public static void setCrashReportingEnabled(Context ctx, boolean enabled) {
-        SharedPreferences preferences = ctx.getSharedPreferences(ctx.getString(R.string.PREF_NAME), 0);
-        SharedPreferences.Editor editor = preferences.edit();
-        editor.putBoolean(ctx.getString(R.string.CRASH_REPORTING_ENABLED), enabled);
-        editor.apply();
-    }
-
-    public static boolean isLoggingEnabled(Context ctx) {
-        SharedPreferences preferences = ctx.getSharedPreferences(ctx.getString(R.string.PREF_NAME), 0);
-        return preferences.getBoolean(ctx.getString(R.string.LOGGING_ENABLED), false);
-    }
-
-    public static void setLoggingEnabled(Context ctx, boolean enabled) {
-        SharedPreferences preferences = ctx.getSharedPreferences(ctx.getString(R.string.PREF_NAME), 0);
-        SharedPreferences.Editor editor = preferences.edit();
-        editor.putBoolean(ctx.getString(R.string.LOGGING_ENABLED), enabled);
-        editor.apply();
-    }
 
     public static String getBootReason() {
         String ret = null;
@@ -127,6 +81,10 @@ class HiccupUtil {
             HiccupUtil.LOG("error talking to Hiccupd\n" + e.toString());
         }
         return ret;
+    }
+
+    public static boolean isHiccupdRunning() {
+        return HiccupdService.getInstance() != null;
     }
 
     public static String getPowerOnReason() {
@@ -151,18 +109,6 @@ class HiccupUtil {
             HiccupUtil.LOG("error talking to Hiccupd\n" + e.toString());
         }
         return ret;
-    }
-
-    public static String getAuxData(Context ctx) {
-        SharedPreferences preferences = ctx.getSharedPreferences(ctx.getString(R.string.PREF_NAME), 0);
-        return preferences.getString(ctx.getString(R.string.AUXDATA), "N/A");
-    }
-
-    public static void setAuxData(Context ctx, String newVal) {
-        SharedPreferences preferences = ctx.getSharedPreferences(ctx.getString(R.string.PREF_NAME), 0);
-        SharedPreferences.Editor editor = preferences.edit();
-        editor.putString(ctx.getString(R.string.AUXDATA), newVal);
-        editor.apply();
     }
 
     static public boolean isHiccupLogging() {
@@ -194,7 +140,7 @@ class HiccupUtil {
 
     static void uploadCrashReport(Context ctx, final CrashReport crashReport, final CrashReportUploadCallback cb) {
         URL upLoadServerUrl;
-        String uuid = getUUID(ctx);
+        String uuid = HiccupPreferences.getUUID(ctx);
         try {
             String urlString = getHiccupURL(ctx);
 
@@ -227,6 +173,8 @@ class HiccupUtil {
         builder.addFormDataPart("boot_reason", crashReport.getBootReason());
         builder.addFormDataPart("build_fingerprint", crashReport.getBuildFingerPrint());
         builder.addFormDataPart("date", new java.sql.Timestamp(crashReport.getDate().getTime()).toString());
+        builder.addFormDataPart("app_version", String.valueOf(getVersionCode(ctx)));
+        builder.addFormDataPart("report_type", crashReport.getReportType());
 
         MultipartBody body = builder.build();
 
@@ -255,12 +203,6 @@ class HiccupUtil {
         });
     }
 
-    static public String getUUID(Context ctx) {
-        initIfNecessary(ctx);
-        SharedPreferences preferences = ctx.getSharedPreferences(ctx.getString(R.string.PREF_NAME), 0);
-        return preferences.getString("com.fairphone.hiccup.UUID", "NO_UUID");
-    }
-
     static public boolean isConnectedToWifi(Context ctx) {
         ConnectivityManager connMgr = (ConnectivityManager)
                 ctx.getSystemService(Context.CONNECTIVITY_SERVICE);
@@ -270,5 +212,16 @@ class HiccupUtil {
 
     interface CrashReportUploadCallback {
         void onCrashReportUploadFinish(CrashReport crashReportLogFiles, boolean success);
+    }
+
+    static public int getVersionCode(Context ctx) {
+        PackageInfo pInfo = null;
+        try {
+            pInfo = ctx.getPackageManager().getPackageInfo(ctx.getPackageName(), 0);
+            return pInfo.versionCode;
+        } catch (PackageManager.NameNotFoundException e) {
+            e.printStackTrace();
+            return -1;
+        }
     }
 }
