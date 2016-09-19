@@ -65,6 +65,12 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
         mUploadNowButton = (Button) findViewById(R.id.uploadButton);
         mUploadNowButton.setOnClickListener(this);
 
+        if (crashReportDB.getNumNotUploadedCrashReports() == 0) {
+            mUploadNowButton.setEnabled(false);
+        } else {
+            mUploadNowButton.setEnabled(true);
+        }
+
         mFakecrashButton = (Button) findViewById(R.id.fakecrashButton);
         mFakecrashButton.setOnClickListener(this);
 
@@ -74,7 +80,6 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
         mAuxEditText.addTextChangedListener(this);
 
         updateAll();
-
     }
 
     private void updateAll() {
@@ -97,7 +102,7 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
     private void devInfoTextFieldUpdate() {
         mDevInfoTextField.setText(Html.fromHtml("<b>UUID:</b>\t" + HiccupPreferences.getUUID(this) + "<br>" +
                 "<b>Build-Fingerprint:</b>\t" + HiccupUtil.getBuildFingerPrint() + "<br>" +
-                "<b>Uploadable Crashreports:</b>\t" + crashReportDB.getNumNotUploadedCrashReports()));
+                "<b>Crashreports:</b>\t" + crashReportDB.getNumNotUploadedCrashReports() + " (new),  " + crashReportDB.getNumUploadedCrashReports() + "(uploaded)"));
     }
 
     private void enableLoggingSwitchUpdate() {

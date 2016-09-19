@@ -38,6 +38,5 @@ final class CrashReportDBContract {
         static final String COLUMN_NAME_ALREADY_SENT = "is_sent";
         static final String COLUMN_NAME_UPTIME = "uptime";
         static final String COLUMN_NAME_REPORT_TYPE = "report_type";
-
     }
 }

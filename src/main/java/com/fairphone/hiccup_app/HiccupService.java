@@ -166,7 +166,12 @@ public class HiccupService extends IntentService implements HiccupUtil.CrashRepo
         if (success) {
             crashReport.setAlreadySent(true);
             crashReportDB.updateCrashReport(crashReport);
+
+            if (crashReport.getReportType() == "PING_REPORT")
+                crashReportDB.deleteCrashReport(crashReport);
+
             Intent pushIntent = new Intent(this, HiccupService.class);
+
             pushIntent.setAction(HiccupService.ACTION_CHECK_UPLOAD);
             this.startService(pushIntent);
         } else {

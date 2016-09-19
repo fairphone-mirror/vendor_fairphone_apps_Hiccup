@@ -53,7 +53,7 @@ public class CrashReport {
         switch (type) {
             case CRASH_REPORT:      ret.reportType = "CRASH_REPORT"; break;
             case FAKE_CRASH_REPORT: ret.reportType = "FAKE_CRASH_REPORT"; break;
-            case PING_BACK_REPORT:  ret.reportType = "PING_BACK_REPORT"; break;
+            case PING_BACK_REPORT:  ret.reportType = "PING_REPORT"; break;
         }
 
         ret.bootReason = HiccupUtil.getBootReason();

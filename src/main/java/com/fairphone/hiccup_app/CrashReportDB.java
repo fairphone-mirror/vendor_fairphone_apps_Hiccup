@@ -92,8 +92,8 @@ class CrashReportDB {
         String selection = CrashReportDBContract.CrashReportEntry._ID + " LIKE ?";
         String[] selectionArgs = {String.valueOf(id)};
 
-
         Cursor c = db.query(CrashReportDBContract.CrashReportEntry.TABLE_NAME,
+
                 projection, selection, selectionArgs, null, null, null);
         if (c.getCount() != 1) {
             return null;
@@ -112,7 +112,6 @@ class CrashReportDB {
         ret.setPowerOnReason(c.getString(c.getColumnIndexOrThrow(CrashReportDBContract.CrashReportEntry.COLUMN_NAME_POWERONREASON)));
         ret.setPowerOffReason(c.getString(c.getColumnIndexOrThrow(CrashReportDBContract.CrashReportEntry.COLUMN_NAME_POWEROFFREASON)));
         ret.setReportType(c.getString(c.getColumnIndexOrThrow(CrashReportDBContract.CrashReportEntry.COLUMN_NAME_REPORT_TYPE)));
-
 
         c.close();
         sendBroadcast();
@@ -145,6 +144,15 @@ class CrashReportDB {
         db.close();
 
         return report;
+    }
+
+    public void deleteCrashReport(CrashReport report) {
+        SQLiteDatabase db = crashReportHelper.getWritableDatabase();
+        String selection = CrashReportDBContract.CrashReportEntry._ID + " LIKE ?";
+        String[] selectionArgs = {String.valueOf(report.getId())};
+        db.delete(CrashReportDBContract.CrashReportEntry.TABLE_NAME,selection, selectionArgs);
+        sendBroadcast();
+        db.close();
     }
 
 
@@ -182,9 +190,31 @@ class CrashReportDB {
         };
 
         // Define 'where' part of query.
-        String selection = CrashReportDBContract.CrashReportEntry.COLUMN_NAME_ALREADY_SENT + " LIKE ?";
+        String selection = CrashReportDBContract.CrashReportEntry.COLUMN_NAME_ALREADY_SENT + " LIKE ? AND "+ CrashReportDBContract.CrashReportEntry.COLUMN_NAME_REPORT_TYPE + "NOT LIKE ?";
         // Specify arguments in placeholder order.
-        String[] selectionArgs = {"0"};
+        String[] selectionArgs = {"0","PING_REPORT"};
+
+        Cursor c = db.query(CrashReportDBContract.CrashReportEntry.TABLE_NAME,
+                projection, selection, selectionArgs, null, null, null);
+
+        int ret = c.getCount();
+        c.close();
+        db.close();
+
+        return ret;
+    }
+
+    public int getNumUploadedCrashReports() {
+        SQLiteDatabase db = crashReportHelper.getWritableDatabase();
+
+        String[] projection = {
+                CrashReportDBContract.CrashReportEntry._ID,
+        };
+
+        // Define 'where' part of query.
+        String selection = CrashReportDBContract.CrashReportEntry.COLUMN_NAME_ALREADY_SENT + " LIKE ? AND "+ CrashReportDBContract.CrashReportEntry.COLUMN_NAME_REPORT_TYPE + "NOT LIKE ?";
+        // Specify arguments in placeholder order.
+        String[] selectionArgs = {"1", "PING_REPORT"};
 
         Cursor c = db.query(CrashReportDBContract.CrashReportEntry.TABLE_NAME,
                 projection, selection, selectionArgs, null, null, null);
