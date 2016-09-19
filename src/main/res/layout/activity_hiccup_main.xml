@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -9,27 +10,9 @@
     android:paddingTop="@dimen/activity_vertical_margin"
     tools:context="com.fairphone.hiccup_app.HiccupMainActivity">
 
-    <Button
-        android:id="@+id/uploadButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_alignParentEnd="true"
-        android:elevation="0dp"
-        android:text="@string/upload_now" />
-
-    <Button
-        android:id="@+id/fakecrashButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_alignParentStart="true"
-        android:elevation="0dp"
-        android:text="@string/simulate_crash" />
-
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:layout_alignParentStart="true"
         android:layout_alignParentTop="true"
         android:orientation="vertical">
@@ -67,12 +50,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <Switch
-                android:id="@+id/enableLoggingSwitch"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true" />
-
             <TextView
                 android:id="@+id/enableLoggingTextView"
                 android:layout_width="match_parent"
@@ -89,6 +66,15 @@
                 android:layout_alignParentStart="true"
                 android:layout_below="@+id/enableLoggingTextView"
                 android:text="@string/include_logfile_description" />
+
+            <Spinner
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/include_logfile_spinner"
+                android:layout_below="@+id/textView"
+                android:layout_alignParentStart="true"
+                android:layout_marginTop="79dp"
+                app:spinnerMode="dropdown" />
 
         </RelativeLayout>
 
@@ -153,7 +139,7 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:orientation="vertical">
 
             <TextView
@@ -169,7 +155,31 @@
                 android:id="@+id/dev_info_textview"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
+
         </LinearLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <Button
+                android:id="@+id/uploadButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentBottom="true"
+                android:layout_alignParentEnd="true"
+                android:elevation="0dp"
+                android:text="@string/upload_now" />
+
+            <Button
+                android:id="@+id/fakecrashButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentBottom="true"
+                android:layout_alignParentStart="true"
+                android:elevation="0dp"
+                android:text="@string/simulate_crash" />
+        </RelativeLayout>
 
     </LinearLayout>
 

@@ -17,6 +17,7 @@
 package com.fairphone.hiccup_app;
 
 import android.content.Context;
+import android.support.annotation.Nullable;
 import android.system.ErrnoException;
 import android.system.Os;
 
@@ -57,9 +58,14 @@ public class CrashReportLogFiles {
     /**
      * This generates a new Crashreport. It will create a new directory i
      */
-    static public CrashReportLogFiles createCrashReport(Context ctx) {
-        List<LogFile> logFiles = getLogFiles();
+    static public CrashReportLogFiles fetchCrashReportLogfiles(Context ctx, HiccupPreferences.IncludeLogfilesConfiguration conf) {
+        List<LogFile> logFiles = getLogFiles(conf);
         if (logFiles.isEmpty()) return null;
+        return createLogfilesArchive(ctx, logFiles);
+    }
+
+    @Nullable
+    private static CrashReportLogFiles createLogfilesArchive(Context ctx, List<LogFile> logFiles) {
         Date date = new Date();
         String basePath = ctx.getFilesDir().getAbsolutePath();
         new File(basePath + crashReportDirName).mkdirs();
@@ -79,26 +85,44 @@ public class CrashReportLogFiles {
         }
     }
 
-    private static List<LogFile> getLogFiles() {
-        List<LogFile> logFiles = new ArrayList<LogFile>();
+    private static List<LogFile> getLogFiles(HiccupPreferences.IncludeLogfilesConfiguration conf) {
+        List<LogFile> logFiles= null;
         try {
-            HiccupdService hiccupd = HiccupdService.getInstance();
-            hiccupd.stopLogging();
-            logFiles = hiccupd.getLogs();
-            hiccupd.cleanLogs();
-            hiccupd.startLogging();
+            switch (conf) {
+                case NONE:
+                    break;
+                case LAST_KMSG:
+                    logFiles = getLastKmesg();
+                    break;
+                case ALL:
+                    logFiles = getAllLogFiles();
+                    break;
+            }
         } catch (Exception e) {
             HiccupUtil.LOG("error talking to Hiccupd\n" + e.toString());
         }
         if (logFiles != null) {
             HiccupUtil.LOG("Received " + String.valueOf(logFiles.size()) + " Logfiles");
-            for (LogFile lf : logFiles) {
-                HiccupUtil.LOG(lf.getFileName() == null ? "is Null" : lf.getFileName());
-                HiccupUtil.LOG(lf.getFileDescriptor() == null ? "is Null" : lf.getFileDescriptor().toString());
-            }
         } else {
-            HiccupUtil.LOG("Empty list received... :(");
+            HiccupUtil.LOG("Empty list received...");
         }
+        return logFiles;
+    }
+
+    private static List<LogFile> getAllLogFiles() {
+        List<LogFile> logFiles = new ArrayList<LogFile>();
+        HiccupdService hiccupd = HiccupdService.getInstance();
+        hiccupd.stopLogging();
+        logFiles = hiccupd.getLogs();
+        hiccupd.cleanLogs();
+        hiccupd.startLogging();
+        return logFiles;
+    }
+
+    private static List<LogFile> getLastKmesg() {
+        List<LogFile> logFiles = new ArrayList<LogFile>();
+        HiccupdService hiccupd = HiccupdService.getInstance();
+        logFiles = hiccupd.getLastKmsg();
         return logFiles;
     }
 

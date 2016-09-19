@@ -190,7 +190,7 @@ class CrashReportDB {
         };
 
         // Define 'where' part of query.
-        String selection = CrashReportDBContract.CrashReportEntry.COLUMN_NAME_ALREADY_SENT + " LIKE ? AND "+ CrashReportDBContract.CrashReportEntry.COLUMN_NAME_REPORT_TYPE + "NOT LIKE ?";
+        String selection = CrashReportDBContract.CrashReportEntry.COLUMN_NAME_ALREADY_SENT + " LIKE ? AND "+ CrashReportDBContract.CrashReportEntry.COLUMN_NAME_REPORT_TYPE + " NOT LIKE ?";
         // Specify arguments in placeholder order.
         String[] selectionArgs = {"0","PING_REPORT"};
 
@@ -212,7 +212,7 @@ class CrashReportDB {
         };
 
         // Define 'where' part of query.
-        String selection = CrashReportDBContract.CrashReportEntry.COLUMN_NAME_ALREADY_SENT + " LIKE ? AND "+ CrashReportDBContract.CrashReportEntry.COLUMN_NAME_REPORT_TYPE + "NOT LIKE ?";
+        String selection = CrashReportDBContract.CrashReportEntry.COLUMN_NAME_ALREADY_SENT + " LIKE ? AND "+ CrashReportDBContract.CrashReportEntry.COLUMN_NAME_REPORT_TYPE + " NOT LIKE ?";
         // Specify arguments in placeholder order.
         String[] selectionArgs = {"1", "PING_REPORT"};
 

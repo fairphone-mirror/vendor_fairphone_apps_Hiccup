@@ -10,8 +10,8 @@
     <string name="simulate_crash">Simulate Crash!</string>
     <string name="send_stability_information">Send Stability Information</string>
     <string name="send_stability_information_description">Sending stability information helps the Fairphone Software team to improve the stability of the phone.</string>
+    <string name="include_logfile_description">Including log files in the Crashreport makes it easier for the Fairphone team to assess the reason for crashes.</string>
     <string name="include_logfiles">Include Logfiles</string>
-    <string name="include_logfile_description">Including Logfiles in the Crashreport makes it easier for the Fairphone team to assess the reason for crashes.</string>
     <string name="extra_information">Extra Information</string>
     <string name="device_information">Device Information:</string>
     <string name="enable_notifications_description">Show notifications when sending/creating crashreports</string>
@@ -22,4 +22,13 @@
     <string name="upload_error_notification_text">Could not upload Crashreport. Will retry later...</string>
     <string name="upload_crashreport_notification_title">Fairphone Hiccup</string>
     <string name="upload_crashreport_notification_text">Uploading Crashreport...</string>
+    <string-array name="include_logfile_choices">
+        <item>None</item>
+        <item>last_kmsg</item>
+    </string-array>
+    <string-array name="include_logfile_choices_userdebug">
+        <item>None</item>
+        <item>last_kmsg</item>
+        <item>All logs (reduced battery lifetime)</item>
+    </string-array>
 </resources>

@@ -111,18 +111,6 @@ class HiccupUtil {
         return ret;
     }
 
-    static public boolean isHiccupLogging() {
-        Process proc;
-        try {
-            proc = Runtime.getRuntime().exec(new String[]{"/system/bin/getprop", "persist.fp.hiccup.logging"});
-            BufferedReader reader = new BufferedReader(new InputStreamReader(proc.getInputStream()));
-            return reader.readLine().equals("1");
-        } catch (IOException e) {
-            e.printStackTrace();
-            return false;
-        }
-    }
-
     static private String getHiccupURL(Context ctx) {
         String ret = "https://api.fairphone.com/hiccup/crashreport/";
         try {
@@ -210,6 +198,15 @@ class HiccupUtil {
         return networkInfo.isConnected();
     }
 
+    public static void enablePersistentLogcatIfNeeded(HiccupMainActivity hiccupMainActivity, HiccupPreferences.IncludeLogfilesConfiguration newSetting) {
+        HiccupdService hiccupd = HiccupdService.getInstance();
+        if (newSetting == HiccupPreferences.IncludeLogfilesConfiguration.ALL)
+            hiccupd.startLogging();
+        else {
+            hiccupd.stopLogging();
+        }
+    }
+
     interface CrashReportUploadCallback {
         void onCrashReportUploadFinish(CrashReport crashReportLogFiles, boolean success);
     }
@@ -224,4 +221,9 @@ class HiccupUtil {
             return -1;
         }
     }
+
+    static boolean isUserDebugBuild() {
+        return getBuildFingerPrint().contains("userdebug");
+    }
+
 }

@@ -7,6 +7,13 @@ import java.util.Date;
 import java.util.UUID;
 
 public class HiccupPreferences {
+
+    enum IncludeLogfilesConfiguration {
+        NONE,
+        LAST_KMSG,
+        ALL,
+    }
+
     static void initIfNecessary(Context ctx) {
         SharedPreferences preferences = ctx.getSharedPreferences(ctx.getString(R.string.PREF_NAME), 0);
         SharedPreferences.Editor editor = preferences.edit();
@@ -41,17 +48,6 @@ public class HiccupPreferences {
         editor.apply();
     }
 
-    public static boolean isLoggingEnabled(Context ctx) {
-        SharedPreferences preferences = ctx.getSharedPreferences(ctx.getString(R.string.PREF_NAME), 0);
-        return preferences.getBoolean(ctx.getString(R.string.LOGGING_ENABLED), false);
-    }
-
-    public static void setLoggingEnabled(Context ctx, boolean enabled) {
-        SharedPreferences preferences = ctx.getSharedPreferences(ctx.getString(R.string.PREF_NAME), 0);
-        SharedPreferences.Editor editor = preferences.edit();
-        editor.putBoolean(ctx.getString(R.string.LOGGING_ENABLED), enabled);
-        editor.apply();
-    }
 
     public static String getAuxData(Context ctx) {
         SharedPreferences preferences = ctx.getSharedPreferences(ctx.getString(R.string.PREF_NAME), 0);
@@ -82,5 +78,24 @@ public class HiccupPreferences {
         SharedPreferences preferences = ctx.getSharedPreferences(ctx.getString(R.string.PREF_NAME), 0);
         return new Date(preferences.getLong("com.fairphone.hiccup.hiccup.last_pingback_date", 0));
     }
+
+    public static IncludeLogfilesConfiguration getIncludeLogfilesConfiguration(Context ctx) {
+        SharedPreferences preferences = ctx.getSharedPreferences(ctx.getString(R.string.PREF_NAME), 0);
+        String setting = preferences.getString("com.fairphone.hiccup.include_logfiles", "LAST_KMSG");
+        switch (setting){
+            case "NONE": return IncludeLogfilesConfiguration.NONE;
+            case "LAST_KMSG": return IncludeLogfilesConfiguration.LAST_KMSG;
+            case "ALL": return IncludeLogfilesConfiguration.ALL;
+            default: return IncludeLogfilesConfiguration.NONE;
+        }
+    }
+
+    public static void  setIncludeLogfilesConfiguration(Context ctx, IncludeLogfilesConfiguration newSetting) {
+        SharedPreferences preferences = ctx.getSharedPreferences(ctx.getString(R.string.PREF_NAME), 0);
+        SharedPreferences.Editor editor = preferences.edit();
+        editor.putString("com.fairphone.hiccup.include_logfiles", newSetting.toString());
+        editor.apply();
+    }
+
 
 }

@@ -21,25 +21,29 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.Bundle;
+import android.support.annotation.ArrayRes;
 import android.support.v4.content.LocalBroadcastManager;
 import android.support.v7.app.ActionBarActivity;
 import android.text.Editable;
 import android.text.Html;
 import android.text.TextWatcher;
 import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CompoundButton;
 import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.Switch;
 import android.widget.TextView;
 
 import com.fairphone.hiccup.HiccupdService;
 
-public class HiccupMainActivity extends ActionBarActivity implements CompoundButton.OnCheckedChangeListener, View.OnClickListener, TextWatcher {
+public class HiccupMainActivity extends ActionBarActivity implements CompoundButton.OnCheckedChangeListener, View.OnClickListener, TextWatcher, AdapterView.OnItemSelectedListener {
 
     private BroadcastReceiver mReceiver;
-    private Switch mEnableLoggingSwitch;
     private Button mUploadNowButton;
+    private Spinner mIncludeLogfilesSpinner;
     private Button mFakecrashButton;
     private TextView mDevInfoTextField;
     private Switch mEnableCrashReportSwitch;
@@ -53,8 +57,6 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
         setContentView(R.layout.activity_hiccup_main);
         crashReportDB = new CrashReportDB(this);
 
-        mEnableLoggingSwitch = (Switch) findViewById(R.id.enableLoggingSwitch);
-        mEnableLoggingSwitch.setOnCheckedChangeListener(this);
 
         mEnableCrashReportSwitch = (Switch) findViewById(R.id.sendCrashReportSwitch);
         mEnableCrashReportSwitch.setOnCheckedChangeListener(this);
@@ -65,12 +67,6 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
         mUploadNowButton = (Button) findViewById(R.id.uploadButton);
         mUploadNowButton.setOnClickListener(this);
 
-        if (crashReportDB.getNumNotUploadedCrashReports() == 0) {
-            mUploadNowButton.setEnabled(false);
-        } else {
-            mUploadNowButton.setEnabled(true);
-        }
-
         mFakecrashButton = (Button) findViewById(R.id.fakecrashButton);
         mFakecrashButton.setOnClickListener(this);
 
@@ -79,16 +75,45 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
         mAuxEditText = (EditText) findViewById(R.id.auxEditText);
         mAuxEditText.addTextChangedListener(this);
 
+        int choices_res = R.array.include_logfile_choices_userdebug;
+
+        if (!HiccupUtil.isUserDebugBuild()) {
+            mUploadNowButton.setVisibility(View.GONE);
+            mFakecrashButton.setVisibility(View.GONE);
+            choices_res = R.array.include_logfile_choices_userdebug;
+        }
+
+        createIncludeLogfilesSpinner(choices_res);
+
+
         updateAll();
+
+    }
+
+    private void createIncludeLogfilesSpinner(@ArrayRes int choices_res) {
+        mIncludeLogfilesSpinner = (Spinner) findViewById(R.id.include_logfile_spinner);
+        mIncludeLogfilesSpinner.setOnItemSelectedListener(this);
+        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this,
+                choices_res, android.R.layout.simple_spinner_item);
+        // Specify the layout to use when the list of choices appears
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        // Apply the adapter to the spinner
+        mIncludeLogfilesSpinner.setAdapter(adapter);
     }
 
     private void updateAll() {
         devInfoTextFieldUpdate();
         enableCrashReportSwitchUpdate();
-        enableLoggingSwitchUpdate();
         enableNotificationSwitchUpdate();
         auxEditTextUpdate();
+        includeLogfilesSpinnerUpdate();
+        if (crashReportDB.getNumNotUploadedCrashReports() == 0) {
+            mUploadNowButton.setEnabled(false);
+        } else {
+            mUploadNowButton.setEnabled(true);
+        }
     }
+
 
     private void auxEditTextUpdate() {
         mAuxEditText.setText(HiccupPreferences.getAuxData(this));
@@ -105,24 +130,9 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
                 "<b>Crashreports:</b>\t" + crashReportDB.getNumNotUploadedCrashReports() + " (new),  " + crashReportDB.getNumUploadedCrashReports() + "(uploaded)"));
     }
 
-    private void enableLoggingSwitchUpdate() {
-        boolean isActive = HiccupUtil.isHiccupLogging();
-        mEnableLoggingSwitch.setChecked(isActive);
-    }
-
     private void enableNotificationSwitchUpdate() {
         boolean isActive = HiccupPreferences.isNotificationEnabled(this);
         mEnableNotificationSwitch.setChecked(isActive);
-    }
-
-    private void enableLoggingSwitchCheckedChanged(boolean isChecked) {
-        HiccupdService hiccupd = HiccupdService.getInstance();
-        HiccupPreferences.setLoggingEnabled(this, isChecked);
-        if (isChecked)
-            hiccupd.startLogging();
-        else {
-            hiccupd.stopLogging();
-        }
     }
 
     private void enableNotificationSwitchChanged(boolean isChecked) {
@@ -131,9 +141,7 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
 
     @Override
     public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-        if (buttonView == mEnableLoggingSwitch) {
-            enableLoggingSwitchCheckedChanged(isChecked);
-        } else if (buttonView == mEnableCrashReportSwitch) {
+        if (buttonView == mEnableCrashReportSwitch) {
             enableCrashReportSwitchChanged(isChecked);
         } else if (buttonView == mEnableNotificationSwitch) {
             enableNotificationSwitchChanged(isChecked);
@@ -198,6 +206,23 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
     protected void onStop() {
         LocalBroadcastManager.getInstance(this).unregisterReceiver(mReceiver);
         super.onStop();
+    }
+
+    @Override
+    public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+        HiccupPreferences.IncludeLogfilesConfiguration newSetting = HiccupPreferences.IncludeLogfilesConfiguration.values()[position];
+        HiccupPreferences.setIncludeLogfilesConfiguration(this, newSetting);
+        HiccupUtil.enablePersistentLogcatIfNeeded(this, newSetting);
+        includeLogfilesSpinnerUpdate();
+    }
+
+    @Override
+    public void onNothingSelected(AdapterView<?> parent) {
+    }
+
+    private void includeLogfilesSpinnerUpdate() {
+        HiccupPreferences.IncludeLogfilesConfiguration currentSetting = HiccupPreferences.getIncludeLogfilesConfiguration(this);
+        mIncludeLogfilesSpinner.setSelection(currentSetting.ordinal());
     }
 
 }

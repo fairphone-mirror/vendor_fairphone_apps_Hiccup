@@ -66,13 +66,28 @@ public class CrashReport {
         ret.setAuxData(HiccupPreferences.getAuxData(ctx));
         ret.setUptime(HiccupUtil.getUptime());
         ret.logfilesPath = "";
-        if (HiccupPreferences.isLoggingEnabled(ctx)) {
-            CrashReportLogFiles logfiles = CrashReportLogFiles.createCrashReport(ctx);
-            if (logfiles != null)
-                ret.logfilesPath = logfiles.getCrashReportFile().getAbsolutePath();
-        }
+
+        getLogfilesIfNeeded(ctx, ret);
+
         CrashReportDB db = new CrashReportDB(ctx);
         return db.putCrashReport(ret);
+    }
+
+    private static void getLogfilesIfNeeded(Context ctx, CrashReport report) {
+        if ("PING_REPORT".equals(report.reportType))
+            return; /* no logs for pingbacks */
+        HiccupPreferences.IncludeLogfilesConfiguration configuration = HiccupPreferences.getIncludeLogfilesConfiguration(ctx);
+        CrashReportLogFiles logfiles;
+        switch (configuration) {
+            case NONE:
+                break;
+            case LAST_KMSG:
+            case ALL:
+                 logfiles = CrashReportLogFiles.fetchCrashReportLogfiles(ctx,configuration);
+                if (logfiles != null)
+                    report.logfilesPath = logfiles.getCrashReportFile().getAbsolutePath();
+                break;
+        }
     }
 
     public static void createCrashReport(Context ctx) {
