@@ -112,7 +112,7 @@ class HiccupUtil {
     }
 
     static private String getHiccupURL(Context ctx) {
-        String ret = "https://api.fairphone.com/hiccup/crashreport/";
+        String ret = "https://api.fairphone.software/hiccup/crashreport/";
         try {
             Process proc = Runtime.getRuntime().exec(new String[]{"/system/bin/getprop", "persist.fp.hiccup.url"});
             BufferedReader reader = new BufferedReader(new InputStreamReader(proc.getInputStream()));
