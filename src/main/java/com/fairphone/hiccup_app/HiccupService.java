@@ -81,7 +81,7 @@ public class HiccupService extends IntentService implements HiccupUtil.CrashRepo
     private void checkUpload() {
         /* do we have s/t to upload */
         CrashReportDB crashReportDB = new CrashReportDB(this);
-        if (crashReportDB.getNumNotUploadedCrashReports() == 0) {
+        if (crashReportDB.getNumNotUploadedCrashReportsIncludingPingBacks() == 0) {
             mNotificationManager.cancel(mNotificationIDUpload);
             return;
         }

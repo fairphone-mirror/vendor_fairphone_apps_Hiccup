@@ -99,7 +99,7 @@ public class CrashReport {
     }
 
     public static void createPingBackReport(Context ctx) {
-        createCrashReport(ctx, ReportType.FAKE_CRASH_REPORT);
+        createCrashReport(ctx, ReportType.PING_BACK_REPORT);
     }
 
 
