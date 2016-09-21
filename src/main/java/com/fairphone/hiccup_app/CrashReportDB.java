@@ -23,6 +23,8 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.support.v4.content.LocalBroadcastManager;
 
+import java.util.ArrayList;
+
 class CrashReportDB {
 
     static final public String db_changed_action = "com.fairphone.hiccup.CRASHREPORT_DB_CHANGED";
@@ -182,17 +184,16 @@ class CrashReportDB {
         return ret;
     }
 
-    public int getNumNotUploadedCrashReports() {
+    public int getNumNotUploadedCrashReportsExcludingPingBacks() {
         SQLiteDatabase db = crashReportHelper.getWritableDatabase();
 
         String[] projection = {
                 CrashReportDBContract.CrashReportEntry._ID,
         };
 
-        // Define 'where' part of query.
-        String selection = CrashReportDBContract.CrashReportEntry.COLUMN_NAME_ALREADY_SENT + " LIKE ? AND "+ CrashReportDBContract.CrashReportEntry.COLUMN_NAME_REPORT_TYPE + " NOT LIKE ?";
+        String selection = CrashReportDBContract.CrashReportEntry.COLUMN_NAME_ALREADY_SENT + " LIKE ? AND " + CrashReportDBContract.CrashReportEntry.COLUMN_NAME_REPORT_TYPE + " NOT LIKE ?";
         // Specify arguments in placeholder order.
-        String[] selectionArgs = {"0","PING_REPORT"};
+        String[] selectionArgs ={"0", "PING_REPORT"};
 
         Cursor c = db.query(CrashReportDBContract.CrashReportEntry.TABLE_NAME,
                 projection, selection, selectionArgs, null, null, null);
@@ -204,7 +205,28 @@ class CrashReportDB {
         return ret;
     }
 
-    public int getNumUploadedCrashReports() {
+    public int getNumNotUploadedCrashReportsIncludingPingBacks() {
+        SQLiteDatabase db = crashReportHelper.getWritableDatabase();
+
+        String[] projection = {
+                CrashReportDBContract.CrashReportEntry._ID,
+        };
+
+        String selection = CrashReportDBContract.CrashReportEntry.COLUMN_NAME_ALREADY_SENT + " LIKE ?";
+        // Specify arguments in placeholder order.
+        String[] selectionArgs ={"0"};
+
+        Cursor c = db.query(CrashReportDBContract.CrashReportEntry.TABLE_NAME,
+                projection, selection, selectionArgs, null, null, null);
+
+        int ret = c.getCount();
+        c.close();
+        db.close();
+
+        return ret;
+    }
+
+    public int getNumUploadedCrashReportsExcludingPingBacks() {
         SQLiteDatabase db = crashReportHelper.getWritableDatabase();
 
         String[] projection = {

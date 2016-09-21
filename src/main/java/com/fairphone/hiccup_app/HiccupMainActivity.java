@@ -37,8 +37,6 @@ import android.widget.Spinner;
 import android.widget.Switch;
 import android.widget.TextView;
 
-import com.fairphone.hiccup.HiccupdService;
-
 public class HiccupMainActivity extends ActionBarActivity implements CompoundButton.OnCheckedChangeListener, View.OnClickListener, TextWatcher, AdapterView.OnItemSelectedListener {
 
     private BroadcastReceiver mReceiver;
@@ -107,7 +105,7 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
         enableNotificationSwitchUpdate();
         auxEditTextUpdate();
         includeLogfilesSpinnerUpdate();
-        if (crashReportDB.getNumNotUploadedCrashReports() == 0) {
+        if (crashReportDB.getNumNotUploadedCrashReportsExcludingPingBacks() == 0) {
             mUploadNowButton.setEnabled(false);
         } else {
             mUploadNowButton.setEnabled(true);
@@ -127,7 +125,7 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
     private void devInfoTextFieldUpdate() {
         mDevInfoTextField.setText(Html.fromHtml("<b>UUID:</b>\t" + HiccupPreferences.getUUID(this) + "<br>" +
                 "<b>Build-Fingerprint:</b>\t" + HiccupUtil.getBuildFingerPrint() + "<br>" +
-                "<b>Crashreports:</b>\t" + crashReportDB.getNumNotUploadedCrashReports() + " (new),  " + crashReportDB.getNumUploadedCrashReports() + "(uploaded)"));
+                "<b>Crashreports:</b>\t" + crashReportDB.getNumNotUploadedCrashReportsExcludingPingBacks() + " (new),  " + crashReportDB.getNumUploadedCrashReportsExcludingPingBacks() + "(uploaded)"));
     }
 
     private void enableNotificationSwitchUpdate() {
