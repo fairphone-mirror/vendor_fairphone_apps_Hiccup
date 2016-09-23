@@ -15,12 +15,13 @@
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:screenOrientation="portrait"
         android:theme="@style/AppTheme">
 
         <uses-library android:name="com.fairphone.hiccup" />
 
-        <activity android:name="com.fairphone.hiccup_app.HiccupMainActivity">
+        <activity
+            android:name="com.fairphone.hiccup_app.HiccupMainActivity"
+            android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
