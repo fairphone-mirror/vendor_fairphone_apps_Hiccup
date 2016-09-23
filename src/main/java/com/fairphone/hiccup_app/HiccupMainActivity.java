@@ -78,7 +78,7 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
         if (!HiccupUtil.isUserDebugBuild()) {
             mUploadNowButton.setVisibility(View.GONE);
             mFakecrashButton.setVisibility(View.GONE);
-            choices_res = R.array.include_logfile_choices_userdebug;
+            choices_res = R.array.include_logfile_choices;
         }
 
         createIncludeLogfilesSpinner(choices_res);
