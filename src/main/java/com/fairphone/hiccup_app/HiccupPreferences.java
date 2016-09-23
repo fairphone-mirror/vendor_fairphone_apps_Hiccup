@@ -76,7 +76,7 @@ public class HiccupPreferences {
 
     public static Date getLastPingBackDate(Context ctx) {
         SharedPreferences preferences = ctx.getSharedPreferences(ctx.getString(R.string.PREF_NAME), 0);
-        return new Date(preferences.getLong("com.fairphone.hiccup.hiccup.last_pingback_date", 0));
+        return new Date(preferences.getLong("com.fairphone.hiccup.last_pingback_date", 0));
     }
 
     public static IncludeLogfilesConfiguration getIncludeLogfilesConfiguration(Context ctx) {
