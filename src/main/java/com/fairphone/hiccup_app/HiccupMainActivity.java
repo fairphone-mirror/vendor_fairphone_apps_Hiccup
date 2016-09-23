@@ -52,6 +52,14 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+
+             /* Everything below here we only want to do if Hiccupd is running */
+        if (!HiccupUtil.isHiccupdRunning()) {
+            setContentView(R.layout.activity_hiccup_main_not_supported);
+            return;
+        }
+
         setContentView(R.layout.activity_hiccup_main);
         crashReportDB = new CrashReportDB(this);
 
