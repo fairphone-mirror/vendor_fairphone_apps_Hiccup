@@ -26,9 +26,14 @@ import android.content.Context;
 import java.util.Date;
 
 
-public class CrashReport {
-    private long id;
+public class HiccupReport {
 
+    static public final String TYPE_CRASH_REPORT = "CRASH_REPORT";
+    static public final String TYPE_FAKE_REPORT  = "FAKE_CRASH_REPORT";
+    static public final String TYPE_HEARTBEAT    = "PING_REPORT";
+
+    private long id;
+    private long serverSideLocalId;
     private String logfilesPath;
     private String bootReason;
     private String powerOnReason;
@@ -36,9 +41,10 @@ public class CrashReport {
     private String buildFingerPrint;
     private String uptime;
     private Date date;
-    private boolean alreadySent;
+    private boolean uploadCompleted;
     private String auxData;
     private String reportType;
+
 
     public enum ReportType {
         CRASH_REPORT,
@@ -46,14 +52,14 @@ public class CrashReport {
         PING_BACK_REPORT
     }
 
-    public static CrashReport createCrashReport(Context ctx, ReportType type) {
-        CrashReport ret = new CrashReport();
+    public static HiccupReport createReport(Context ctx, ReportType type) {
+        HiccupReport ret = new HiccupReport();
         ret.buildFingerPrint = HiccupUtil.getBuildFingerPrint();
 
         switch (type) {
-            case CRASH_REPORT:      ret.reportType = "CRASH_REPORT"; break;
-            case FAKE_CRASH_REPORT: ret.reportType = "FAKE_CRASH_REPORT"; break;
-            case PING_BACK_REPORT:  ret.reportType = "PING_REPORT"; break;
+            case CRASH_REPORT:      ret.reportType = TYPE_CRASH_REPORT; break;
+            case FAKE_CRASH_REPORT: ret.reportType = TYPE_FAKE_REPORT; break;
+            case PING_BACK_REPORT:  ret.reportType = TYPE_HEARTBEAT; break;
         }
 
         ret.bootReason = HiccupUtil.getBootReason();
@@ -61,29 +67,34 @@ public class CrashReport {
         ret.powerOffReason = HiccupUtil.getPowerOffReason();
 
         ret.date = new Date();
-        ret.alreadySent = false;
+        ret.uploadCompleted = false;
 
         ret.setAuxData(HiccupPreferences.getAuxData(ctx));
         ret.setUptime(HiccupUtil.getUptime());
         ret.logfilesPath = "";
 
-        getLogfilesIfNeeded(ctx, ret);
+        getLogFiles(ctx, ret);
 
-        CrashReportDB db = new CrashReportDB(ctx);
-        return db.putCrashReport(ret);
+        HiccupReportDB db = new HiccupReportDB(ctx);
+        return db.putReport(ret);
     }
 
-    private static void getLogfilesIfNeeded(Context ctx, CrashReport report) {
+    public void save(Context ctx) {
+        HiccupReportDB db = new HiccupReportDB(ctx);
+        db.updateReport(this);
+    }
+
+    private static void getLogFiles(Context ctx, HiccupReport report) {
         if ("PING_REPORT".equals(report.reportType))
-            return; /* no logs for pingbacks */
+            return; /* no logs for heartbeats */
         HiccupPreferences.IncludeLogfilesConfiguration configuration = HiccupPreferences.getIncludeLogfilesConfiguration(ctx);
-        CrashReportLogFiles logfiles;
+        LogfileArchive logfiles;
         switch (configuration) {
             case NONE:
                 break;
             case LAST_KMSG:
             case ALL:
-                 logfiles = CrashReportLogFiles.fetchCrashReportLogfiles(ctx,configuration);
+                 logfiles = LogfileArchive.fetchCrashReportLogfiles(ctx,configuration);
                 if (logfiles != null)
                     report.logfilesPath = logfiles.getCrashReportFile().getAbsolutePath();
                 break;
@@ -91,21 +102,21 @@ public class CrashReport {
     }
 
     public static void createCrashReport(Context ctx) {
-        createCrashReport(ctx, ReportType.CRASH_REPORT);
+        createReport(ctx, ReportType.CRASH_REPORT);
     }
 
     public static void createFakeCrashReport(Context ctx) {
-        createCrashReport(ctx, ReportType.FAKE_CRASH_REPORT);
+        createReport(ctx, ReportType.FAKE_CRASH_REPORT);
     }
 
-    public static void createPingBackReport(Context ctx) {
-        createCrashReport(ctx, ReportType.PING_BACK_REPORT);
+    public static void createHeartbeatReport(Context ctx) {
+        createReport(ctx, ReportType.PING_BACK_REPORT);
     }
-
 
     public String getReportType() {
         return reportType;
     }
+
 
     public void setReportType(String reportType) {
         this.reportType = reportType;
@@ -183,11 +194,32 @@ public class CrashReport {
         this.date = date;
     }
 
-    public boolean isAlreadySent() {
-        return alreadySent;
+    public boolean isUploadCompleted() {
+        return uploadCompleted;
     }
 
-    public void setAlreadySent(boolean alreadySent) {
-        this.alreadySent = alreadySent;
+    public void setUploadCompleted(boolean uploadCompleted) {
+        this.uploadCompleted = uploadCompleted;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        return ((HiccupReport)o).getId()== getId();
+    }
+
+    public long getServerSideLocalId() {
+        return serverSideLocalId;
+    }
+
+    public void setServerSideLocalId(long serverSideLocalId) {
+        this.serverSideLocalId = serverSideLocalId;
+    }
+
+    public boolean existsOnServerSide() {
+        return serverSideLocalId > 0;
+    }
+
+    public boolean hasLogFiles() {
+        return !"".equals(logfilesPath);
     }
 }

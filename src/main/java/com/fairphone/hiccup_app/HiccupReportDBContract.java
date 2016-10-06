@@ -19,14 +19,14 @@ package com.fairphone.hiccup_app;
 
 import android.provider.BaseColumns;
 
-final class CrashReportDBContract {
+final class HiccupReportDBContract {
     // To prevent someone from accidentally instantiating the contract class,
     // give it an empty constructor.
-    public CrashReportDBContract() {
+    public HiccupReportDBContract() {
     }
 
     /* Inner class that defines the table contents */
-    static abstract class CrashReportEntry implements BaseColumns {
+    static abstract class reportEntry implements BaseColumns {
         static final String TABLE_NAME = "crashreports";
         static final String COLUMN_NAME_BUILDFINGERPRINT = "buildfingerprint";
         static final String COLUMN_NAME_BOOTREASON = "boot_reason";
@@ -35,7 +35,8 @@ final class CrashReportDBContract {
         static final String COLUMN_NAME_AUX_DATA = "aux_data";
         static final String COLUMN_NAME_DATE = "date";
         static final String COLUMN_NAME_LOGFILE_PATH = "logfile_path";
-        static final String COLUMN_NAME_ALREADY_SENT = "is_sent";
+        static final String COLUMN_NAME_UPLOAD_COMPLETE = "upload_completed";
+        static final String COLUMN_NAME_DEVICE_LOCAL_ID = "device_local_id";
         static final String COLUMN_NAME_UPTIME = "uptime";
         static final String COLUMN_NAME_REPORT_TYPE = "report_type";
     }

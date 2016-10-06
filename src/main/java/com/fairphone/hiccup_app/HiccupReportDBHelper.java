@@ -20,30 +20,31 @@ import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
-class CrashReportDBHelper extends SQLiteOpenHelper {
+class HiccupReportDBHelper extends SQLiteOpenHelper {
     // If you change the database schema, you must increment the database version.
-    private static final int DATABASE_VERSION = 3;
+    private static final int DATABASE_VERSION = 4;
     private static final String DATABASE_NAME = "crashreport.db";
     private static final String TEXT_TYPE = " TEXT";
     private static final String COMMA_SEP = ",";
     private static final String SQL_CREATE_ENTRIES =
-            "CREATE TABLE " + CrashReportDBContract.CrashReportEntry.TABLE_NAME + " (" +
-                    CrashReportDBContract.CrashReportEntry._ID + " INTEGER PRIMARY KEY," +
-                    CrashReportDBContract.CrashReportEntry.COLUMN_NAME_BUILDFINGERPRINT + TEXT_TYPE + COMMA_SEP +
-                    CrashReportDBContract.CrashReportEntry.COLUMN_NAME_UPTIME + TEXT_TYPE + COMMA_SEP +
-                    CrashReportDBContract.CrashReportEntry.COLUMN_NAME_AUX_DATA + TEXT_TYPE + COMMA_SEP +
-                    CrashReportDBContract.CrashReportEntry.COLUMN_NAME_BOOTREASON + TEXT_TYPE + COMMA_SEP +
-                    CrashReportDBContract.CrashReportEntry.COLUMN_NAME_POWERONREASON + TEXT_TYPE + COMMA_SEP +
-                    CrashReportDBContract.CrashReportEntry.COLUMN_NAME_POWEROFFREASON + TEXT_TYPE + COMMA_SEP +
-                    CrashReportDBContract.CrashReportEntry.COLUMN_NAME_DATE + " DATETIME " + COMMA_SEP +
-                    CrashReportDBContract.CrashReportEntry.COLUMN_NAME_LOGFILE_PATH + TEXT_TYPE + COMMA_SEP +
-                    CrashReportDBContract.CrashReportEntry.COLUMN_NAME_REPORT_TYPE + TEXT_TYPE + COMMA_SEP +
-                    CrashReportDBContract.CrashReportEntry.COLUMN_NAME_ALREADY_SENT + " BOOLEAN " +
+            "CREATE TABLE " + HiccupReportDBContract.reportEntry.TABLE_NAME + " (" +
+                    HiccupReportDBContract.reportEntry._ID + " INTEGER PRIMARY KEY," +
+                    HiccupReportDBContract.reportEntry.COLUMN_NAME_BUILDFINGERPRINT + TEXT_TYPE + COMMA_SEP +
+                    HiccupReportDBContract.reportEntry.COLUMN_NAME_UPTIME + TEXT_TYPE + COMMA_SEP +
+                    HiccupReportDBContract.reportEntry.COLUMN_NAME_AUX_DATA + TEXT_TYPE + COMMA_SEP +
+                    HiccupReportDBContract.reportEntry.COLUMN_NAME_BOOTREASON + TEXT_TYPE + COMMA_SEP +
+                    HiccupReportDBContract.reportEntry.COLUMN_NAME_POWERONREASON + TEXT_TYPE + COMMA_SEP +
+                    HiccupReportDBContract.reportEntry.COLUMN_NAME_POWEROFFREASON + TEXT_TYPE + COMMA_SEP +
+                    HiccupReportDBContract.reportEntry.COLUMN_NAME_DATE + " DATETIME " + COMMA_SEP +
+                    HiccupReportDBContract.reportEntry.COLUMN_NAME_LOGFILE_PATH + TEXT_TYPE + COMMA_SEP +
+                    HiccupReportDBContract.reportEntry.COLUMN_NAME_REPORT_TYPE + TEXT_TYPE + COMMA_SEP +
+                    HiccupReportDBContract.reportEntry.COLUMN_NAME_UPLOAD_COMPLETE + " BOOLEAN " +
+                    HiccupReportDBContract.reportEntry.COLUMN_NAME_DEVICE_LOCAL_ID + " INTEGER " +
                     " );";
     private static final String SQL_DELETE_ENTRIES =
-            "DROP TABLE IF EXISTS " + CrashReportDBContract.CrashReportEntry.TABLE_NAME + ";";
+            "DROP TABLE IF EXISTS " + HiccupReportDBContract.reportEntry.TABLE_NAME + ";";
 
-    public CrashReportDBHelper(Context context) {
+    public HiccupReportDBHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
     }
 

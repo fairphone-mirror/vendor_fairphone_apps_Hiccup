@@ -61,22 +61,16 @@ public class HiccupPreferences {
         editor.apply();
     }
 
-    static public String getUUID(Context ctx) {
-        initIfNecessary(ctx);
-        SharedPreferences preferences = ctx.getSharedPreferences(ctx.getString(R.string.PREF_NAME), 0);
-        return preferences.getString("com.fairphone.hiccup.UUID", "NO_UUID");
-    }
-
-    public static void setLastPingBackDate(Context ctx, Date date) {
+    public static void setLastHeartbeatDate(Context ctx, Date date) {
         SharedPreferences preferences = ctx.getSharedPreferences(ctx.getString(R.string.PREF_NAME), 0);
         SharedPreferences.Editor editor = preferences.edit();
-        editor.putLong("com.fairphone.hiccup.last_pingback_date", date.getTime());
+        editor.putLong("com.fairphone.hiccup.last_heartbeat_date", date.getTime());
         editor.apply();
     }
 
-    public static Date getLastPingBackDate(Context ctx) {
+    public static Date getLastHeartbeatDate(Context ctx) {
         SharedPreferences preferences = ctx.getSharedPreferences(ctx.getString(R.string.PREF_NAME), 0);
-        return new Date(preferences.getLong("com.fairphone.hiccup.last_pingback_date", 0));
+        return new Date(preferences.getLong("com.fairphone.hiccup.last_heartbeat_date", 0));
     }
 
     public static IncludeLogfilesConfiguration getIncludeLogfilesConfiguration(Context ctx) {
@@ -97,5 +91,8 @@ public class HiccupPreferences {
         editor.apply();
     }
 
+    public static String getUUID(Context ctx) {
+        return "";
+    }
 
 }

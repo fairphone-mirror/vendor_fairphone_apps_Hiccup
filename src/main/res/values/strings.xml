@@ -6,6 +6,7 @@
     <string name="LOGGING_ENABLED">logging_enabled</string>
     <string name="NOTIFICATION_ENABLED">notification_enabled</string>
     <string name="AUXDATA">aux_data</string>
+    <string name="API_TOKEN">api_token</string>
     <string name="upload_now">Upload Now!</string>
     <string name="simulate_crash">Simulate Crash!</string>
     <string name="send_stability_information">Send Stability Information</string>
@@ -23,6 +24,7 @@
     <string name="upload_crashreport_notification_title">Fairphone Hiccup</string>
     <string name="upload_crashreport_notification_text">Uploading Crashreport...</string>
     <string name="hiccup_is_not_supported_on_your_device">Hiccup is currently unsupported on your device.</string>
+    <string name="UUID">com.fairphone.hiccup.UUID</string>
     <string-array name="include_logfile_choices">
         <item>None</item>
         <item>last_kmsg</item>

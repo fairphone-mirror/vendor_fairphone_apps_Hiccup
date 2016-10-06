@@ -18,31 +18,21 @@ package com.fairphone.hiccup_app;
 
 import android.app.AlarmManager;
 import android.app.IntentService;
-import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.os.SystemClock;
-import android.support.v4.app.NotificationCompat;
 
 import java.util.Date;
 
-public class HiccupService extends IntentService implements HiccupUtil.CrashReportUploadCallback {
+public class HiccupService extends IntentService {
     static final String ACTION_REBOOT_COMPLETE = "com.fairphone.hiccup.action.REBOOT_COMPLETED";
     static final String ACTION_SHUTDOWN        = "com.fairphone.hiccup.action.SHUTDOWN";
     static final String ACTION_CHECK_UPLOAD    = "com.fairphone.hiccup.action.CHECK_UPLOAD";
     static final String ACTION_GENERATE_FAKE_CRASHREPORT = "com.fairphone.hiccup.action.SIMULATE_CRASH";
-    static final String ACTION_CHECK_PINGBACK  = "com.fairphone.hiccup.action.CHECK_PING_BACK";
+    static final String ACTION_CHECK_HEARTBEAT  = "com.fairphone.hiccup.action.CHECK_PING_BACK";
 
-
-    static private final int mNotificationIDUpload = 1;
-    static private final int mNotificationIDReport = 1;
-
-    static private final long PINGBACK_INTERVAL_MILLIES = 24*60*60*1000;
-
-
-    private NotificationManager mNotificationManager;
+    static private final long HEARTBEAT_INTERVAL_MS = 24*60*60*1000;
 
     public HiccupService() {
         super("HiccupService");
@@ -50,8 +40,6 @@ public class HiccupService extends IntentService implements HiccupUtil.CrashRepo
 
     @Override
     protected void onHandleIntent(Intent intent) {
-        mNotificationManager =
-                (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         if (intent != null) {
             final String action = intent.getAction();
             if (ACTION_REBOOT_COMPLETE.equals(action)) {
@@ -66,43 +54,18 @@ public class HiccupService extends IntentService implements HiccupUtil.CrashRepo
             if (ACTION_GENERATE_FAKE_CRASHREPORT.equals(action)) {
                 generateFakeCrashReport();
             }
-            if (ACTION_CHECK_PINGBACK.equals(action)) {
-                checkAndSetPingBackTimer();
+            if (ACTION_CHECK_HEARTBEAT.equals(action)) {
+                checkAndSetHeartbeatTimer();
             }
         }
     }
 
     private void generateFakeCrashReport() {
-        showNewCrashReportNotification();
-        CrashReport.createFakeCrashReport(this);
-        checkUpload();
+        HiccupReport.createFakeCrashReport(this);
     }
 
     private void checkUpload() {
-        /* do we have s/t to upload */
-        CrashReportDB crashReportDB = new CrashReportDB(this);
-        if (crashReportDB.getNumNotUploadedCrashReportsIncludingPingBacks() == 0) {
-            mNotificationManager.cancel(mNotificationIDUpload);
-            return;
-        }
-        SystemClock.sleep(2000);
-        if (!HiccupUtil.isConnectedToWifi(this)) {
-            return;
-        }
-        uploadCrashReports();
-    }
-
-    private synchronized void uploadCrashReports() {
-        CrashReportDB crashReportDB = new CrashReportDB(this);
-
-        long ids[] = crashReportDB.getIdsOfNotUploadedCrashReports();
-        if (ids.length == 0) {
-            mNotificationManager.cancel(mNotificationIDUpload);
-            return;
-        }
-        showUploadNotification();
-        CrashReport crashReport = crashReportDB.getCrashReport(ids[0]);
-        HiccupUtil.uploadCrashReport(this, crashReport, this);
+        HiccupUploader.trigger(this);
     }
 
     private boolean wasProperlyShutdown() {
@@ -112,27 +75,27 @@ public class HiccupService extends IntentService implements HiccupUtil.CrashRepo
 
     private void handleRebootComplete() {
         detectAndRegisterCrash();
-        checkAndSetPingBackTimer();
+        checkAndSetHeartbeatTimer();
         prepareCrashDetection();
     }
 
-    private void checkAndSetPingBackTimer() {
-        Date lastPingBackDate = HiccupPreferences.getLastPingBackDate(this);
+    private void checkAndSetHeartbeatTimer() {
+        Date lastHeartbeatDate = HiccupPreferences.getLastHeartbeatDate(this);
         Date now = new Date();
-        if (now.getTime() - lastPingBackDate.getTime() > PINGBACK_INTERVAL_MILLIES) {
-            CrashReport.createPingBackReport(this);
-            HiccupPreferences.setLastPingBackDate(this, now);
-            lastPingBackDate = now;
+        if (now.getTime() - lastHeartbeatDate.getTime() > HEARTBEAT_INTERVAL_MS) {
+            HiccupReport.createHeartbeatReport(this);
+            HiccupPreferences.setLastHeartbeatDate(this, now);
+            lastHeartbeatDate = now;
         }
-        setPingBackTimer(lastPingBackDate);
+        setHeartbeatTimer(lastHeartbeatDate);
     }
 
-    private void setPingBackTimer(Date lastPingBackDate) {
-        Intent intent = new Intent(this, HiccupService.class).setAction(ACTION_CHECK_PINGBACK);
+    private void setHeartbeatTimer(Date lastHeartbeatDate) {
+        Intent intent = new Intent(this, HiccupService.class).setAction(ACTION_CHECK_HEARTBEAT);
         PendingIntent pendingIntent = PendingIntent.getService(this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT);
         AlarmManager alarmManager = (AlarmManager) this.getSystemService(Context.ALARM_SERVICE);
         alarmManager.setInexactRepeating(AlarmManager.ELAPSED_REALTIME,
-                lastPingBackDate.getTime()+ PINGBACK_INTERVAL_MILLIES,
+                lastHeartbeatDate.getTime()+ HEARTBEAT_INTERVAL_MS,
                 AlarmManager.INTERVAL_DAY, pendingIntent);
     }
 
@@ -140,9 +103,7 @@ public class HiccupService extends IntentService implements HiccupUtil.CrashRepo
         if (!wasProperlyShutdown()
                 && HiccupPreferences.isCrashReportingEnabled(this)
                 && HiccupUtil.isHiccupdRunning()) {
-            showNewCrashReportNotification();
-            CrashReport.createCrashReport(this);
-            checkUpload();
+            HiccupReport.createCrashReport(this);
         }
     }
 
@@ -158,65 +119,5 @@ public class HiccupService extends IntentService implements HiccupUtil.CrashRepo
         SharedPreferences.Editor editor = preferences.edit();
         editor.putBoolean(getString(R.string.WAS_PROPERLY_SHUTDOWN), true);
         editor.apply();
-    }
-
-    @Override
-    public void onCrashReportUploadFinish(CrashReport crashReport, boolean success) {
-        CrashReportDB crashReportDB = new CrashReportDB(this);
-        if (success) {
-            crashReport.setAlreadySent(true);
-            crashReportDB.updateCrashReport(crashReport);
-
-            if (crashReport.getReportType() == "PING_REPORT")
-                crashReportDB.deleteCrashReport(crashReport);
-
-            Intent pushIntent = new Intent(this, HiccupService.class);
-
-            pushIntent.setAction(HiccupService.ACTION_CHECK_UPLOAD);
-            this.startService(pushIntent);
-        } else {
-            showUploadErrorNotification();
-        }
-    }
-
-    private void showUploadNotification() {
-        if (!HiccupPreferences.isNotificationEnabled(this)) {
-            return;
-        }
-        NotificationCompat.Builder mBuilder =
-                new NotificationCompat.Builder(this)
-                        .setSmallIcon(R.drawable.ic_hiccup_notification)
-                        .setContentTitle(getString(R.string.upload_crashreport_notification_title))
-                        .setContentText(getString(R.string.upload_crashreport_notification_text));
-        mBuilder.setAutoCancel(true);
-        mBuilder.setOngoing(true);
-        mNotificationManager.notify(mNotificationIDUpload, mBuilder.build());
-    }
-
-    private void showUploadErrorNotification() {
-        if (!HiccupPreferences.isNotificationEnabled(this)) {
-            return;
-        }
-        NotificationCompat.Builder mBuilder =
-                new NotificationCompat.Builder(this)
-                        .setSmallIcon(R.drawable.ic_hiccup_notification)
-                        .setContentTitle(getString(R.string.upload_error_notification_title))
-                        .setContentText(getString(R.string.upload_error_notification_text));
-        mBuilder.setAutoCancel(true);
-        mBuilder.setOngoing(false);
-        mNotificationManager.notify(mNotificationIDUpload, mBuilder.build());
-    }
-
-    private void showNewCrashReportNotification() {
-        if (!HiccupPreferences.isNotificationEnabled(this)) {
-            return;
-        }
-        NotificationCompat.Builder mBuilder =
-                new NotificationCompat.Builder(this)
-                        .setSmallIcon(R.drawable.ic_hiccup_notification)
-                        .setContentTitle(getString(R.string.crash_detected_notification_title))
-                        .setContentText(getString(R.string.crash_detected_notification_text));
-        mBuilder.setAutoCancel(true);
-        mNotificationManager.notify(mNotificationIDReport, mBuilder.build());
     }
 }

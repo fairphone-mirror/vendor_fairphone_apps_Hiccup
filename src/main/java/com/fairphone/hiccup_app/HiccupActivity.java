@@ -37,7 +37,9 @@ import android.widget.Spinner;
 import android.widget.Switch;
 import android.widget.TextView;
 
-public class HiccupMainActivity extends ActionBarActivity implements CompoundButton.OnCheckedChangeListener, View.OnClickListener, TextWatcher, AdapterView.OnItemSelectedListener {
+import java.text.SimpleDateFormat;
+
+public class HiccupActivity extends ActionBarActivity implements CompoundButton.OnCheckedChangeListener, View.OnClickListener, TextWatcher, AdapterView.OnItemSelectedListener {
 
     private BroadcastReceiver mReceiver;
     private Button mUploadNowButton;
@@ -46,22 +48,21 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
     private TextView mDevInfoTextField;
     private Switch mEnableCrashReportSwitch;
     private EditText mAuxEditText;
-    private CrashReportDB crashReportDB;
+    private HiccupReportDB hiccupReportDB;
     private Switch mEnableNotificationSwitch;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-
-             /* Everything below here we only want to do if Hiccupd is running */
+        /* Everything below here we only want to do if Hiccupd is running */
         if (!HiccupUtil.isHiccupdRunning()) {
             setContentView(R.layout.activity_hiccup_main_not_supported);
             return;
         }
 
         setContentView(R.layout.activity_hiccup_main);
-        crashReportDB = new CrashReportDB(this);
+        hiccupReportDB = new HiccupReportDB(this);
 
 
         mEnableCrashReportSwitch = (Switch) findViewById(R.id.sendCrashReportSwitch);
@@ -90,10 +91,7 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
         }
 
         createIncludeLogfilesSpinner(choices_res);
-
-
         updateAll();
-
     }
 
     private void createIncludeLogfilesSpinner(@ArrayRes int choices_res) {
@@ -113,7 +111,7 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
         enableNotificationSwitchUpdate();
         auxEditTextUpdate();
         includeLogfilesSpinnerUpdate();
-        if (crashReportDB.getNumNotUploadedCrashReportsExcludingPingBacks() == 0) {
+        if (hiccupReportDB.getNumNotUploadedCrashReports() == 0) {
             mUploadNowButton.setEnabled(false);
         } else {
             mUploadNowButton.setEnabled(true);
@@ -131,9 +129,11 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
     }
 
     private void devInfoTextFieldUpdate() {
+        String boardDateString = new SimpleDateFormat("yyyy-MM-dd").format(HiccupUtil.getBoardDate());
         mDevInfoTextField.setText(Html.fromHtml("<b>UUID:</b>\t" + HiccupPreferences.getUUID(this) + "<br>" +
+                        "<b>Board-Date:</b>\t" + boardDateString + "<br>" +
                 "<b>Build-Fingerprint:</b>\t" + HiccupUtil.getBuildFingerPrint() + "<br>" +
-                "<b>Crashreports:</b>\t" + crashReportDB.getNumNotUploadedCrashReportsExcludingPingBacks() + " (new),  " + crashReportDB.getNumUploadedCrashReportsExcludingPingBacks() + "(uploaded)"));
+                "<b>Crashreports:</b>\t" + hiccupReportDB.getNumNotUploadedCrashReports() + " (new),  " + hiccupReportDB.getNumUploadedCrashReports() + "(uploaded)"));
     }
 
     private void enableNotificationSwitchUpdate() {
@@ -204,7 +204,7 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
             }
         };
         LocalBroadcastManager.getInstance(this).registerReceiver((mReceiver),
-                new IntentFilter(CrashReportDB.db_changed_action)
+                new IntentFilter(HiccupReportDB.db_changed_action)
         );
     }
 
@@ -230,5 +230,4 @@ public class HiccupMainActivity extends ActionBarActivity implements CompoundBut
         HiccupPreferences.IncludeLogfilesConfiguration currentSetting = HiccupPreferences.getIncludeLogfilesConfiguration(this);
         mIncludeLogfilesSpinner.setSelection(currentSetting.ordinal());
     }
-
 }

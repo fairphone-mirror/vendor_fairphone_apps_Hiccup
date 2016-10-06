@@ -38,39 +38,39 @@ import java.util.List;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
-public class CrashReportLogFiles {
+public class LogfileArchive {
 
     private final static SimpleDateFormat dirNameDateFormat = new SimpleDateFormat("yyyy-MM-dd-HH:mm:ss");
-    static private final String crashReportDirName = "/crashreport_logfiles/";
+    static private final String logFileDirectory = "/crashreport_logfiles/";
     private Date date;
-    private String crashreportPath;
+    private String logfilePath;
 
-    private CrashReportLogFiles(String path) throws CrashReportFormatException {
+    private LogfileArchive(String path) throws CrashReportFormatException {
         File file = new File(path);
         try {
             date = dirNameDateFormat.parse(file.getName().replaceFirst("crashreport_", "").replaceAll(".zip", ""));
         } catch (ParseException e) {
             throw new CrashReportFormatException();
         }
-        crashreportPath = path;
+        logfilePath = path;
     }
 
     /**
      * This generates a new Crashreport. It will create a new directory i
      */
-    static public CrashReportLogFiles fetchCrashReportLogfiles(Context ctx, HiccupPreferences.IncludeLogfilesConfiguration conf) {
+    static public LogfileArchive fetchCrashReportLogfiles(Context ctx, HiccupPreferences.IncludeLogfilesConfiguration conf) {
         List<LogFile> logFiles = getLogFiles(conf);
         if (logFiles.isEmpty()) return null;
         return createLogfilesArchive(ctx, logFiles);
     }
 
     @Nullable
-    private static CrashReportLogFiles createLogfilesArchive(Context ctx, List<LogFile> logFiles) {
+    private static LogfileArchive createLogfilesArchive(Context ctx, List<LogFile> logFiles) {
         Date date = new Date();
         String basePath = ctx.getFilesDir().getAbsolutePath();
-        new File(basePath + crashReportDirName).mkdirs();
-        String tmpZipName = basePath + crashReportDirName + "/.INCOMPLETE_" + getCrashReportName(date) + ".zip";
-        String zipName = basePath + crashReportDirName + '/' + getCrashReportName(date) + ".zip";
+        new File(basePath + logFileDirectory).mkdirs();
+        String tmpZipName = basePath + logFileDirectory + "/.INCOMPLETE_" + getCrashReportName(date) + ".zip";
+        String zipName = basePath + logFileDirectory + '/' + getCrashReportName(date) + ".zip";
         writeZipFile(logFiles, tmpZipName);
         try {
             Os.rename(tmpZipName, zipName);
@@ -78,7 +78,7 @@ public class CrashReportLogFiles {
             e.printStackTrace();
         }
         try {
-            return new CrashReportLogFiles(zipName);
+            return new LogfileArchive(zipName);
         } catch (CrashReportFormatException e) {
             e.printStackTrace();
             return null;
@@ -168,7 +168,7 @@ public class CrashReportLogFiles {
     }
 
     public void delete() {
-        File dir = new File(crashreportPath);
+        File dir = new File(logfilePath);
         if (dir.isDirectory()) {
             String[] children = dir.list();
             for (String aChildren : children) {
@@ -179,7 +179,7 @@ public class CrashReportLogFiles {
     }
 
     public File getCrashReportFile() {
-        return new File(crashreportPath);
+        return new File(logfilePath);
     }
 
     private String getCrashReportName() {
