@@ -23,7 +23,7 @@
         <uses-library android:name="com.fairphone.hiccup" />
 
         <activity
-            android:name="com.fairphone.hiccup_app.HiccupActivity"
+            android:name="com.fairphone.hiccup_app.HiccupSettings"
             android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

@@ -22,6 +22,7 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.preference.PreferenceManager;
 
 import java.util.Date;
 
@@ -29,7 +30,7 @@ public class HiccupService extends IntentService {
     static final String ACTION_REBOOT_COMPLETE = "com.fairphone.hiccup.action.REBOOT_COMPLETED";
     static final String ACTION_SHUTDOWN        = "com.fairphone.hiccup.action.SHUTDOWN";
     static final String ACTION_CHECK_UPLOAD    = "com.fairphone.hiccup.action.CHECK_UPLOAD";
-    static final String ACTION_GENERATE_FAKE_CRASHREPORT = "com.fairphone.hiccup.action.SIMULATE_CRASH";
+    static final String ACTION_GENERATE_FAKE_REPORT = "com.fairphone.hiccup.action.SIMULATE_CRASH";
     static final String ACTION_CHECK_HEARTBEAT  = "com.fairphone.hiccup.action.CHECK_PING_BACK";
 
     static private final long HEARTBEAT_INTERVAL_MS = 24*60*60*1000;
@@ -51,7 +52,7 @@ public class HiccupService extends IntentService {
             if (ACTION_CHECK_UPLOAD.equals(action)) {
                 checkUpload();
             }
-            if (ACTION_GENERATE_FAKE_CRASHREPORT.equals(action)) {
+            if (ACTION_GENERATE_FAKE_REPORT.equals(action)) {
                 generateFakeCrashReport();
             }
             if (ACTION_CHECK_HEARTBEAT.equals(action)) {
@@ -69,8 +70,8 @@ public class HiccupService extends IntentService {
     }
 
     private boolean wasProperlyShutdown() {
-        SharedPreferences preferences = getSharedPreferences(getString(R.string.PREF_NAME), 0);
-        return preferences.getBoolean(getString(R.string.WAS_PROPERLY_SHUTDOWN), true);
+        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(this);
+        return preferences.getBoolean(getString(R.string.PREF_KEY_WAS_PROPERLY_SHUTDOWN), true);
     }
 
     private void handleRebootComplete() {
@@ -80,11 +81,11 @@ public class HiccupService extends IntentService {
     }
 
     private void checkAndSetHeartbeatTimer() {
-        Date lastHeartbeatDate = HiccupPreferences.getLastHeartbeatDate(this);
+        Date lastHeartbeatDate = HiccupSettings.getLastHeartbeatDate(this);
         Date now = new Date();
         if (now.getTime() - lastHeartbeatDate.getTime() > HEARTBEAT_INTERVAL_MS) {
             HiccupReport.createHeartbeatReport(this);
-            HiccupPreferences.setLastHeartbeatDate(this, now);
+            HiccupSettings.setLastHeartbeatDate(this, now);
             lastHeartbeatDate = now;
         }
         setHeartbeatTimer(lastHeartbeatDate);
@@ -92,7 +93,8 @@ public class HiccupService extends IntentService {
 
     private void setHeartbeatTimer(Date lastHeartbeatDate) {
         Intent intent = new Intent(this, HiccupService.class).setAction(ACTION_CHECK_HEARTBEAT);
-        PendingIntent pendingIntent = PendingIntent.getService(this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT);
+        PendingIntent pendingIntent = PendingIntent.getService(
+                this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT);
         AlarmManager alarmManager = (AlarmManager) this.getSystemService(Context.ALARM_SERVICE);
         alarmManager.setInexactRepeating(AlarmManager.ELAPSED_REALTIME,
                 lastHeartbeatDate.getTime()+ HEARTBEAT_INTERVAL_MS,
@@ -101,23 +103,23 @@ public class HiccupService extends IntentService {
 
     private void detectAndRegisterCrash() {
         if (!wasProperlyShutdown()
-                && HiccupPreferences.isCrashReportingEnabled(this)
+                && HiccupSettings.isCrashReportingEnabled(this)
                 && HiccupUtil.isHiccupdRunning()) {
             HiccupReport.createCrashReport(this);
         }
     }
 
     private void prepareCrashDetection() {
-        SharedPreferences preferences = getSharedPreferences(getString(R.string.PREF_NAME), 0);
+        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(this);
         SharedPreferences.Editor editor = preferences.edit();
-        editor.putBoolean(getString(R.string.WAS_PROPERLY_SHUTDOWN), false);
+        editor.putBoolean(getString(R.string.PREF_KEY_WAS_PROPERLY_SHUTDOWN), false);
         editor.apply();
     }
 
     private void handleShutdown() {
-        SharedPreferences preferences = getSharedPreferences(getString(R.string.PREF_NAME), 0);
+        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(this);
         SharedPreferences.Editor editor = preferences.edit();
-        editor.putBoolean(getString(R.string.WAS_PROPERLY_SHUTDOWN), true);
+        editor.putBoolean(getString(R.string.PREF_KEY_WAS_PROPERLY_SHUTDOWN), true);
         editor.apply();
     }
 }

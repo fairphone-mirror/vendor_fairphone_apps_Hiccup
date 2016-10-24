@@ -98,15 +98,6 @@ class HiccupUtil {
         return ret;
     }
 
-    public static void enablePersistentLogcatIfNeeded(HiccupActivity hiccupActivity, HiccupPreferences.IncludeLogfilesConfiguration newSetting) {
-        HiccupdService hiccupd = HiccupdService.getInstance();
-        if (newSetting == HiccupPreferences.IncludeLogfilesConfiguration.ALL)
-            hiccupd.startLogging();
-        else {
-            hiccupd.stopLogging();
-        }
-    }
-
     static public int getVersionCode(Context ctx) {
         PackageInfo pInfo = null;
         try {

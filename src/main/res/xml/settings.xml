@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory
+        android:title="@string/pref_cat_title_hiccup_reporting">
+
+        <CheckBoxPreference
+            android:key="@string/PREF_KEY_CRASH_REPORTING_ENABLED"
+            android:title="@string/pref_title_enable_reporting"
+            android:summary="@string/pref_desc_enable_reporting"
+            android:defaultValue="false" />
+
+        <ListPreference
+            android:key="@string/PREF_KEY_LOGGING_OPTIONS"
+            android:title="@string/pref_title_include_logfiles"
+            android:summary="@string/pref_desc_include_logfiles"
+            android:entries="@array/include_logfile_choices"
+            android:entryValues="@array/include_logfile_choices_keys"
+            android:defaultValue="last_kmsg"
+            />
+
+        <EditTextPreference
+            android:key="@string/PREF_KEY_AUXDATA"
+            android:title="@string/pref_tittle_additional_information"
+            android:summary="@string/pref_desc_additional_information"
+            android:defaultValue=""
+            />
+
+        <CheckBoxPreference
+            android:key="AllowUsingDataConnection"
+            android:title="@string/pref_title_use_mobile_data"
+            android:summary="@string/pref_desc_use_mobile_data"
+            android:defaultValue="false"/>
+
+        <CheckBoxPreference
+            android:key="LinkIMEI"
+            android:title="@string/pref_title_link_IMEI"
+            android:summary="@string/pref_desc_link_IMEI"
+            />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/pref_cat_title_information">
+        <Preference
+            android:key="@string/PREF_KEY_UUID"
+            android:title="@string/pref_title_uuid"
+            android:summary="N/A" />
+
+        <Preference
+            android:key="@string/PREF_BOARD_DATE"
+            android:title="@string/perf_title_board_data"
+            android:summary="" />
+
+        <Preference
+            android:key="@string/PREF_STATISTICS"
+            android:title="Statistic"
+            android:summary="XXX Crashreports generated\nXXX Crashreports uploaded\nLast sync: 08.15.4711"/>
+
+        <Preference
+            android:title="What data is sent?"
+            android:summary="Visit XXX to get to know what data Fairphone collects." />
+    </PreferenceCategory>
+</PreferenceScreen>

@@ -1,31 +1,42 @@
 <resources>
     <string name="app_name">Hiccup</string>
-    <string name="PREF_NAME">com.fairphone.com.shared_preferences</string>
-    <string name="WAS_PROPERLY_SHUTDOWN">shutdown_OK</string>
-    <string name="CRASH_REPORTING_ENABLED">crash_reporting_enabled</string>
-    <string name="LOGGING_ENABLED">logging_enabled</string>
-    <string name="NOTIFICATION_ENABLED">notification_enabled</string>
-    <string name="AUXDATA">aux_data</string>
-    <string name="API_TOKEN">api_token</string>
-    <string name="upload_now">Upload Now!</string>
-    <string name="simulate_crash">Simulate Crash!</string>
-    <string name="send_stability_information">Send Stability Information</string>
-    <string name="send_stability_information_description">Sending stability information helps the Fairphone Software team to improve the stability of the phone.</string>
-    <string name="include_logfile_description">Including log files in the Crashreport makes it easier for the Fairphone team to assess the reason for crashes.</string>
-    <string name="include_logfiles">Include Logfiles</string>
-    <string name="extra_information">Extra Information</string>
-    <string name="device_information">Device Information:</string>
-    <string name="enable_notifications_description">Show notifications when sending/creating crashreports</string>
-    <string name="enable_notifications">Enable Notifications</string>
+    <string name="PREF_KEY_NAME" translatable="false">com.fairphone.com.shared_preferences</string>
+    <string name="PREF_KEY_WAS_PROPERLY_SHUTDOWN" translatable="false">shutdown_OK</string>
+    <string name="PREF_KEY_CRASH_REPORTING_ENABLED" translatable="false">crash_reporting_enabled</string>
+    <string name="PREF_KEY_LOGGING_OPTIONS" translatable="false">logging_enabled</string>
+    <string name="PREF_KEY_NOTIFICATION_ENABLED" translatable="false">notification_enabled</string>
+    <string name="PREF_KEY_AUXDATA" translatable="false">aux_data</string>
+    <string name="PREF_KEY_API_TOKEN" translatable="false">api_token</string>
+    <string name="PREF_KEY_UUID">com.fairphone.hiccup.UUID</string>
+    <string name="pref_title_enable_reporting">Send Stability Information</string>
+    <string name="pref_desc_enable_reporting">Sending stability information helps the Fairphone Software team to improve the stability of the phone.</string>
+    <string name="pref_desc_include_logfiles">Including log files in the reports allows the Fairphone software team to better diagnose to reasons for problems. You can decide to not send any logfiles. The default setting will send kernel logs, which do not include sensible private information.</string>
+    <string name="pref_tittle_additional_information">Extra Information</string>
     <string name="crash_detected_notification_title">Fairphone Hiccup</string>
     <string name="crash_detected_notification_text">Crash Detected. Generated report.</string>
     <string name="upload_error_notification_title">Fairphone Hiccup</string>
-    <string name="upload_error_notification_text">Could not upload Crashreport. Will retry later...</string>
+    <string name="upload_error_notification_text">Could not upload Crashreport. Will retry later…</string>
     <string name="upload_crashreport_notification_title">Fairphone Hiccup</string>
-    <string name="upload_crashreport_notification_text">Uploading Crashreport...</string>
-    <string name="hiccup_is_not_supported_on_your_device">Hiccup is currently unsupported on your device.</string>
-    <string name="UUID">com.fairphone.hiccup.UUID</string>
+    <string name="upload_crashreport_notification_text">Uploading Crashreport…</string>
+    <string name="hiccup_is_not_supported_on_your_device">Hiccup is currently not supported on your device.</string>
+    <string name="pref_title_use_mobile_data">Use mobile data connection</string>
+    <string name="pref_desc_use_mobile_data">Decide if reports should be send over WiFi only or also over your mobile data connection.</string>
+    <string name="pref_title_include_logfiles">Include Logfiles</string>
+    <string name="pref_desc_additional_information">Here you can set additional information that will be sent alongside the reports</string>
+    <string name="pref_title_link_IMEI">Link IMEI to reports</string>
+    <string name="pref_desc_link_IMEI">By default, Hiccup reports are anonymous: your device gets identified by a randomly generated identifier (UUID). You can, however, link your IMEI to the reports by checking this option. All past and future reports will be linked to your IMEI until you disable this option.</string>
+    <string name="pref_title_uuid">Device UUID</string>
+    <string name="perf_title_board_data">Board Date</string>
+    <string name="pref_cat_title_information">Hiccup Information</string>
+    <string name="pref_cat_title_hiccup_reporting">Hiccup Stability Reporting</string>
+    <string name="no_UUID_assigned_yet">No UUID assigned yet.</string>
+    <string name="PREF_BOARD_DATE">board_date</string>
+    <string name="PREF_STATISTICS">pref_statistics</string>
     <string-array name="include_logfile_choices">
+        <item>Do not send any log files</item>
+        <item>Include the last kernel log</item>
+    </string-array>
+    <string-array name="include_logfile_choices_keys">
         <item>None</item>
         <item>last_kmsg</item>
     </string-array>

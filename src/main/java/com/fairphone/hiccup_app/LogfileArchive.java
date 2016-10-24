@@ -58,7 +58,7 @@ public class LogfileArchive {
     /**
      * This generates a new Crashreport. It will create a new directory i
      */
-    static public LogfileArchive fetchCrashReportLogfiles(Context ctx, HiccupPreferences.IncludeLogfilesConfiguration conf) {
+    static public LogfileArchive fetchCrashReportLogfiles(Context ctx, HiccupSettings.IncludeLogFilesConfiguration conf) {
         List<LogFile> logFiles = getLogFiles(conf);
         if (logFiles.isEmpty()) return null;
         return createLogfilesArchive(ctx, logFiles);
@@ -85,7 +85,7 @@ public class LogfileArchive {
         }
     }
 
-    private static List<LogFile> getLogFiles(HiccupPreferences.IncludeLogfilesConfiguration conf) {
+    private static List<LogFile> getLogFiles(HiccupSettings.IncludeLogFilesConfiguration conf) {
         List<LogFile> logFiles= null;
         try {
             switch (conf) {
