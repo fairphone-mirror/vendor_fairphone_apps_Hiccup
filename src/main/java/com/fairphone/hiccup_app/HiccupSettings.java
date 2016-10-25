@@ -151,13 +151,20 @@ public class HiccupSettings extends PreferenceActivity implements SharedPreferen
         Preference logFilePreference = findPreference(getString(R.string.PREF_KEY_LOGGING_OPTIONS));
         String logfileChoice = getResources().getStringArray(R.array.include_logfile_choices)[getIncludeLogFilesConfiguration(this).ordinal()];
 
-        logFilePreference.setSummary(getString(R.string.pref_desc_include_logfiles) +"\n" +
+        logFilePreference.setSummary(getString(R.string.pref_desc_include_log_files) +"\n" +
                 "Current setting: " + logfileChoice);
     }
 
     @Override
     public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key) {
         updateView();
+    }
+
+    public static void setCrashReportingEnabled(Context context, boolean isChecked) {
+        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(context);
+        SharedPreferences.Editor editor = preferences.edit();
+        editor.putBoolean(context.getString(R.string.PREF_KEY_CRASH_REPORTING_ENABLED), isChecked);
+        editor.apply();
     }
 
     enum IncludeLogFilesConfiguration {

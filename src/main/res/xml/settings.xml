@@ -3,7 +3,7 @@
     <PreferenceCategory
         android:title="@string/pref_cat_title_hiccup_reporting">
 
-        <CheckBoxPreference
+        <SwitchPreference
             android:key="@string/PREF_KEY_CRASH_REPORTING_ENABLED"
             android:title="@string/pref_title_enable_reporting"
             android:summary="@string/pref_desc_enable_reporting"
@@ -11,8 +11,8 @@
 
         <ListPreference
             android:key="@string/PREF_KEY_LOGGING_OPTIONS"
-            android:title="@string/pref_title_include_logfiles"
-            android:summary="@string/pref_desc_include_logfiles"
+            android:title="@string/pref_title_include_log_files"
+            android:summary="@string/pref_desc_include_log_files"
             android:entries="@array/include_logfile_choices"
             android:entryValues="@array/include_logfile_choices_keys"
             android:defaultValue="last_kmsg"
@@ -25,13 +25,13 @@
             android:defaultValue=""
             />
 
-        <CheckBoxPreference
+        <SwitchPreference
             android:key="AllowUsingDataConnection"
             android:title="@string/pref_title_use_mobile_data"
             android:summary="@string/pref_desc_use_mobile_data"
             android:defaultValue="false"/>
 
-        <CheckBoxPreference
+        <SwitchPreference
             android:key="LinkIMEI"
             android:title="@string/pref_title_link_IMEI"
             android:summary="@string/pref_desc_link_IMEI"

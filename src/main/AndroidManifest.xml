@@ -13,6 +13,9 @@
     <uses-permission android:name="android.permission.DEVICE_POWER" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.STATUS_BAR"/>
+    <uses-permission android:name="android.permission.CHANGE_COMPONENT_ENABLED_STATE" />
+
 
     <application
         android:allowBackup="true"
@@ -21,6 +24,18 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
         <uses-library android:name="com.fairphone.hiccup" />
+
+        <activity android:name="com.fairphone.hiccup_app.HiccupUserConsentWizardActivity"
+            android:enabled="true"
+            android:excludeFromRecents="true"
+            android:screenOrientation="portrait">
+            <intent-filter android:priority="1">
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.LAUNCHER" />
+
+            </intent-filter>
+        </activity>
 
         <activity
             android:name="com.fairphone.hiccup_app.HiccupSettings"
