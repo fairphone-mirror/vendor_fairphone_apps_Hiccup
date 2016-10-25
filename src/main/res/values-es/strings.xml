@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources><string name="app_name">Hiccup</string>
+    <string name="yes_i_would_like_to_help">Sí, quiero ayudar</string>
+    <string name="pref_desc_enable_reporting">Información sobre la estabilidad, nos ayuda a mejorar Fairphone.</string>
+    <string name="pref_tittle_additional_information">Información extra</string>
+    <string name="pref_title_use_mobile_data">Usar datos móviles</string>
+    <string name="hiccup_is_not_supported_on_your_device">Hiccup es incompatible con tu dispositivo.</string>
+    <string name="pref_desc_use_mobile_data">Decidir si los reportes pueden ser enviados usando datos móviles.</string>
+    <string name="pref_title_include_log_files">Incluir archivo de registro</string>
+    <string name="pref_desc_additional_information">Aquí puedes incluir información adicional que será enviada junto con los reportes de estabilidad.</string>
+    <string name="pref_title_link_IMEI">Vincular número de IMEI a los reportes</string>
+    <string name="pref_desc_link_IMEI">Por defecto, los reportes de Hiccup son anónimos; tu dispositivo es identificado por un número que se genera aleatoria y automáticamente (UUID). Al habilitar esta opción, tu número de IMEI será vinculado a los reportes ya generados y los futuros reportes.</string>
+    <string name="pref_title_uuid">UUID del dispositivo</string>
+    <string name="pref_cat_title_information">Información sobre Hiccup</string>
+    <string name="pref_title_enable_reporting">Enviar información sobre estabilidad</string>
+    <string name="pref_desc_include_log_files">Incluyendo archivos de log que nos permite diagnosticar mejor los problemas. El ajuste predeterminado enviará kernel logs, que no incluyen datos personales.</string>
+    <string name="upload_error_notification_title">Fairphone Hiccup</string>
+    <string name="upload_crashreport_notification_title">Fairphone Hiccup</string>
+    <string name="next">OK</string>
+    <string name="perf_title_board_data">Fecha de fabricación de la placa de base</string>
+    <string name="pref_cat_title_hiccup_reporting">Hiccup informe de estabilidad</string>
+    <string name="no_UUID_assigned_yet">UUID todavía no asignado.</string>
+    <string name="wizard_greeting">Ayudenos a mejorar su experiencia con Fairphone</string>
+    <string name="wizard_header">Ayudenos a mejorar su experiencia con Fairphone</string>
+    <string name="wizard_consent_question"><![CDATA[<p>Al enviar automáticamente los datos de diagnóstico para Fairphone, usted está ayudando a nuestro equipo de software mejorar el Fairphone 2. No se incluirán los datos personales. Para obtener más información, visite <b>fairphone.com/stability-reporting</b>.</p><p>Siempre se puede cambiar esta configuración más adelante en Configuración -&gt; Mantenimiento -&gt; Hiccup Estabilidad de informes.</p>]]></string>
+</resources>

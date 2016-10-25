@@ -118,6 +118,20 @@ public class HiccupUserConsentWizardActivity extends Activity implements View.On
     }
 
     @Override
+    protected void onRestart() {
+        final View decorView = getWindow().getDecorView();
+        decorView.setSystemUiVisibility(UI_FLAGS);
+        super.onResume();
+    }
+
+    @Override
+    protected void onResume() {
+        final View decorView = getWindow().getDecorView();
+        decorView.setSystemUiVisibility(UI_FLAGS);
+        super.onResume();
+    }
+
+    @Override
     protected void onDestroy() {
         HiccupSettings.setCrashReportingEnabled(this, mIWantToHelpCheckBox.isChecked());
         super.onDestroy();

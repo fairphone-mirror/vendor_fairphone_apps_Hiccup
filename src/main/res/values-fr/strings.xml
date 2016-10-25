@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources><string name="app_name">Hiccup</string>
+    <string name="upload_error_notification_title">Fairphone Hiccup</string>
+    <string name="upload_crashreport_notification_title">Fairphone Hiccup</string>
+    <string name="yes_i_would_like_to_help">Oui, j\'accepte de participer</string>
+
+    <string name="wizard_header">Aidez nous à améliorer votre aventure Fairphone</string>
+    <string name="wizard_greeting">Aidez nous à améliorer votre aventure Fairphone</string>
+    <string name="next">OK</string>
+    <string name="wizard_consent_question"><![CDATA[<p>Vous pouvez participer à l\'amélioration du Fairphone 2 en acceptant l\'envoi automatique de données de diagnostique. Ces données sont anonymes et respectent votre vie privée. Visitez <b>fairphone.com/stability-reporting</b> pour de plus amples informations.</p><p>Ce paramètre est accessible à tout moment via Paramètres -&gt; Maintenance -&gt; Hiccup, Rapport de stabilité.</p>]]></string>
+
+    <string name="pref_title_enable_reporting">Envoyer les informations de stabilité</string>
+    <string name="pref_desc_enable_reporting">Les informations de stabilité nous aide à améliorer le comportement du Fairphone.</string>
+    <string name="pref_desc_include_log_files">Les journaux (\"logfiles\") permettent de diagnostiquer les problèmes. La configuration initiale envoie les journaux du noyau, aucune donnée privée n\'est collectée.</string>
+    <string name="pref_tittle_additional_information">Informations supplémentaires</string>
+    <string name="pref_title_include_log_files">Inclure les journaux</string>
+    <string name="pref_desc_additional_information">Définissez les informations supplémentaires qui seront envoyées avec les rapports.</string>
+    <string name="pref_title_link_IMEI">Lié le numéro IMEI aux rapports</string>
+    <string name="pref_desc_link_IMEI">Hiccup envoie des rapports anonymes par défaut; votre téléphone est identifié par un identifiant unique aléatoire (UUID). En activant cette option, vous liez votre numéro IMEI aux rapports passés et futurs.</string>
+    <string name="pref_title_uuid">Identifiant unique (UUID) du téléphone</string>
+    <string name="perf_title_board_data">Date d\'assemblage</string>
+    <string name="pref_cat_title_information">Informations liées à Hiccup</string>
+    <string name="pref_cat_title_hiccup_reporting">Hiccup, Rapport de stabilité</string>
+    <string name="no_UUID_assigned_yet">Aucun identifiant unique (UUID) n\'a été attribué.</string>
+    <string name="hiccup_is_not_supported_on_your_device">Hiccup n\'est pas compatible avec votre téléphone.</string>
+    <string name="pref_title_use_mobile_data">Utiliser les données (Internet) mobile</string>
+    <string name="pref_desc_use_mobile_data">Détermine si les rapports peuvent être envoyés grâce à votre connexion de données mobile.</string>
+    </resources>

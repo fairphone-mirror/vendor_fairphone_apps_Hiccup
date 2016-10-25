@@ -54,8 +54,8 @@
             android:title="Statistic"
             android:summary="XXX Crashreports generated\nXXX Crashreports uploaded\nLast sync: 08.15.4711"/>
 
-        <Preference
-            android:title="What data is sent?"
-            android:summary="Visit XXX to get to know what data Fairphone collects." />
+        <!--<Preference-->
+            <!--android:title="What data is sent?"-->
+            <!--android:summary="Visit XXX to get to know what data Fairphone collects." />-->
     </PreferenceCategory>
 </PreferenceScreen>

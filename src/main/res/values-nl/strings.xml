@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources><string name="app_name">Hiccup</string>
+    <string name="pref_title_enable_reporting">Stuur stabiliteit informatie</string>
+    <string name="pref_desc_enable_reporting">Stabiliteit informatie helpt ons om de Fairphone te verbeteren.</string>
+    <string name="pref_desc_include_log_files">Het bijvoegen van log bestanden zorgt ervoor dat wij beter een diagnose kunnen maken van problemen. De standaard instelling stuurt enkel kernel logs, deze bevatten geen persoonlijke gegevens.</string>
+    <string name="pref_tittle_additional_information">Extra informatie</string>
+    <string name="upload_error_notification_title">Fairphone Hiccup</string>
+    <string name="upload_crashreport_notification_title">Fairphone Hiccup</string>
+    <string name="hiccup_is_not_supported_on_your_device">Hiccup wordt momenteel niet ondersteund op jouw toestel.</string>
+    <string name="pref_title_use_mobile_data">Gebruik de mobiele data verbinding</string>
+    <string name="pref_desc_use_mobile_data">Kies of rapporten ook over de mobiele dataverbinding verstuurd mogen worden.</string>
+    <string name="pref_title_include_log_files">Voeg log bestanden toe</string>
+    <string name="pref_desc_additional_information">Hier kun je extra informatie plaatsen dat wordt meegestuurd met de stabiliteit rapporten.</string>
+    <string name="pref_title_link_IMEI">Link IMEI nummer met rapporten</string>
+    <string name="pref_desc_link_IMEI">Hiccup rapporten zijn standaard anoniem, het toestel is enkel identificeerbaar door een willekeurig gegenereerde identifier (UUID). Als je deze optie aanzet wordt het IMEI nummer gelinkt aan alle oude en nieuwe rapporten.</string>
+    <string name="pref_title_uuid">Toestel UUID</string>
+    <string name="perf_title_board_data">Board datum</string>
+    <string name="pref_cat_title_information">Hiccup informatie</string>
+    <string name="pref_cat_title_hiccup_reporting">Hiccup Stabiliteit Rapportage</string>
+    <string name="no_UUID_assigned_yet">Geen UUID toegewezen.</string>
+    <string name="wizard_greeting">Help ons om jouw Fairphone ervaring te verbeteren</string>
+    <string name="wizard_header">Help ons om jouw Fairphone ervaring te verbeteren</string>
+    <string name="next">OK</string>
+    <string name="wizard_consent_question"><![CDATA[<p>Door het automatisch sturen van diagnostische data naar Fairphone, help je ons software team met het verbeteren van de Fairphone 2. Er worden geen persoonlijke gegevens verstuurd. Voor meer informatie kijk op <b>fairphone.com/stability-reporting</b>.</p><p>Je kunt deze optie altijd wijzigen in Instellingen -&gt; Onderhoud -&gt; Hiccup Stabiliteit Rapportage.</p>]]></string>
+
+    <string name="yes_i_would_like_to_help">Ja, ik wil helpen</string>
+
+    </resources>
