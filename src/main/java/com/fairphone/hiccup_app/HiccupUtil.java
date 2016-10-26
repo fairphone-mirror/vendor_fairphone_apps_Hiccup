@@ -24,11 +24,15 @@ import android.util.Log;
 import com.fairphone.hiccup.HiccupdService;
 
 import java.io.BufferedReader;
+import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.Date;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 class HiccupUtil {
+    private static final String FILENAME_PROC_CPUINFO = "/proc/cpuinfo";
     static void LOG(String msg) {
         Log.i("HICCUP", msg);
     }
@@ -98,7 +102,7 @@ class HiccupUtil {
         return ret;
     }
 
-    static public int getVersionCode(Context ctx) {
+    public static int getVersionCode(Context ctx) {
         PackageInfo pInfo = null;
         try {
             pInfo = ctx.getPackageManager().getPackageInfo(ctx.getPackageName(), 0);
@@ -116,4 +120,37 @@ class HiccupUtil {
     static public Date getBoardDate() {
         return BoardDate.getBoardDate();
     }
+
+    /**
+     * Returns the Hardware value in /proc/cpuinfo, else returns "Unknown".
+     * @return a string that describes the processor
+     */
+    public static String getDeviceProcessorInfo() {
+        // Hardware : XYZ
+        final String PROC_HARDWARE_REGEX = "Hardware\\s*:\\s*(.*)$"; /* hardware string */
+
+        try {
+            BufferedReader reader = new BufferedReader(new FileReader(FILENAME_PROC_CPUINFO));
+            String cpuinfo;
+
+            try {
+                while (null != (cpuinfo = reader.readLine())) {
+                    if (cpuinfo.startsWith("Hardware")) {
+                        Matcher m = Pattern.compile(PROC_HARDWARE_REGEX).matcher(cpuinfo);
+                        if (m.matches()) {
+                            return m.group(1);
+                        }
+                    }
+                }
+                return "Unknown";
+            } finally {
+                reader.close();
+            }
+        } catch (IOException e) {
+            LOG("IO Exception when getting cpuinfo for Device Info screen");
+            return "Unknown";
+        }
+    }
+
+
 }

@@ -285,6 +285,7 @@ public class HiccupAPIClient
             requestData = new JSONObject();
             requestData.put("board_date",
                     new java.sql.Timestamp(HiccupUtil.getBoardDate().getTime()).toString());
+            requestData.put("chipset", HiccupUtil.getDeviceProcessorInfo());
 
         } catch (JSONException e) {
             e.printStackTrace();
