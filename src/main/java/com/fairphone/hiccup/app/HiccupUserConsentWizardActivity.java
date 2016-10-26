@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.fairphone.hiccup_app;
+package com.fairphone.hiccup.app;
 
 import android.app.Activity;
 import android.content.ComponentName;
@@ -33,6 +33,8 @@ import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.TextView;
 
+import com.fairphone.app.R;
+
 public class HiccupUserConsentWizardActivity extends Activity implements View.OnClickListener, CompoundButton.OnCheckedChangeListener {
 
     private Button mButtonNext;
@@ -48,7 +50,7 @@ public class HiccupUserConsentWizardActivity extends Activity implements View.On
     public static void disable(Context ctx) {
         try {
             PackageManager localPackageManager = ctx.getPackageManager();
-            localPackageManager.setComponentEnabledSetting(new ComponentName("com.fairphone.hiccup", "com.fairphone.hiccup.HiccupUserConsentWizardActivity"), PackageManager.COMPONENT_ENABLED_STATE_DISABLED, 1);
+            localPackageManager.setComponentEnabledSetting(new ComponentName("com.fairphone.hiccup.app", "com.fairphone.hiccup.app.HiccupUserConsentWizardActivity"), PackageManager.COMPONENT_ENABLED_STATE_DISABLED, 1);
         } catch (Exception e) {
         }
     }

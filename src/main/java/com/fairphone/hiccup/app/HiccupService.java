@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.fairphone.hiccup_app;
+package com.fairphone.hiccup.app;
 
 import android.app.AlarmManager;
 import android.app.IntentService;
@@ -23,6 +23,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.preference.PreferenceManager;
+
+import com.fairphone.app.R;
 
 import java.util.Date;
 

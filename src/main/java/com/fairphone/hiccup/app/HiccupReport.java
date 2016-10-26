@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.fairphone.hiccup_app;
+package com.fairphone.hiccup.app;
 
 import android.content.Context;
 

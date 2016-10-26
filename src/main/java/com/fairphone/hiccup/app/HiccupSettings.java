@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.fairphone.hiccup_app;
+package com.fairphone.hiccup.app;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -26,6 +26,8 @@ import android.preference.Preference;
 import android.preference.PreferenceActivity;
 import android.preference.PreferenceManager;
 import android.support.v4.content.LocalBroadcastManager;
+
+import com.fairphone.app.R;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;

@@ -4,7 +4,7 @@
     android:id="@+id/user_consent_wizard"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="com.fairphone.hiccup_app.HiccupUserConsentWizardActivity"
+    tools:context="com.fairphone.app.com.fairphone.hiccup.app.HiccupUserConsentWizardActivity"
     android:orientation="vertical">
 
     <include layout="@layout/header_wizard" />
