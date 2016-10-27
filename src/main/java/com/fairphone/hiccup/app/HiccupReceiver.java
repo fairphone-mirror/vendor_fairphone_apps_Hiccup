@@ -33,6 +33,12 @@ public class HiccupReceiver extends BroadcastReceiver {
             context.startService(pushIntent);
         }
 
+        if (intent.getAction().equals("android.provider.Telephony.SECRET_CODE")) {
+            Intent activityIntent = new Intent(context,HiccupSettings.class);
+            activityIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            context.startActivity(activityIntent);
+        }
+
         /* Everything below here we only want to do if Hiccupd is running */
         if (!HiccupUtil.isHiccupdRunning()) {
             HiccupUtil.LOG("Hiccup is not running.");
