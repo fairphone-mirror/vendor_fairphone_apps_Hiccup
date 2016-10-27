@@ -33,7 +33,7 @@ import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.TextView;
 
-import com.fairphone.app.R;
+import com.fairphone.hiccup.app.R;
 
 public class HiccupUserConsentWizardActivity extends Activity implements View.OnClickListener, CompoundButton.OnCheckedChangeListener {
 

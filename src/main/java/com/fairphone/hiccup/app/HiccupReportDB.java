@@ -171,9 +171,8 @@ class HiccupReportDB {
 
         long ret[] = new long[c.getCount()];
         int i = 0;
-
         while (c.moveToNext()) {
-            ret[i] = c.getLong(c.getColumnIndexOrThrow(HiccupReportDBContract.reportEntry._ID));
+            ret[i++] = c.getLong(c.getColumnIndexOrThrow(HiccupReportDBContract.reportEntry._ID));
         }
         c.close();
         db.close();

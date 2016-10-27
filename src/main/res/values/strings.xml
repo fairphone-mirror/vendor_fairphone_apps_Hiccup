@@ -40,6 +40,7 @@
     </string>
 
     <string name="yes_i_would_like_to_help">Yes, I want to help</string>
+    <string name="PREF_KEY_ALLOW_MOBILE_DATA">AllowUsingDataConnection</string>
 
     <string-array name="include_logfile_choices">
         <item>Do not send any log files</item>

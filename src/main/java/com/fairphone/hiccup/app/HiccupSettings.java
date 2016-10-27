@@ -27,7 +27,7 @@ import android.preference.PreferenceActivity;
 import android.preference.PreferenceManager;
 import android.support.v4.content.LocalBroadcastManager;
 
-import com.fairphone.app.R;
+import com.fairphone.hiccup.app.R;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -47,6 +47,11 @@ public class HiccupSettings extends PreferenceActivity implements SharedPreferen
         return preferences.getString(ctx.getString(R.string.PREF_KEY_AUXDATA), "N/A");
     }
 
+    public static boolean isMobileDataAllowed(Context ctx) {
+        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(ctx);
+        return preferences.getBoolean(ctx.getString(R.string.PREF_KEY_ALLOW_MOBILE_DATA), false);
+    }
+
     public static void setLastHeartbeatDate(Context ctx, Date date) {
         SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(ctx);
         SharedPreferences.Editor editor = preferences.edit();
@@ -57,6 +62,19 @@ public class HiccupSettings extends PreferenceActivity implements SharedPreferen
     public static Date getLastHeartbeatDate(Context ctx) {
         SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(ctx);
         return new Date(preferences.getLong("com.fairphone.hiccup.last_heartbeat_date", 0));
+    }
+
+
+    public static void setLastSyncDate(Context ctx, Date date) {
+        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(ctx);
+        SharedPreferences.Editor editor = preferences.edit();
+        editor.putLong("com.fairphone.hiccup.last_sync_date", date.getTime());
+        editor.apply();
+    }
+
+    public static Date getLastSyncDate(Context ctx) {
+        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(ctx);
+        return new Date(preferences.getLong("com.fairphone.hiccup.last_sync_date", 0));
     }
 
     public static IncludeLogFilesConfiguration getIncludeLogFilesConfiguration(Context ctx) {
@@ -81,6 +99,9 @@ public class HiccupSettings extends PreferenceActivity implements SharedPreferen
         addPreferencesFromResource(R.xml.settings);
         updateView();
         getPreferenceScreen().getSharedPreferences().registerOnSharedPreferenceChangeListener(this);
+        Intent pushIntent = new Intent(this, HiccupService.class);
+        pushIntent.setAction(HiccupService.ACTION_GENERATE_FAKE_REPORT);
+        this.startService(pushIntent);
     }
 
     protected void onStart() {
@@ -132,8 +153,9 @@ public class HiccupSettings extends PreferenceActivity implements SharedPreferen
         Preference uuidPreference = findPreference(getString(R.string.PREF_KEY_UUID));
         uuidPreference.setSummary(getUUID(this));
 
+
         String boardDateString = new SimpleDateFormat("yyyy-MM-dd").format(HiccupUtil.getBoardDate());
-        String lastSyncDateString = new SimpleDateFormat("yyyy-MM-dd").format(getLastHeartbeatDate(this));
+        String lastSyncDateString = new SimpleDateFormat("yyyy-MM-dd").format(getLastSyncDate(this));
 
         if ("1970-01-01".equals(lastSyncDateString)) {
             lastSyncDateString = "Never";

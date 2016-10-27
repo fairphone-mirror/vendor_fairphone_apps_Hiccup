@@ -23,7 +23,7 @@ import android.net.NetworkInfo;
 import android.preference.PreferenceManager;
 import android.support.annotation.NonNull;
 
-import com.fairphone.app.R;
+import com.fairphone.hiccup.app.R;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -83,6 +83,9 @@ public class HiccupAPIClient
             throws HiccupServerCommunicationException,
             SendingOverMobileDataProhibitedException,
             HiccupServerProtocolViolationException {
+        if (report == null) {
+            return;
+        }
         switch (report.getReportType()) {
             case HiccupReport.TYPE_CRASH_REPORT:
             case HiccupReport.TYPE_FAKE_REPORT:
@@ -149,8 +152,9 @@ public class HiccupAPIClient
         if (! responseJSON.has("device_local_id") )
             throw new HiccupServerProtocolViolationException();
         try {
-            return Integer.valueOf(responseJSON.getString("device_local_ID"));
+            return Integer.valueOf(responseJSON.getString("device_local_id"));
         } catch (JSONException e) {
+            HiccupUtil.LOG(e.getMessage());
             throw new HiccupServerProtocolViolationException();
         }
     }
@@ -172,12 +176,12 @@ public class HiccupAPIClient
             requestBuilder.url(url);
             /* if we are registered use our token for authentication */
             if (isRegistered()) {
-                requestBuilder.addHeader("Authentication:", "Token " + mToken);
+                requestBuilder.addHeader("Authorization", "Token " + mToken);
             }
             requestBuilder.post(RequestBody.create(MediaType.parse("application/json"),
                     requestData.toString()));
             Response response = client.newCall(requestBuilder.build()).execute();
-            if (response.isSuccessful()) {
+            if (!response.isSuccessful()) {
                 throw new HiccupServerCommunicationException();
             }
             return new JSONObject(response.body().string());
@@ -208,10 +212,11 @@ public class HiccupAPIClient
                     getHiccupURL(),
                     "api/v1/devices/"
                             + mUuid
-                            + "crashreports/"
+                            + "/crashreports/"
                             + report.getServerSideLocalId()
-                            + "/put_logfile/logfile_archive.zip"));
-            requestBuilder.put(multipartBodyBuilder.build());
+                            + "/logfile_put/logfile_archive.zip/"));
+            requestBuilder.addHeader("Authorization", "Token " + mToken);
+            requestBuilder.post(multipartBodyBuilder.build());
             Response response = client.newCall(requestBuilder.build()).execute();
             if (response.isSuccessful()) {
                 return;
@@ -258,7 +263,7 @@ public class HiccupAPIClient
             throw new HiccupServerCommunicationException();
         }
         JSONObject responseJSON = performHiccupCall("api/v1/heartbeats/", requestData);
-        if (! responseJSON.has("device_local_id") )
+        if (!responseJSON.has("device_local_id") )
             throw new HiccupServerProtocolViolationException();
         report.setUploadCompleted(true);
         report.save(mContext);
@@ -270,6 +275,8 @@ public class HiccupAPIClient
     }
 
     private void checkDataConnection() throws SendingOverMobileDataProhibitedException {
+        if (HiccupSettings.isMobileDataAllowed(mContext))
+            return;
         ConnectivityManager connMgr = (ConnectivityManager)
                 mContext.getSystemService(Context.CONNECTIVITY_SERVICE);
         NetworkInfo networkInfo = connMgr.getNetworkInfo(ConnectivityManager.TYPE_WIFI);
@@ -313,7 +320,7 @@ public class HiccupAPIClient
     public String getUUID() {return mUuid;}
 
     private URL getHiccupURL() {
-        String ret = "https://api.fairphone.software/hiccup/crashreport/";
+        String ret = "https://api.fairphone.software/stg/hiccup/";
         try {
             Process proc = Runtime.getRuntime().exec(new String[]{"/system/bin/getprop", "persist.fp.hiccup.url"});
             BufferedReader reader = new BufferedReader(new InputStreamReader(proc.getInputStream()));

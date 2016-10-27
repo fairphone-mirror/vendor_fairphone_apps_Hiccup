@@ -24,16 +24,16 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.preference.PreferenceManager;
 
-import com.fairphone.app.R;
+import com.fairphone.hiccup.app.R;
 
 import java.util.Date;
 
 public class HiccupService extends IntentService {
-    static final String ACTION_REBOOT_COMPLETE = "com.fairphone.hiccup.action.REBOOT_COMPLETED";
-    static final String ACTION_SHUTDOWN        = "com.fairphone.hiccup.action.SHUTDOWN";
-    static final String ACTION_CHECK_UPLOAD    = "com.fairphone.hiccup.action.CHECK_UPLOAD";
-    static final String ACTION_GENERATE_FAKE_REPORT = "com.fairphone.hiccup.action.SIMULATE_CRASH";
-    static final String ACTION_CHECK_HEARTBEAT  = "com.fairphone.hiccup.action.CHECK_PING_BACK";
+    static final String ACTION_REBOOT_COMPLETE = "com.fairphone.hiccup.app.action.REBOOT_COMPLETED";
+    static final String ACTION_SHUTDOWN        = "com.fairphone.hiccup.app.action.SHUTDOWN";
+    static final String ACTION_CHECK_UPLOAD    = "com.fairphone.hiccup.app.action.CHECK_UPLOAD";
+    static final String ACTION_GENERATE_FAKE_REPORT = "com.fairphone.hiccup.app.action.SIMULATE_CRASH";
+    static final String ACTION_CHECK_HEARTBEAT  = "com.fairphone.hiccup.app.action.CHECK_PING_BACK";
 
     static private final long HEARTBEAT_INTERVAL_MS = 24*60*60*1000;
 
@@ -104,10 +104,14 @@ public class HiccupService extends IntentService {
     }
 
     private void detectAndRegisterCrash() {
+        HiccupUtil.LOG("Reboot complete: Checking reboot state.");
         if (!wasProperlyShutdown()
                 && HiccupSettings.isCrashReportingEnabled(this)
                 && HiccupUtil.isHiccupdRunning()) {
+            HiccupUtil.LOG("Reboot complete: Crash detected.");
             HiccupReport.createCrashReport(this);
+        } else {
+            HiccupUtil.LOG("Reboot complete: No Crash detected.");
         }
     }
 

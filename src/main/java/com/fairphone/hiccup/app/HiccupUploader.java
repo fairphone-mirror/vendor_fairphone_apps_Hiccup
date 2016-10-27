@@ -21,6 +21,8 @@ import android.content.Intent;
 import android.os.AsyncTask;
 import android.support.v4.content.LocalBroadcastManager;
 
+import java.util.Date;
+
 
 /**
  * This is convenience class for uploading reports. It wraps the synchronous
@@ -48,13 +50,14 @@ public class HiccupUploader {
                     sendUploadProgressBroadcast(uploaded_count, size);
                 }
             } catch (HiccupAPIClient.SendingOverMobileDataProhibitedException e) {
-                e.printStackTrace();
+                HiccupUtil.LOG("Not allowed over mobile data.");
             } catch (HiccupAPIClient.HiccupServerProtocolViolationException e) {
-                e.printStackTrace();
+                HiccupUtil.LOG("Could not communicate with Hiccup Server.");
             } catch (HiccupAPIClient.HiccupServerCommunicationException e) {
-                e.printStackTrace();
+                HiccupUtil.LOG("Could not communicate with Hiccup Server.");
             }
             sendUploadFinishedBroadcast(uploaded_count);
+            HiccupSettings.setLastSyncDate(mContext, new Date());
             return uploaded_count;
         }
     }
@@ -67,7 +70,7 @@ public class HiccupUploader {
 
     private Context mContext;
     private final LocalBroadcastManager broadcastManager;
-    private UploaderTask mUploaderTask;
+    UploaderTask mUploaderTask;
 
     private void sendUploadStartedBroadcast(long count) {
         Intent intent = new Intent(upload_started_action);
@@ -90,8 +93,8 @@ public class HiccupUploader {
 
     private HiccupUploader(Context ctx) {
         this.mContext = ctx;
-        mUploaderTask = new UploaderTask();
         broadcastManager = LocalBroadcastManager.getInstance(ctx);
+        mUploaderTask = new UploaderTask();
     }
 
     /**
@@ -102,10 +105,9 @@ public class HiccupUploader {
      * @param ctx
      */
     public static void trigger(Context ctx) {
-        if (instance == null) {
-            instance = new HiccupUploader(ctx);
-        }
-        instance.mUploaderTask.executeOnExecutor(AsyncTask.SERIAL_EXECUTOR);
+        HiccupUploader uploader = new HiccupUploader(ctx);
+
+        uploader.mUploaderTask.executeOnExecutor(AsyncTask.SERIAL_EXECUTOR);
     }
 
 }

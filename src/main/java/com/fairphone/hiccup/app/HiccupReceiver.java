@@ -35,6 +35,7 @@ public class HiccupReceiver extends BroadcastReceiver {
 
         /* Everything below here we only want to do if Hiccupd is running */
         if (!HiccupUtil.isHiccupdRunning()) {
+            HiccupUtil.LOG("Hiccup is not running.");
             return;
         }
 

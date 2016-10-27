@@ -71,7 +71,9 @@ public class HiccupReport {
         getLogFiles(ctx, ret);
 
         HiccupReportDB db = new HiccupReportDB(ctx);
-        return db.putReport(ret);
+        ret = db.putReport(ret);
+        HiccupUploader.trigger(ctx);
+        return ret;
     }
 
     public void save(Context ctx) {

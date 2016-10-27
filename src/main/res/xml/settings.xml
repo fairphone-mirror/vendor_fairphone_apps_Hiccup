@@ -26,7 +26,7 @@
             />
 
         <SwitchPreference
-            android:key="AllowUsingDataConnection"
+            android:key="@string/PREF_KEY_ALLOW_MOBILE_DATA"
             android:title="@string/pref_title_use_mobile_data"
             android:summary="@string/pref_desc_use_mobile_data"
             android:defaultValue="false"/>
