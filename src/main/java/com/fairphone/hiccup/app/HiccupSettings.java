@@ -26,6 +26,9 @@ import android.preference.Preference;
 import android.preference.PreferenceActivity;
 import android.preference.PreferenceManager;
 import android.support.v4.content.LocalBroadcastManager;
+import android.util.AttributeSet;
+import android.view.View;
+import android.widget.Toast;
 
 import com.fairphone.hiccup.app.R;
 
@@ -33,9 +36,9 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 
 
-public class HiccupSettings extends PreferenceActivity implements SharedPreferences.OnSharedPreferenceChangeListener {
+public class HiccupSettings extends PreferenceActivity implements SharedPreferences.OnSharedPreferenceChangeListener, Preference.OnPreferenceClickListener {
     private BroadcastReceiver mReceiver;
-
+    private int mClicked =0;
 
     public static boolean isCrashReportingEnabled(Context ctx) {
         SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(ctx);
@@ -177,6 +180,8 @@ public class HiccupSettings extends PreferenceActivity implements SharedPreferen
 
         logFilePreference.setSummary(getString(R.string.pref_desc_include_log_files) +"\n" +
                 "Current setting: " + logfileChoice);
+
+        boardDatePreference.setOnPreferenceClickListener(this);
     }
 
     @Override
@@ -189,6 +194,15 @@ public class HiccupSettings extends PreferenceActivity implements SharedPreferen
         SharedPreferences.Editor editor = preferences.edit();
         editor.putBoolean(context.getString(R.string.PREF_KEY_CRASH_REPORTING_ENABLED), isChecked);
         editor.apply();
+    }
+
+    @Override
+    public boolean onPreferenceClick(Preference preference) {
+        if (++mClicked > 10) {
+            HiccupUserConsentWizardActivity.enable(this);
+            Toast.makeText(this,"Re-enabled user consent question.", Toast.LENGTH_LONG);
+        }
+        return false;
     }
 
     enum IncludeLogFilesConfiguration {

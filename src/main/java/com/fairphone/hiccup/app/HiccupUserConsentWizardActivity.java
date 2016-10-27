@@ -52,7 +52,19 @@ public class HiccupUserConsentWizardActivity extends Activity implements View.On
             PackageManager localPackageManager = ctx.getPackageManager();
             localPackageManager.setComponentEnabledSetting(new ComponentName("com.fairphone.hiccup.app", "com.fairphone.hiccup.app.HiccupUserConsentWizardActivity"), PackageManager.COMPONENT_ENABLED_STATE_DISABLED, 1);
         } catch (Exception e) {
+            HiccupUtil.LOG("Could not disable Wizard Component.");
         }
+        HiccupUtil.LOG("Disabled setup wizard.\n");
+    }
+
+    public static void enable(Context ctx) {
+        try {
+            PackageManager localPackageManager = ctx.getPackageManager();
+            localPackageManager.setComponentEnabledSetting(new ComponentName("com.fairphone.hiccup.app", "com.fairphone.hiccup.app.HiccupUserConsentWizardActivity"), PackageManager.COMPONENT_ENABLED_STATE_ENABLED, 1);
+        } catch (Exception e) {
+            HiccupUtil.LOG("Could not enable Wizard Component.");
+        }
+        HiccupUtil.LOG("Enabled setup wizard.\n");
     }
 
     boolean isOwner()
@@ -107,7 +119,7 @@ public class HiccupUserConsentWizardActivity extends Activity implements View.On
 
     @Override
     protected void onDestroy() {
-        //disable(this);
+        disable(this);
         super.onDestroy();
     }
 
