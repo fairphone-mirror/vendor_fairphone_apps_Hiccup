@@ -31,11 +31,11 @@
             android:summary="@string/pref_desc_use_mobile_data"
             android:defaultValue="false"/>
 
-        <SwitchPreference
-            android:key="LinkIMEI"
-            android:title="@string/pref_title_link_IMEI"
-            android:summary="@string/pref_desc_link_IMEI"
-            />
+        <!--<SwitchPreference-->
+            <!--android:key="LinkIMEI"-->
+            <!--android:title="@string/pref_title_link_IMEI"-->
+            <!--android:summary="@string/pref_desc_link_IMEI"-->
+            <!--/>-->
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/pref_cat_title_information">
