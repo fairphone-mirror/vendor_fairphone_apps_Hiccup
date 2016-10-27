@@ -102,9 +102,6 @@ public class HiccupSettings extends PreferenceActivity implements SharedPreferen
         addPreferencesFromResource(R.xml.settings);
         updateView();
         getPreferenceScreen().getSharedPreferences().registerOnSharedPreferenceChangeListener(this);
-        Intent pushIntent = new Intent(this, HiccupService.class);
-        pushIntent.setAction(HiccupService.ACTION_GENERATE_FAKE_REPORT);
-        this.startService(pushIntent);
     }
 
     protected void onStart() {
