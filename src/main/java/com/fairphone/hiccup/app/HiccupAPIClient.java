@@ -320,7 +320,7 @@ public class HiccupAPIClient
     public String getUUID() {return mUuid;}
 
     private URL getHiccupURL() {
-        String ret = "https://api.fairphone.software/stg/hiccup/";
+        String ret = "https://api.fairphone.software/hiccup/";
         try {
             Process proc = Runtime.getRuntime().exec(new String[]{"/system/bin/getprop", "persist.fp.hiccup.url"});
             BufferedReader reader = new BufferedReader(new InputStreamReader(proc.getInputStream()));
