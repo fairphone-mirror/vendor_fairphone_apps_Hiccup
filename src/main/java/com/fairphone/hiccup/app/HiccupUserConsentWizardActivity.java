@@ -119,7 +119,7 @@ public class HiccupUserConsentWizardActivity extends Activity implements View.On
 
     @Override
     protected void onDestroy() {
-        disable(this);
+        HiccupSettings.setCrashReportingEnabled(this, mIWantToHelpCheckBox.isChecked());
         super.onDestroy();
     }
 
@@ -131,11 +131,9 @@ public class HiccupUserConsentWizardActivity extends Activity implements View.On
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         if ((keyCode == KeyEvent.KEYCODE_HOME)) {
-            disable(this);
             finish();
         }
         if ((keyCode == KeyEvent.KEYCODE_BACK)) {
-            disable(this);
             finish();
         }
         return super.onKeyDown(keyCode, event);
@@ -143,8 +141,10 @@ public class HiccupUserConsentWizardActivity extends Activity implements View.On
 
     @Override
     public void onClick(View v) {
-        if (v==mButtonNext)
+        if (v==mButtonNext) {
+            HiccupUserConsentWizardActivity.disable(this);
             this.finish();
+        }
     }
 
     @Override
