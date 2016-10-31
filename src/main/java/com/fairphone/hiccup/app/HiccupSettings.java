@@ -26,11 +26,7 @@ import android.preference.Preference;
 import android.preference.PreferenceActivity;
 import android.preference.PreferenceManager;
 import android.support.v4.content.LocalBroadcastManager;
-import android.util.AttributeSet;
-import android.view.View;
 import android.widget.Toast;
-
-import com.fairphone.hiccup.app.R;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -157,7 +153,7 @@ public class HiccupSettings extends PreferenceActivity implements SharedPreferen
         String boardDateString = new SimpleDateFormat("yyyy-MM-dd").format(HiccupUtil.getBoardDate());
         String lastSyncDateString = new SimpleDateFormat("yyyy-MM-dd").format(getLastSyncDate(this));
 
-        if ("1970-01-01".equals(lastSyncDateString)) {
+        if (lastSyncDateString.startsWith("19")) {
             lastSyncDateString = "Never";
         }
 
