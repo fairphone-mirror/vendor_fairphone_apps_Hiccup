@@ -1,4 +1,4 @@
-package com.fairphone.hiccup.app;
+    package com.fairphone.hiccup.app;
 
 import android.util.Log;
 
@@ -48,13 +48,15 @@ public class BoardDate {
     }
 
     private static Date readBoardDate() {
-        long startTime;
+        long startTime = 0;
+        try {
+            byte[] boardFile = getBoardDateFileInByteArray();
 
-        byte[] boardFile = getBoardDateFileInByteArray();
-
-        String strDate = bytesToHex(boardFile);
-        startTime = getTimeInMilliseconds(strDate);
-
+            String strDate = bytesToHex(boardFile);
+            startTime = getTimeInMilliseconds(strDate);
+        } catch (Exception e) {
+            Log.e(TAG,"Unknown error while reading board date; using default", e);
+        }
         return new Date(startTime);
     }
 
