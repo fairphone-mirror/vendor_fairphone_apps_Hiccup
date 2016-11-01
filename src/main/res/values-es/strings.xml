@@ -13,7 +13,7 @@
     <string name="pref_title_uuid">UUID del dispositivo</string>
     <string name="pref_cat_title_information">Información sobre Hiccup</string>
     <string name="pref_title_enable_reporting">Enviar información sobre estabilidad</string>
-    <string name="pref_desc_include_log_files">Incluyendo archivos de log que nos permite diagnosticar mejor los problemas. El ajuste predeterminado enviará kernel logs, que no incluyen datos personales.</string>
+    <string name="pref_desc_include_log_files">Incluir archivos de registro nos permite diagnosticar los problemas. La configuración de fabrica permite enviar registros del Kernel, que no incluye ningún tipo de información personal.</string>
     <string name="upload_error_notification_title">Fairphone Hiccup</string>
     <string name="upload_crashreport_notification_title">Fairphone Hiccup</string>
     <string name="next">OK</string>
