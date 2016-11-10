@@ -19,6 +19,8 @@ package com.fairphone.hiccup.app;
 import android.content.Context;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.os.UserHandle;
+import android.os.UserManager;
 import android.util.Log;
 
 import com.fairphone.hiccup.HiccupdService;
@@ -27,6 +29,7 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.lang.Process;
 import java.util.Date;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -153,4 +156,16 @@ class HiccupUtil {
     }
 
 
+    public static boolean isOwner(Context ctx)
+    {
+        UserHandle userHandle = android.os.Process.myUserHandle();
+        UserManager userManager = (UserManager) ctx.getSystemService(Context.USER_SERVICE);
+        if(null != userManager)
+        {
+            long userSerialNumber = userManager.getSerialNumberForUser(userHandle);
+            return 0 == userSerialNumber;
+        }
+        else
+            return false;
+    }
 }

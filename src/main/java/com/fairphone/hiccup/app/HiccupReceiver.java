@@ -27,6 +27,10 @@ public class HiccupReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
 
+        if(!HiccupUtil.isOwner(context)) {
+            return;
+        }
+
         if (intent.getAction().equals("android.net.conn.CONNECTIVITY_CHANGE")) {
             Intent pushIntent = new Intent(context, HiccupService.class);
             pushIntent.setAction(HiccupService.ACTION_CHECK_UPLOAD);

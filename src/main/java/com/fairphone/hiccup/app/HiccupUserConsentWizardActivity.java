@@ -22,9 +22,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
-import android.os.Process;
-import android.os.UserHandle;
-import android.os.UserManager;
 import android.text.Html;
 import android.view.KeyEvent;
 import android.view.View;
@@ -32,8 +29,6 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.TextView;
-
-import com.fairphone.hiccup.app.R;
 
 public class HiccupUserConsentWizardActivity extends Activity implements View.OnClickListener, CompoundButton.OnCheckedChangeListener {
 
@@ -67,25 +62,13 @@ public class HiccupUserConsentWizardActivity extends Activity implements View.On
         HiccupUtil.LOG("Enabled setup wizard.\n");
     }
 
-    boolean isOwner()
-    {
-        UserHandle userHandle = Process.myUserHandle();
-        UserManager userManager = (UserManager) getSystemService(Context.USER_SERVICE);
-        if(null != userManager)
-        {
-            long userSerialNumber = userManager.getSerialNumberForUser(userHandle);
-            return 0 == userSerialNumber;
-        }
-        else
-            return false;
-    }
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        final boolean isOwner = isOwner();
+        final boolean isOwner = HiccupUtil.isOwner(this);
 
         if (!isOwner) {
+            HiccupUserConsentWizardActivity.disable(this);
             finish();
         }
 
