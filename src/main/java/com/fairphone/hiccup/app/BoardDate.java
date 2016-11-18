@@ -1,4 +1,4 @@
-    package com.fairphone.hiccup.app;
+package com.fairphone.hiccup.app;
 
 import android.util.Log;
 
@@ -7,8 +7,10 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.util.Calendar;
+import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Locale;
+import java.util.TimeZone;
 
 /**
  * Copyright 2016 Fairphone B.V.
@@ -35,6 +37,9 @@ public class BoardDate {
      */
 
     private static final String BOARD_DATE_FILE = "/persist/board_date.bin";
+    private static final String BOARD_DATE_FORMAT = "yyyyMMddHH";
+    private static final String BOARD_DATE_TIMEZONE = "Asia/Shanghai";
+    private static final long DEFAULT_BOARD_DATE_TIMESTAMP = 0L;
 
     private static Date boardDate = null;
 
@@ -48,16 +53,22 @@ public class BoardDate {
     }
 
     private static Date readBoardDate() {
-        long startTime = 0;
-        try {
-            byte[] boardFile = getBoardDateFileInByteArray();
+        Date boardDate;
 
-            String strDate = bytesToHex(boardFile);
-            startTime = getTimeInMilliseconds(strDate);
+        try {
+            final byte[] boardFile = getBoardDateFileInByteArray();
+            final String strDate = bytesToHex(boardFile);
+            final SimpleDateFormat format = new SimpleDateFormat(BOARD_DATE_FORMAT, Locale.US);
+            format.setTimeZone(TimeZone.getTimeZone(BOARD_DATE_TIMEZONE));
+
+            // we want to ignore the time for anonymity
+            boardDate = format.parse(strDate.substring(0,10));
         } catch (Exception e) {
-            Log.e(TAG,"Unknown error while reading board date; using default", e);
+            Log.e(TAG, "Unknown error while reading board date; using default", e);
+            boardDate = new Date(DEFAULT_BOARD_DATE_TIMESTAMP);
         }
-        return new Date(startTime);
+
+        return boardDate;
     }
 
     private static byte[] getBoardDateFileInByteArray()
@@ -88,25 +99,6 @@ public class BoardDate {
             hexChars[j * 2 + 1] = hexArray[v & 0x0F];
         }
         return new String(hexChars);
-    }
-
-    private static long getTimeInMilliseconds(String date)
-    {
-        Calendar cal = Calendar.getInstance();
-
-        try {
-            cal.set(Calendar.YEAR, Integer.parseInt(date.substring(0, 4)));
-            cal.set(Calendar.MONTH, Integer.parseInt(date.substring(4, 6)));
-            cal.set(Calendar.DAY_OF_MONTH, Integer.parseInt(date.substring(6, 8)));
-            cal.set(Calendar.HOUR_OF_DAY, 0);
-            cal.set(Calendar.MINUTE, 0);
-            cal.set(Calendar.SECOND, 0);
-        }
-        catch (NumberFormatException e) {
-            Log.e(TAG, "Parse Exception", e);
-            return 0;
-        }
-        return cal.getTimeInMillis();
     }
 }
 
