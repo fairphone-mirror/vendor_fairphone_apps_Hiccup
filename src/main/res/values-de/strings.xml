@@ -19,7 +19,7 @@
     <string name="pref_cat_title_hiccup_reporting">Hiccup Stabilitätsberichte</string>
     <string name="no_UUID_assigned_yet">Noch keine UUID zugewiesen.</string>
     <string name="wizard_greeting">Hilf uns dein Fairphone zu verbessern</string>
-    <string name="wizard_header">Hilf und dein Fairphone zu verbessern</string>
+    <string name="wizard_header">Hilf uns dein Fairphone zu verbessern</string>
     <string name="next">Okay</string>
     <string name="wizard_consent_question"><![CDATA[<p>Indem du automatisch Diagnosedaten an Fairphone sendest, hilfst du uns das Fairphone 2 zu verbessern. Diese Daten beinhalten keine persönlichen Informationen und unterstützen das Fairphone Softwareteam Probleme festzustellen und sie zu beheben. Für weitere Informationen besuche <b>fairphone.com/stability-reporting</b>.</p><p>Du kannst diese Einstellung jederzeit in Einstellungen -&gt; Wartung -&gt; Hiccup Stabilitätsberichte ändern.</p>]]></string>
 
