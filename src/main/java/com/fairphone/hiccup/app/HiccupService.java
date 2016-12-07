@@ -46,6 +46,7 @@ public class HiccupService extends IntentService {
     protected void onHandleIntent(Intent intent) {
         if (intent != null) {
             final String action = intent.getAction();
+            if (!HiccupSettings.isCrashReportingEnabled(this)) { return; }
             if (ACTION_REBOOT_COMPLETE.equals(action)) {
                 handleRebootComplete();
             }
@@ -65,6 +66,7 @@ public class HiccupService extends IntentService {
     }
 
     private void generateFakeCrashReport() {
+        if (!HiccupSettings.isCrashReportingEnabled(this)) { return; }
         HiccupReport.createFakeCrashReport(this);
     }
 
@@ -84,6 +86,7 @@ public class HiccupService extends IntentService {
     }
 
     private void checkAndSetHeartbeatTimer() {
+
         Date lastHeartbeatDate = HiccupSettings.getLastHeartbeatDate(this);
         Date now = new Date();
         if (now.getTime() - lastHeartbeatDate.getTime() > HEARTBEAT_INTERVAL_MS

@@ -149,7 +149,6 @@ public class HiccupSettings extends PreferenceActivity implements SharedPreferen
         Preference uuidPreference = findPreference(getString(R.string.PREF_KEY_UUID));
         uuidPreference.setSummary(getUUID(this));
 
-
         String boardDateString = new SimpleDateFormat("yyyy-MM-dd").format(HiccupUtil.getBoardDate());
         String lastSyncDateString = new SimpleDateFormat("yyyy-MM-dd").format(getLastSyncDate(this));
 

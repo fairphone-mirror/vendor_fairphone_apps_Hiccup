@@ -52,9 +52,11 @@ public class HiccupUploader {
             } catch (HiccupAPIClient.SendingOverMobileDataProhibitedException e) {
                 HiccupUtil.LOG("Not allowed over mobile data.");
             } catch (HiccupAPIClient.HiccupServerProtocolViolationException e) {
-                HiccupUtil.LOG("Could not communicate with Hiccup Server.");
+                HiccupUtil.LOG("Cannot understand the server.");
             } catch (HiccupAPIClient.HiccupServerCommunicationException e) {
                 HiccupUtil.LOG("Could not communicate with Hiccup Server.");
+            } catch (HiccupAPIClient.HiccupServerReportingNotEnabledException e) {
+                HiccupUtil.LOG("Hiccup reporting is disabled.");
             }
             sendUploadFinishedBroadcast(uploaded_count);
             HiccupSettings.setLastSyncDate(mContext, new Date());

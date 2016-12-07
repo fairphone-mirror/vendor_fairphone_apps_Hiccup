@@ -44,17 +44,17 @@ public class HiccupReport {
     public enum ReportType {
         CRASH_REPORT,
         FAKE_CRASH_REPORT,
-        PING_BACK_REPORT
+        HEARTBEAT_REPORT
     }
 
-    public static HiccupReport createReport(Context ctx, ReportType type) {
+    private static HiccupReport createReport(Context ctx, ReportType type) {
         HiccupReport ret = new HiccupReport();
         ret.buildFingerPrint = HiccupUtil.getBuildFingerPrint();
 
         switch (type) {
             case CRASH_REPORT:      ret.reportType = TYPE_CRASH_REPORT; break;
             case FAKE_CRASH_REPORT: ret.reportType = TYPE_FAKE_REPORT; break;
-            case PING_BACK_REPORT:  ret.reportType = TYPE_HEARTBEAT; break;
+            case HEARTBEAT_REPORT:  ret.reportType = TYPE_HEARTBEAT; break;
         }
 
         ret.bootReason = HiccupUtil.getBootReason();
@@ -82,7 +82,7 @@ public class HiccupReport {
     }
 
     private static void getLogFiles(Context ctx, HiccupReport report) {
-        if ("PING_REPORT".equals(report.reportType))
+        if (TYPE_HEARTBEAT.equals(report.reportType))
             return; /* no logs for heartbeats */
         HiccupSettings.IncludeLogFilesConfiguration configuration =
                 HiccupSettings.getIncludeLogFilesConfiguration(ctx);
@@ -100,15 +100,18 @@ public class HiccupReport {
     }
 
     public static void createCrashReport(Context ctx) {
+        if (!HiccupSettings.isCrashReportingEnabled(ctx)) { return; }
         createReport(ctx, ReportType.CRASH_REPORT);
     }
 
     public static void createFakeCrashReport(Context ctx) {
+        if (!HiccupSettings.isCrashReportingEnabled(ctx)) { return; }
         createReport(ctx, ReportType.FAKE_CRASH_REPORT);
     }
 
     public static void createHeartbeatReport(Context ctx) {
-        createReport(ctx, ReportType.PING_BACK_REPORT);
+        if (!HiccupSettings.isCrashReportingEnabled(ctx)) { return; }
+        createReport(ctx, ReportType.HEARTBEAT_REPORT);
     }
 
     public String getReportType() {

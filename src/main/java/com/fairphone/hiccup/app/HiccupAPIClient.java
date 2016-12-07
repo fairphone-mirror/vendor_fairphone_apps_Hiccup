@@ -54,10 +54,16 @@ public class HiccupAPIClient
     public class SendingOverMobileDataProhibitedException extends Exception {}
     public class HiccupServerCommunicationException extends Exception {}
     public class HiccupServerProtocolViolationException extends Exception {}
+    public class HiccupServerReportingNotEnabledException extends Exception {}
+
 
     HiccupAPIClient(Context ctx) throws SendingOverMobileDataProhibitedException,
-            HiccupServerProtocolViolationException, HiccupServerCommunicationException {
+            HiccupServerProtocolViolationException, HiccupServerCommunicationException,
+            HiccupServerReportingNotEnabledException {
         this.mContext = ctx;
+        if (!HiccupSettings.isCrashReportingEnabled(ctx)) {
+            throw new HiccupServerReportingNotEnabledException();
+        }
         if (!isRegistered()) {
             registerDevice();
         } else {
