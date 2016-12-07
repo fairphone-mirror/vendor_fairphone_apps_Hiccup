@@ -22,6 +22,7 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.SystemClock;
 import android.preference.PreferenceManager;
 
 import com.fairphone.hiccup.app.R;
@@ -98,9 +99,10 @@ public class HiccupService extends IntentService {
         PendingIntent pendingIntent = PendingIntent.getService(
                 this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT);
         AlarmManager alarmManager = (AlarmManager) this.getSystemService(Context.ALARM_SERVICE);
-        alarmManager.setInexactRepeating(AlarmManager.ELAPSED_REALTIME,
-                lastHeartbeatDate.getTime()+ HEARTBEAT_INTERVAL_MS,
-                AlarmManager.INTERVAL_DAY, pendingIntent);
+        long diff = lastHeartbeatDate.getTime() + HEARTBEAT_INTERVAL_MS - new Date().getTime();
+        alarmManager.setInexactRepeating(AlarmManager.RTC,
+                SystemClock.elapsedRealtime() + diff,
+                HEARTBEAT_INTERVAL_MS, pendingIntent);
     }
 
     private void detectAndRegisterCrash() {
