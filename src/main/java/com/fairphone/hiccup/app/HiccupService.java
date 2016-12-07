@@ -86,7 +86,8 @@ public class HiccupService extends IntentService {
     private void checkAndSetHeartbeatTimer() {
         Date lastHeartbeatDate = HiccupSettings.getLastHeartbeatDate(this);
         Date now = new Date();
-        if (now.getTime() - lastHeartbeatDate.getTime() > HEARTBEAT_INTERVAL_MS) {
+        if (now.getTime() - lastHeartbeatDate.getTime() > HEARTBEAT_INTERVAL_MS
+                || now.getTime() < lastHeartbeatDate.getTime()) {
             HiccupReport.createHeartbeatReport(this);
             HiccupSettings.setLastHeartbeatDate(this, now);
             lastHeartbeatDate = now;
