@@ -37,7 +37,7 @@ public class BoardDate {
      */
 
     private static final String BOARD_DATE_FILE = "/persist/board_date.bin";
-    private static final String BOARD_DATE_FORMAT = "yyyyMMddHH";
+    private static final String BOARD_DATE_FORMAT = "yyyyMMdd";
     private static final String BOARD_DATE_TIMEZONE = "Asia/Shanghai";
     private static final long DEFAULT_BOARD_DATE_TIMESTAMP = 0L;
 
@@ -62,7 +62,7 @@ public class BoardDate {
             format.setTimeZone(TimeZone.getTimeZone(BOARD_DATE_TIMEZONE));
 
             // we want to ignore the time for anonymity
-            boardDate = format.parse(strDate.substring(0,10));
+            boardDate = format.parse(strDate.substring(0,8));
         } catch (Exception e) {
             Log.e(TAG, "Unknown error while reading board date; using default", e);
             boardDate = new Date(DEFAULT_BOARD_DATE_TIMESTAMP);
