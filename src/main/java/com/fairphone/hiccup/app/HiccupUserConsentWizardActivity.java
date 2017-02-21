@@ -68,8 +68,7 @@ public class HiccupUserConsentWizardActivity extends Activity implements View.On
         final boolean isOwner = HiccupUtil.isOwner(this);
 
         if (!isOwner) {
-            HiccupUserConsentWizardActivity.disable(this);
-            finish();
+            exitToHome();
         }
 
         final View decorView = getWindow().getDecorView();
@@ -139,9 +138,17 @@ public class HiccupUserConsentWizardActivity extends Activity implements View.On
     @Override
     public void onClick(View v) {
         if (v==mButtonNext) {
-            HiccupUserConsentWizardActivity.disable(this);
-            this.finish();
+            exitToHome();
         }
+    }
+
+    private void exitToHome() {
+      HiccupUserConsentWizardActivity.disable(this);
+      Intent startMain = new Intent(Intent.ACTION_MAIN);
+      startMain.addCategory(Intent.CATEGORY_HOME);
+      startMain.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+      startActivity(startMain);
+      finish();
     }
 
     @Override
