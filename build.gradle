@@ -1,32 +1,26 @@
-apply plugin: 'com.android.application'
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
 
-android {
-    signingConfigs {
+buildscript {
+
+    repositories {
+        google()
+        jcenter()
     }
-    compileSdkVersion 22
-    buildToolsVersion "22.0.1"
-    defaultConfig {
-        applicationId "com.fairphone.hiccup"
-        minSdkVersion 22
-        targetSdkVersion 22
-        versionCode 1
-        versionName "1.0"
-    }
-    buildTypes {
-        release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-        }
-    }
-    productFlavors {
+    dependencies {
+        classpath 'com.android.tools.build:gradle:3.0.1'
+
+        // NOTE: Do not place your application dependencies here; they belong
+        // in the individual module build.gradle files
     }
 }
 
-dependencies {
-    compile fileTree(include: ['*.jar'], dir: 'libs')
-    compile 'com.android.support:appcompat-v7:22.2.0'
-    testCompile 'junit:junit:4.12'
-    compile 'org.apache.commons:commons-compress:1.12'
-    compile 'com.squareup.okhttp3:okhttp:3.4.0-RC1'
-    compile project(':Hiccup')
+allprojects {
+    repositories {
+        google()
+        jcenter()
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
 }

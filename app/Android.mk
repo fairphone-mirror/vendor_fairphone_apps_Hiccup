@@ -23,25 +23,25 @@ include $(CLEAR_VARS)
 
 LOCAL_MODULE_TAGS := optional
 
-LOCAL_SRC_FILES := $(call all-java-files-under, src/main/java) 
+LOCAL_SRC_FILES := $(call all-java-files-under, src/main/java)
 
 LOCAL_JAVA_LIBRARIES := android-common\
-  com.fairphone.hiccup \
+    com.fairphone.hiccup \
 
 LOCAL_STATIC_JAVA_LIBRARIES :=  \
-  android-support-v7-appcompat \
-  android-support-v4  \
-	hccompress \
-	hcokhttp \
-	hcokio \
-	
+    android-support-v7-appcompat \
+    android-support-v4  \
+    hccompress \
+    hcokhttp \
+    hcokio \
+
 LOCAL_MANIFEST_FILE = src/main/AndroidManifest.xml
 LOCAL_AAPT_FLAGS := --auto-add-overlay
 LOCAL_AAPT_FLAGS += --extra-packages android.support.v7.appcompat
 
 LOCAL_RESOURCE_DIR := \
-                  frameworks/support/v7/appcompat/res \
-                  $(LOCAL_PATH)/src/main/res
+    frameworks/support/v7/appcompat/res \
+    $(LOCAL_PATH)/src/main/res
 
 LOCAL_SDK_VERSION := current
 
@@ -58,8 +58,8 @@ include $(BUILD_PACKAGE)
 #
 include $(CLEAR_VARS)
 LOCAL_PREBUILT_STATIC_JAVA_LIBRARIES := \
-				hccompress:libs/commons-compress-1.8.1.jar \
-				hcokhttp:libs/okhttp-3.4.0-RC1.jar \
-				hcokio:libs/okio-1.9.0.jar 
+    hccompress:libs/commons-compress-1.8.1.jar \
+    hcokhttp:libs/okhttp-3.4.0-RC1.jar \
+    hcokio:libs/okio-1.9.0.jar
 
 include $(BUILD_MULTI_PREBUILT)
