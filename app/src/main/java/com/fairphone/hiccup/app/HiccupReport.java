@@ -34,6 +34,7 @@ public class HiccupReport {
     private String powerOnReason;
     private String powerOffReason;
     private String buildFingerPrint;
+    private String radioVersion;
     private String uptime;
     private Date date;
     private boolean uploadCompleted;
@@ -50,6 +51,7 @@ public class HiccupReport {
     private static HiccupReport createReport(Context ctx, ReportType type) {
         HiccupReport ret = new HiccupReport();
         ret.buildFingerPrint = HiccupUtil.getBuildFingerPrint();
+        ret.radioVersion = HiccupUtil.getRadioVersion();
 
         switch (type) {
             case CRASH_REPORT:      ret.reportType = TYPE_CRASH_REPORT; break;
@@ -185,6 +187,14 @@ public class HiccupReport {
 
     public void setBuildFingerPrint(String buildFingerPrint) {
         this.buildFingerPrint = buildFingerPrint;
+    }
+
+    public String getRadioVersion() {
+        return radioVersion;
+    }
+
+    public void setRadioVersion(String radioVersion) {
+        this.radioVersion = radioVersion;
     }
 
     public Date getDate() {

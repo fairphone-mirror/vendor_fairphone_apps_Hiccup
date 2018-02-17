@@ -19,10 +19,21 @@ package com.fairphone.hiccup.app;
 import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
+import android.support.annotation.IntDef;
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
 
 class HiccupReportDBHelper extends SQLiteOpenHelper {
+    @Retention(RetentionPolicy.SOURCE)
+    @IntDef({INVALID_VERSION, VERSION_FOUR, VERSION_FIVE})
+    private @interface DatabaseVersion{}
+    private static final int INVALID_VERSION = -1;
+    private static final int VERSION_FOUR = 4;
+    private static final int VERSION_FIVE = 5;
+
     // If you change the database schema, you must increment the database version.
-    private static final int DATABASE_VERSION = 4;
+    private static final @DatabaseVersion int DATABASE_VERSION = VERSION_FIVE;
     private static final String DATABASE_NAME = "crashreport.db";
     private static final String TEXT_TYPE = " TEXT";
     private static final String COMMA_SEP = ",";
@@ -48,19 +59,52 @@ class HiccupReportDBHelper extends SQLiteOpenHelper {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
     }
 
+    @Override
     public void onCreate(SQLiteDatabase db) {
         HiccupUtil.LOG("creating database");
-        db.execSQL(SQL_CREATE_ENTRIES);
+        createTableVersion4(db);
+        addColumnRadioVersion(db);
     }
 
+    @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        // This database is only a cache for online data, so its upgrade policy is
-        // to simply to discard the data and start over
-        db.execSQL(SQL_DELETE_ENTRIES);
-        onCreate(db);
+        switch (oldVersion) {
+            case VERSION_FOUR: addColumnRadioVersion(db);
+            // Fall-through to run subsequent migration steps if necessary
+            case VERSION_FIVE:
+                // Nothing to be done for current database version
+                break;
+            case INVALID_VERSION:
+            default:
+                // There is no migration path for previous and unknown versions. Upgrade policy is
+                // to simply discard the data and start over
+                dropTable(db);
+                onCreate(db);
+                break;
+        }
     }
 
+    @Override
     public void onDowngrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        onUpgrade(db, oldVersion, newVersion);
+        onUpgrade(db, INVALID_VERSION, newVersion);
+    }
+
+    private void addColumnRadioVersion(SQLiteDatabase db) {
+        db.execSQL(createAddColumnQuery(
+                HiccupReportDBContract.reportEntry.COLUMN_NAME_RADIO_VERSION,
+                TEXT_TYPE, "NULL"));
+    }
+
+    private String createAddColumnQuery(String columnName, String columnType, String defaultValue) {
+        return "ALTER TABLE " + HiccupReportDBContract.reportEntry.TABLE_NAME +
+                " ADD COLUMN " + columnName + " " + columnType + " DEFAULT " + defaultValue + ";";
+    }
+
+    private void dropTable(SQLiteDatabase db) {
+        db.execSQL(SQL_DELETE_ENTRIES);
+    }
+
+    private void createTableVersion4(SQLiteDatabase db) {
+        db.execSQL(SQL_CREATE_ENTRIES);
     }
 }

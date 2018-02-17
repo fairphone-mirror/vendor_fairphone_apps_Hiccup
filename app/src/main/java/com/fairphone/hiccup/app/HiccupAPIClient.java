@@ -23,8 +23,6 @@ import android.net.NetworkInfo;
 import android.preference.PreferenceManager;
 import android.support.annotation.NonNull;
 
-import com.fairphone.hiccup.app.R;
-
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -113,6 +111,10 @@ public class HiccupAPIClient
         requestData.put("power_off_reason", report.getPowerOffReason());
         requestData.put("boot_reason", report.getBootReason());
         requestData.put("build_fingerprint", report.getBuildFingerPrint());
+        String radioVersion = report.getRadioVersion();
+        if (radioVersion != null) {
+            requestData.put("radio_version", radioVersion);
+        }
         requestData.put("date", new java.sql.Timestamp(report.getDate().getTime()).toString());
         requestData.put("app_version", String.valueOf(HiccupUtil.getVersionCode(mContext)));
         requestData.put("is_fake_report",
@@ -126,6 +128,10 @@ public class HiccupAPIClient
         requestData.put("uuid", mUuid);
         requestData.put("uptime", report.getUptime());
         requestData.put("build_fingerprint", report.getBuildFingerPrint());
+        String radioVersion = report.getRadioVersion();
+        if (radioVersion != null) {
+            requestData.put("radio_version", radioVersion);
+        }
         requestData.put("date", new java.sql.Timestamp(report.getDate().getTime()).toString());
         requestData.put("app_version", String.valueOf(HiccupUtil.getVersionCode(mContext)));
         return requestData;

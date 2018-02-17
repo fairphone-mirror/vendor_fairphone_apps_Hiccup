@@ -29,6 +29,7 @@ final class HiccupReportDBContract {
     static abstract class reportEntry implements BaseColumns {
         static final String TABLE_NAME = "crashreports";
         static final String COLUMN_NAME_BUILDFINGERPRINT = "buildfingerprint";
+        static final String COLUMN_NAME_RADIO_VERSION = "radio_version";
         static final String COLUMN_NAME_BOOTREASON = "boot_reason";
         static final String COLUMN_NAME_POWERONREASON = "power_on_reason";
         static final String COLUMN_NAME_POWEROFFREASON = "power_off_reason";

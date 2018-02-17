@@ -36,20 +36,20 @@ import java.util.regex.Pattern;
 
 class HiccupUtil {
     private static final String FILENAME_PROC_CPUINFO = "/proc/cpuinfo";
+    private static final String BINARY_GETPROP = "/system/bin/getprop";
+    private static final String SYSTEM_PROP_FINGERPRINT = "ro.build.fingerprint";
+    private static final String SYSTEM_PROP_BASEBAND_VERSION = "gsm.version.baseband";
+
     static void LOG(String msg) {
         Log.i("HICCUP", msg);
     }
 
     public static String getBuildFingerPrint() {
-        Process proc = null;
-        try {
-            proc = Runtime.getRuntime().exec(new String[]{"/system/bin/getprop", "ro.build.fingerprint"});
-            BufferedReader reader = new BufferedReader(new InputStreamReader(proc.getInputStream()));
-            return reader.readLine();
-        } catch (IOException e) {
-            e.printStackTrace();
-            return null;
-        }
+        return HiccupUtil.getSystemProperty(SYSTEM_PROP_FINGERPRINT);
+    }
+
+    public static String getRadioVersion() {
+        return HiccupUtil.getSystemProperty(SYSTEM_PROP_BASEBAND_VERSION);
     }
 
     public static String getUptime() {
@@ -167,5 +167,17 @@ class HiccupUtil {
         }
         else
             return false;
+    }
+
+    private static String getSystemProperty(String key) {
+        Process proc = null;
+        try {
+            proc = Runtime.getRuntime().exec(new String[]{BINARY_GETPROP, key});
+            BufferedReader reader = new BufferedReader(new InputStreamReader(proc.getInputStream()));
+            return reader.readLine();
+        } catch (IOException e) {
+            e.printStackTrace();
+            return null;
+        }
     }
 }

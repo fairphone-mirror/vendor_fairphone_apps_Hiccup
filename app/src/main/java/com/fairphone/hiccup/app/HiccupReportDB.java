@@ -45,6 +45,7 @@ class HiccupReportDB {
 
         ContentValues values = new ContentValues();
         values.put(HiccupReportDBContract.reportEntry.COLUMN_NAME_BUILDFINGERPRINT, report.getBuildFingerPrint());
+        values.put(HiccupReportDBContract.reportEntry.COLUMN_NAME_RADIO_VERSION, report.getRadioVersion());
         values.put(HiccupReportDBContract.reportEntry.COLUMN_NAME_DATE, new java.sql.Timestamp(report.getDate().getTime()).toString());
         values.put(HiccupReportDBContract.reportEntry.COLUMN_NAME_LOGFILE_PATH, report.getLogFilesPath());
         values.put(HiccupReportDBContract.reportEntry.COLUMN_NAME_BOOTREASON, report.getBootReason());
@@ -71,6 +72,7 @@ class HiccupReportDB {
         String[] projection = {
                 HiccupReportDBContract.reportEntry._ID,
                 HiccupReportDBContract.reportEntry.COLUMN_NAME_BUILDFINGERPRINT,
+                HiccupReportDBContract.reportEntry.COLUMN_NAME_RADIO_VERSION,
                 HiccupReportDBContract.reportEntry.COLUMN_NAME_LOGFILE_PATH,
                 HiccupReportDBContract.reportEntry.COLUMN_NAME_BOOTREASON,
                 HiccupReportDBContract.reportEntry.COLUMN_NAME_POWERONREASON,
@@ -102,6 +104,10 @@ class HiccupReportDB {
         ret.setDate(java.sql.Timestamp.valueOf(c.getString(c.getColumnIndexOrThrow(HiccupReportDBContract.reportEntry.COLUMN_NAME_DATE))));
         ret.setUploadCompleted(Boolean.valueOf(c.getString(c.getColumnIndexOrThrow(HiccupReportDBContract.reportEntry.COLUMN_NAME_UPLOAD_COMPLETE))));
         ret.setBuildFingerPrint(c.getString(c.getColumnIndexOrThrow(HiccupReportDBContract.reportEntry.COLUMN_NAME_BUILDFINGERPRINT)));
+        int columnRadioVersion = c.getColumnIndexOrThrow(HiccupReportDBContract.reportEntry.COLUMN_NAME_RADIO_VERSION);
+        if (!c.isNull(columnRadioVersion)) {
+            ret.setRadioVersion(c.getString(columnRadioVersion));
+        }
         ret.setUptime(c.getString(c.getColumnIndexOrThrow(HiccupReportDBContract.reportEntry.COLUMN_NAME_UPTIME)));
         ret.setAuxData(c.getString(c.getColumnIndexOrThrow(HiccupReportDBContract.reportEntry.COLUMN_NAME_AUX_DATA)));
         ret.setPowerOnReason(c.getString(c.getColumnIndexOrThrow(HiccupReportDBContract.reportEntry.COLUMN_NAME_POWERONREASON)));
@@ -122,6 +128,7 @@ class HiccupReportDB {
         // Create a new map of values, where column names are the keys
         ContentValues values = new ContentValues();
         values.put(HiccupReportDBContract.reportEntry.COLUMN_NAME_BUILDFINGERPRINT, report.getBuildFingerPrint());
+        values.put(HiccupReportDBContract.reportEntry.COLUMN_NAME_RADIO_VERSION, report.getRadioVersion());
         values.put(HiccupReportDBContract.reportEntry.COLUMN_NAME_DATE, new java.sql.Timestamp(report.getDate().getTime()).toString());
         values.put(HiccupReportDBContract.reportEntry.COLUMN_NAME_LOGFILE_PATH, report.getLogFilesPath());
         values.put(HiccupReportDBContract.reportEntry.COLUMN_NAME_BOOTREASON, report.getBootReason());
