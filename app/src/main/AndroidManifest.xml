@@ -2,8 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     package="com.fairphone.hiccup.app"
-    android:versionCode="010004"
-    android:versionName="1.0.4"
+    android:versionCode="010100"
+    android:versionName="1.1.0"
     tools:ignore="ProtectedPermissions">
 
     <uses-sdk android:minSdkVersion="21" />
