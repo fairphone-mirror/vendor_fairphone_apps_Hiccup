@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2016 Fairphone B.V.
+ * Copyright (C) 2016-2018 Fairphone B.V.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -60,7 +60,7 @@ public class LogfileArchive {
      */
     static public LogfileArchive fetchCrashReportLogfiles(Context ctx, HiccupSettings.IncludeLogFilesConfiguration conf) {
         List<LogFile> logFiles = getLogFiles(conf);
-        if (logFiles.isEmpty()) return null;
+        if (logFiles == null || logFiles.isEmpty()) return null;
         return createLogfilesArchive(ctx, logFiles);
     }
 
