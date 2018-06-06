@@ -1,5 +1,5 @@
 /*
- * Copyright 2016 Fairphone B.V.
+ * Copyright 2016-2018 Fairphone B.V.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -32,7 +32,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 
 
-public class HiccupSettings extends PreferenceActivity implements SharedPreferences.OnSharedPreferenceChangeListener, Preference.OnPreferenceClickListener {
+public class HiccupSettings extends PreferenceActivity implements SharedPreferences.OnSharedPreferenceChangeListener {
     private BroadcastReceiver mReceiver;
     private int mClicked =0;
 
@@ -172,8 +172,6 @@ public class HiccupSettings extends PreferenceActivity implements SharedPreferen
 
         logFilePreference.setSummary(getString(R.string.pref_desc_include_log_files) +"\n" +
                 "Current setting: " + logfileChoice);
-
-        boardDatePreference.setOnPreferenceClickListener(this);
     }
 
     @Override
@@ -186,15 +184,6 @@ public class HiccupSettings extends PreferenceActivity implements SharedPreferen
         SharedPreferences.Editor editor = preferences.edit();
         editor.putBoolean(context.getString(R.string.PREF_KEY_CRASH_REPORTING_ENABLED), isChecked);
         editor.apply();
-    }
-
-    @Override
-    public boolean onPreferenceClick(Preference preference) {
-        if (++mClicked > 10) {
-            HiccupUserConsentWizardActivity.enable(this);
-            Toast.makeText(this,"Re-enabled user consent question.", Toast.LENGTH_LONG);
-        }
-        return false;
     }
 
     enum IncludeLogFilesConfiguration {
