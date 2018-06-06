@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2016 Fairphone B.V.
+ * Copyright (C) 2016-2018 Fairphone B.V.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -30,7 +30,12 @@ import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.TextView;
 
+import com.android.setupwizardlib.util.WizardManagerHelper;
+import com.android.setupwizardlib.util.ResultCodes;
+
 public class HiccupUserConsentWizardActivity extends Activity implements View.OnClickListener, CompoundButton.OnCheckedChangeListener {
+
+    static final int REQUEST_CODE = 1;
 
     private Button mButtonNext;
 
@@ -68,7 +73,7 @@ public class HiccupUserConsentWizardActivity extends Activity implements View.On
         final boolean isOwner = HiccupUtil.isOwner(this);
 
         if (!isOwner) {
-            exitToHome();
+            navigateNext(ResultCodes.RESULT_SKIP);
         }
 
         final View decorView = getWindow().getDecorView();
@@ -138,17 +143,8 @@ public class HiccupUserConsentWizardActivity extends Activity implements View.On
     @Override
     public void onClick(View v) {
         if (v==mButtonNext) {
-            exitToHome();
+            navigateNext(RESULT_OK);
         }
-    }
-
-    private void exitToHome() {
-      HiccupUserConsentWizardActivity.disable(this);
-      Intent startMain = new Intent(Intent.ACTION_MAIN);
-      startMain.addCategory(Intent.CATEGORY_HOME);
-      startMain.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-      startActivity(startMain);
-      finish();
     }
 
     @Override
@@ -156,5 +152,16 @@ public class HiccupUserConsentWizardActivity extends Activity implements View.On
         if (buttonView == mIWantToHelpCheckBox) {
             HiccupSettings.setCrashReportingEnabled(this, isChecked);
         }
+    }
+
+    private void navigateNext(int resultCode) {
+        /* Go to next step if setup wizard is not complete yet. Completed setup
+         * indicates that this activity was not started as a step of setup wizard.
+         */
+        if (!WizardManagerHelper.isUserSetupComplete(this)) {
+            Intent nextIntent = WizardManagerHelper.getNextIntent(getIntent(), resultCode);
+            startActivityForResult(nextIntent, REQUEST_CODE);
+        }
+        finish();
     }
 }

@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2016 Fairphone B.V.
+# Copyright (C) 2016-2018 Fairphone B.V.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -42,6 +42,9 @@ LOCAL_AAPT_FLAGS += --extra-packages android.support.v7.appcompat
 LOCAL_RESOURCE_DIR := \
     frameworks/support/v7/appcompat/res \
     $(LOCAL_PATH)/src/main/res
+
+# Build against SetupWizard module
+include frameworks/opt/setupwizard/library/common.mk
 
 LOCAL_SDK_VERSION := current
 

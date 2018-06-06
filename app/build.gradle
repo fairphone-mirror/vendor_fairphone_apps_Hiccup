@@ -31,4 +31,5 @@ dependencies {
     //       when switching to out-of-tree builds.
     //compile 'org.apache.commons:commons-compress:1.12'
     //compile 'com.squareup.okhttp3:okhttp:3.7.0'
+    compile(name:'setup-wizard-lib', ext:'aar')
 }
