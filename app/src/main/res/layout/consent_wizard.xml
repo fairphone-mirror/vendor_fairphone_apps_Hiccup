@@ -37,6 +37,18 @@
             android:layout_marginRight="5dp"
             android:lineSpacingExtra="4sp" />
 
+        <TextView
+            android:id="@+id/instructions_note"
+            style="@style/TextRegular14BlueDark"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/wizard_consent_hint"
+            android:layout_below="@id/instructions"
+            android:layout_marginTop="25sp"
+            android:layout_marginLeft="5dp"
+            android:layout_marginRight="5dp"
+            android:lineSpacingExtra="4sp" />
+
         <CheckBox
             style="@style/TextRegular14BlueDark"
             android:layout_width="wrap_content"
@@ -44,8 +56,9 @@
             android:id="@+id/iWantToHelpcheckBox"
             android:checked="true"
             android:text="@string/yes_i_would_like_to_help"
-            android:layout_below="@+id/instructions"
-            android:layout_alignStart="@+id/instructions" />
+            android:layout_below="@+id/instructions_note"
+            android:layout_alignStart="@+id/instructions"
+            android:layout_marginTop="25sp" />
 
     </RelativeLayout>
 

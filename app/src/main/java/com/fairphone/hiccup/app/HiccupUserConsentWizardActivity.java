@@ -17,13 +17,9 @@
 package com.fairphone.hiccup.app;
 
 import android.app.Activity;
-import android.content.ComponentName;
-import android.content.Context;
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.text.Html;
-import android.view.KeyEvent;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -59,6 +55,12 @@ public class HiccupUserConsentWizardActivity extends Activity implements View.On
 
         TextView textViewMain = (TextView) findViewById(R.id.instructions);
         textViewMain.setText(Html.fromHtml(getString(R.string.wizard_consent_question)));
+
+        if (HiccupUtil.isForceEnabledHiccup()) {
+            mIWantToHelpCheckBox.setEnabled(false);
+            TextView textViewInstructionsNote = (TextView) findViewById(R.id.instructions_note);
+            textViewInstructionsNote.setText(getString(R.string.pref_force_enable_reporting_note));
+        }
     }
 
     @Override

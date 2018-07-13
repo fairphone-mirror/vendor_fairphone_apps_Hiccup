@@ -39,6 +39,7 @@ class HiccupUtil {
     private static final String BINARY_GETPROP = "/system/bin/getprop";
     private static final String SYSTEM_PROP_FINGERPRINT = "ro.build.fingerprint";
     private static final String SYSTEM_PROP_BASEBAND_VERSION = "gsm.version.baseband";
+    private static final String SYSTEM_PROP_FORCE_ENABLE_HICCUP = "ro.fp.hiccup.force_enable";
 
     static void LOG(String msg) {
         Log.i("HICCUP", msg);
@@ -50,6 +51,10 @@ class HiccupUtil {
 
     public static String getRadioVersion() {
         return HiccupUtil.getSystemProperty(SYSTEM_PROP_BASEBAND_VERSION);
+    }
+
+    public static boolean isForceEnabledHiccup() {
+        return "1".equals(HiccupUtil.getSystemProperty(SYSTEM_PROP_FORCE_ENABLE_HICCUP));
     }
 
     public static String getUptime() {

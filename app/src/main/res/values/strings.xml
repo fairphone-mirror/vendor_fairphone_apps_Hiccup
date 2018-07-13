@@ -12,7 +12,9 @@
     <string name="PREF_KEY_UUID" translatable="false">com.fairphone.hiccup.UUID</string>
     <string name="pref_title_enable_reporting">Send stability information</string>
     <string name="pref_desc_enable_reporting">Stability information helps us to improve the Fairphone.</string>
+    <string name="pref_force_enable_reporting_note">Note: Stability information is always sent in our beta builds.</string>
     <string name="pref_desc_include_log_files">Including log files allows us to better diagnose the issues. The default setting will send kernel logs, which do not include personal data.</string>
+    <string name="pref_force_include_log_files_note">Note: Log files are always sent in our beta builds.</string>
     <string name="pref_tittle_additional_information">Extra information</string>
     <string name="crash_detected_notification_title" translatable="false">Fairphone Hiccup</string>
     <string name="upload_error_notification_title">Fairphone Hiccup</string>
@@ -34,7 +36,8 @@
     <string name="wizard_greeting">Help us improve your Fairphone experience</string>
     <string name="wizard_header">Help us improve your Fairphone experience</string>
     <string name="next">OK</string>
-    <string name="wizard_consent_question"><![CDATA[<p>By automatically sending diagnostic data to Fairphone, you are helping our software team improve the Fairphone 2. No personal data will be included. For more information visit <b>fairphone.com/stability-reporting</b>.</p><p>You can always change this setting later in Settings -&gt; Maintenance -&gt; Hiccup Stability Reporting.</p>]]></string>
+    <string name="wizard_consent_question"><![CDATA[By automatically sending diagnostic data to Fairphone, you are helping our software team improve the Fairphone 2. No personal data will be included. For more information visit <b>fairphone.com/stability-reporting</b>.]]></string>
+    <string name="wizard_consent_hint">You can always change this setting later in Settings -&gt; Maintenance -&gt; Hiccup Stability Reporting.</string>
 
     <string name="yes_i_would_like_to_help">Yes, I want to help</string>
     <string name="PREF_KEY_ALLOW_MOBILE_DATA">AllowUsingDataConnection</string>

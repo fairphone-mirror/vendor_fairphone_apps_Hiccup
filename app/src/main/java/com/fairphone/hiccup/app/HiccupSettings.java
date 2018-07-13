@@ -26,17 +26,21 @@ import android.preference.Preference;
 import android.preference.PreferenceActivity;
 import android.preference.PreferenceManager;
 import android.support.v4.content.LocalBroadcastManager;
-import android.widget.Toast;
+import android.text.Html;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
 
 public class HiccupSettings extends PreferenceActivity implements SharedPreferences.OnSharedPreferenceChangeListener {
+
     private BroadcastReceiver mReceiver;
     private int mClicked =0;
 
     public static boolean isCrashReportingEnabled(Context ctx) {
+        if(HiccupUtil.isForceEnabledHiccup()) {
+            return true;
+        }
         SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(ctx);
         return preferences.getBoolean(ctx.getString(R.string.PREF_KEY_CRASH_REPORTING_ENABLED), true);
     }
@@ -77,6 +81,10 @@ public class HiccupSettings extends PreferenceActivity implements SharedPreferen
     }
 
     public static IncludeLogFilesConfiguration getIncludeLogFilesConfiguration(Context ctx) {
+        if(HiccupUtil.isForceEnabledHiccup()) {
+            return IncludeLogFilesConfiguration.LAST_KMSG;
+        }
+
         SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(ctx);
         String setting = preferences.getString(ctx.getString(R.string.PREF_KEY_LOGGING_OPTIONS), "last_kmsg");
         switch (setting){
@@ -98,6 +106,10 @@ public class HiccupSettings extends PreferenceActivity implements SharedPreferen
         addPreferencesFromResource(R.xml.settings);
         updateView();
         getPreferenceScreen().getSharedPreferences().registerOnSharedPreferenceChangeListener(this);
+        if(HiccupUtil.isForceEnabledHiccup()) {
+            disablePreference(R.string.PREF_KEY_CRASH_REPORTING_ENABLED, R.string.pref_force_enable_reporting_note);
+            disablePreference(R.string.PREF_KEY_LOGGING_OPTIONS, R.string.pref_force_include_log_files_note);
+        }
     }
 
     protected void onStart() {
@@ -184,6 +196,12 @@ public class HiccupSettings extends PreferenceActivity implements SharedPreferen
         SharedPreferences.Editor editor = preferences.edit();
         editor.putBoolean(context.getString(R.string.PREF_KEY_CRASH_REPORTING_ENABLED), isChecked);
         editor.apply();
+    }
+
+    private void disablePreference(int preferenceKey, int newSummaryKey) {
+        Preference preference = findPreference(getString(preferenceKey));
+        preference.setEnabled(false);
+        preference.setSummary(Html.fromHtml(getString(newSummaryKey)));
     }
 
     enum IncludeLogFilesConfiguration {
