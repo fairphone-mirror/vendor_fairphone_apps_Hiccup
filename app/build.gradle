@@ -1,4 +1,42 @@
 apply plugin: 'com.android.application'
+apply plugin: 'jacoco'
+
+jacoco {
+    toolVersion = '0.8.2'
+}
+
+class TestCoverageReport extends JacocoReport {
+    TestCoverageReport(){
+        super()
+
+        def fileFilter = ['**/R.class', '**/R$*.class', '**/BuildConfig.*', '**/Manifest*.*', '**/*Test*.*', 'android/**/*.*']
+        def debugTree = project.fileTree(dir: "${project.buildDir}/intermediates/classes/debug", excludes: fileFilter)
+        def mainSrc = "${project.projectDir}/src/main/java"
+
+        sourceDirectories = project.files([mainSrc])
+        classDirectories = project.files([debugTree])
+        executionData = project.files("${project.buildDir}/jacoco/testDebugUnitTest.exec")
+
+        this.setSourceDirectories(sourceDirectories)
+        this.setClassDirectories(classDirectories)
+        this.setExecutionData(executionData)
+    }
+}
+
+task createUnitTestCoverageReport(type: TestCoverageReport, dependsOn: 'testDebugUnitTest') {
+    group = "Verification"
+    description = "Create test coverage report from running the unit tests for the debug variant."
+    executionData = files("${buildDir}/jacoco/testDebugUnitTest.exec")
+}
+
+task createCombinedTestCoverageReport(type: TestCoverageReport, dependsOn: ['testDebugUnitTest', 'createDebugCoverageReport'])  {
+    group = "Verification"
+    description = "Create combined test coverage report from running the unit and the " +
+            "instrumented tests for the debug variant."
+    executionData = fileTree(dir: buildDir, includes: [
+            'jacoco/testDebugUnitTest.exec', 'outputs/code-coverage/connected/*coverage.ec'
+    ])
+}
 
 android {
     signingConfigs {
@@ -11,8 +49,13 @@ android {
         //noinspection AccidentalOctal
         versionCode 010100
         versionName "1.1.0"
+
+        testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
+        debug {
+            testCoverageEnabled true
+        }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
@@ -25,7 +68,11 @@ android {
 dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     implementation 'com.android.support:appcompat-v7:25.4.0'
+
+    implementation 'com.android.support:support-annotations:28.0.0'
     testImplementation 'junit:junit:4.12'
+    androidTestImplementation 'com.android.support.test:runner:1.0.2'
+    androidTestImplementation 'com.android.support.test:rules:1.0.2'
     // TODO: Replace local jar files with automatic dependency management
     //       when switching to out-of-tree builds.
     //compile 'org.apache.commons:commons-compress:1.12'
