@@ -1,4 +1,4 @@
-package com.fairphone.hiccup;
+package com.fairphone.hiccup.app;
 
 import org.junit.Test;
 
