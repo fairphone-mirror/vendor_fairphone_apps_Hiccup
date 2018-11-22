@@ -16,12 +16,18 @@
 
 package com.fairphone.hiccup.app;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.os.UserHandle;
 import android.os.UserManager;
+import android.preference.PreferenceManager;
+import android.support.annotation.NonNull;
 import android.util.Log;
+import android.widget.Toast;
 
 import com.fairphone.hiccup.HiccupdService;
 
@@ -29,7 +35,6 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.lang.Process;
 import java.util.Date;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -37,6 +42,7 @@ import java.util.regex.Pattern;
 class HiccupUtil {
     private static final String FILENAME_PROC_CPUINFO = "/proc/cpuinfo";
     private static final String BINARY_GETPROP = "/system/bin/getprop";
+    private static final String CLIPBOARD_LABEL_UUID = "HICCUP_UUID";
     private static final String SYSTEM_PROP_FINGERPRINT = "ro.build.fingerprint";
     private static final String SYSTEM_PROP_BASEBAND_VERSION = "gsm.version.baseband";
     private static final String SYSTEM_PROP_FORCE_ENABLE_HICCUP = "ro.fp.hiccup.force_enable";
@@ -69,6 +75,11 @@ class HiccupUtil {
         }
     }
 
+    @NonNull
+    public static String getUuid(@NonNull Context ctx) {
+        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(ctx);
+        return preferences.getString(ctx.getString(R.string.PREF_KEY_UUID), "");
+    }
 
     public static String getBootReason() {
         String ret = null;
@@ -184,5 +195,19 @@ class HiccupUtil {
             e.printStackTrace();
             return null;
         }
+    }
+
+    public static void copyUuidToClipboard(@NonNull Context ctx) {
+        copyTextToClipboard(ctx, CLIPBOARD_LABEL_UUID, getUuid(ctx));
+        Toast.makeText(ctx, R.string.uuid_copied_to_clipboard, Toast.LENGTH_SHORT).show();
+    }
+
+    public static void copyTextToClipboard(@NonNull Context ctx,
+                                           @NonNull String label,
+                                           @NonNull String text) {
+        ClipboardManager clipboard = (ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE);
+        if (clipboard == null) return;
+        ClipData clip = ClipData.newPlainText(label, text);
+        clipboard.setPrimaryClip(clip);
     }
 }

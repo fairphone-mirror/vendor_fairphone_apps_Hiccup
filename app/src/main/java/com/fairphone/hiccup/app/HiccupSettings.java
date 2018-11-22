@@ -27,6 +27,7 @@ import android.preference.PreferenceActivity;
 import android.preference.PreferenceManager;
 import android.support.v4.content.LocalBroadcastManager;
 import android.text.Html;
+import android.text.TextUtils;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -36,6 +37,8 @@ public class HiccupSettings extends PreferenceActivity implements SharedPreferen
 
     private BroadcastReceiver mReceiver;
     private int mClicked =0;
+
+    private Preference mUuidPreference;
 
     public static boolean isCrashReportingEnabled(Context ctx) {
         if(HiccupUtil.isForceEnabledHiccup()) {
@@ -95,15 +98,11 @@ public class HiccupSettings extends PreferenceActivity implements SharedPreferen
         }
     }
 
-    public static String getUUID(Context ctx) {
-        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(ctx);
-        return preferences.getString(ctx.getString(R.string.PREF_KEY_UUID), ctx.getString(R.string.no_UUID_assigned_yet));
-    }
-
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         addPreferencesFromResource(R.xml.settings);
+        initViews();
         updateView();
         getPreferenceScreen().getSharedPreferences().registerOnSharedPreferenceChangeListener(this);
         if(HiccupUtil.isForceEnabledHiccup()) {
@@ -156,11 +155,21 @@ public class HiccupSettings extends PreferenceActivity implements SharedPreferen
                 .unregisterOnSharedPreferenceChangeListener(this);
     }
 
-    void updateView() {
-        HiccupReportDB hiccupReportDB = new HiccupReportDB(this);
-        Preference uuidPreference = findPreference(getString(R.string.PREF_KEY_UUID));
-        uuidPreference.setSummary(getUUID(this));
+    private void initViews() {
+        mUuidPreference = findPreference(getString(R.string.PREF_KEY_UUID));
+        mUuidPreference.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+            @Override
+            public boolean onPreferenceClick(Preference preference) {
+                HiccupUtil.copyUuidToClipboard(HiccupSettings.this);
+                return true;
+            }
+        });
+    }
 
+    private void updateView() {
+        HiccupReportDB hiccupReportDB = new HiccupReportDB(this);
+
+        updateUuidPreference();
         String boardDateString = new SimpleDateFormat("yyyy-MM-dd").format(HiccupUtil.getBoardDate());
         String lastSyncDateString = new SimpleDateFormat("yyyy-MM-dd").format(getLastSyncDate(this));
 
@@ -184,6 +193,12 @@ public class HiccupSettings extends PreferenceActivity implements SharedPreferen
 
         logFilePreference.setSummary(getString(R.string.pref_desc_include_log_files) +"\n" +
                 "Current setting: " + logfileChoice);
+    }
+
+    private void updateUuidPreference() {
+        String uuid = HiccupUtil.getUuid(this);
+        String summary = TextUtils.isEmpty(uuid) ? getString(R.string.no_UUID_assigned_yet) : uuid;
+        mUuidPreference.setSummary(summary);
     }
 
     @Override

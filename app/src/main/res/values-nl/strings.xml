@@ -18,6 +18,7 @@
     <string name="pref_cat_title_information">Hiccup informatie</string>
     <string name="pref_cat_title_hiccup_reporting">Hiccup Stabiliteit Rapportage</string>
     <string name="no_UUID_assigned_yet">Geen UUID toegewezen.</string>
+    <string name="uuid_copied_to_clipboard">UUID naar klembord gekopiëerd</string>
     <string name="wizard_greeting">Help ons om jouw Fairphone ervaring te verbeteren</string>
     <string name="wizard_header">Help ons om jouw Fairphone ervaring te verbeteren</string>
     <string name="next">OK</string>

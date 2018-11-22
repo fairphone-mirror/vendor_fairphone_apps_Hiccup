@@ -20,6 +20,7 @@
     <string name="perf_title_board_data">Fecha de fabricación de la placa de base</string>
     <string name="pref_cat_title_hiccup_reporting">Hiccup informe de estabilidad</string>
     <string name="no_UUID_assigned_yet">UUID todavía no asignado.</string>
+    <string name="uuid_copied_to_clipboard">UUID copiado al portapapeles</string>
     <string name="wizard_greeting">Ayudenos a mejorar su experiencia con Fairphone</string>
     <string name="wizard_header">Ayudenos a mejorar su experiencia con Fairphone</string>
     <string name="wizard_consent_question"><![CDATA[<p>Al enviar automáticamente los datos de diagnóstico para Fairphone, usted está ayudando a nuestro equipo de software mejorar el Fairphone 2. No se incluirán los datos personales. Para obtener más información, visite <b>fairphone.com/stability-reporting</b>.</p><p>Siempre se puede cambiar esta configuración más adelante en Configuración -&gt; Mantenimiento -&gt; Hiccup Estabilidad de informes.</p>]]></string>

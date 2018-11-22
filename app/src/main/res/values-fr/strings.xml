@@ -22,6 +22,7 @@
     <string name="pref_cat_title_information">Informations liées à Hiccup</string>
     <string name="pref_cat_title_hiccup_reporting">Hiccup, Rapport de stabilité</string>
     <string name="no_UUID_assigned_yet">Aucun identifiant unique (UUID) n\'a été attribué.</string>
+    <string name="uuid_copied_to_clipboard">UUID copié dans le presse-papier</string>
     <string name="hiccup_is_not_supported_on_your_device">Hiccup n\'est pas compatible avec votre téléphone.</string>
     <string name="pref_title_use_mobile_data">Utiliser les données (Internet) mobile</string>
     <string name="pref_desc_use_mobile_data">Détermine si les rapports peuvent être envoyés grâce à votre connexion de données mobile.</string>
