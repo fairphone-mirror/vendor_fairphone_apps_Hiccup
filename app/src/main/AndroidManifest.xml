@@ -2,8 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     package="com.fairphone.hiccup.app"
-    android:versionCode="010100"
-    android:versionName="1.1.0"
+    android:versionCode="010200"
+    android:versionName="1.2.0"
     tools:ignore="ProtectedPermissions">
 
     <!-- Make sure to update the prebuilt setup-wizard-lib when building the app with gradle for

@@ -47,8 +47,8 @@ android {
 
         // TODO: Look at renaming version code
         //noinspection AccidentalOctal
-        versionCode 010100
-        versionName "1.1.0"
+        versionCode 010200
+        versionName "1.2.0"
 
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
     }
