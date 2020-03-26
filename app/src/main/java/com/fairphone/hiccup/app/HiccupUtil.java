@@ -25,7 +25,6 @@ import android.content.pm.PackageManager;
 import android.os.UserHandle;
 import android.os.UserManager;
 import android.preference.PreferenceManager;
-import android.support.annotation.NonNull;
 import android.util.Log;
 import android.widget.Toast;
 
@@ -38,6 +37,8 @@ import java.io.InputStreamReader;
 import java.util.Date;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
+import androidx.annotation.NonNull;
 
 class HiccupUtil {
     private static final String FILENAME_PROC_CPUINFO = "/proc/cpuinfo";

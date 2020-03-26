@@ -19,9 +19,10 @@ package com.fairphone.hiccup.app;
 import android.content.Context;
 import android.content.Intent;
 import android.os.AsyncTask;
-import android.support.v4.content.LocalBroadcastManager;
 
 import java.util.Date;
+
+import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 
 /**

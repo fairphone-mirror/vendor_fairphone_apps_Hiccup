@@ -19,10 +19,11 @@ package com.fairphone.hiccup.app;
 import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
-import android.support.annotation.IntDef;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
+
+import androidx.annotation.IntDef;
 
 class HiccupReportDBHelper extends SQLiteOpenHelper {
     @Retention(RetentionPolicy.SOURCE)

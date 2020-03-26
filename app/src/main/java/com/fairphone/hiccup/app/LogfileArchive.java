@@ -17,7 +17,6 @@
 package com.fairphone.hiccup.app;
 
 import android.content.Context;
-import android.support.annotation.Nullable;
 import android.system.ErrnoException;
 import android.system.Os;
 
@@ -37,6 +36,8 @@ import java.util.Date;
 import java.util.List;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
+
+import androidx.annotation.Nullable;
 
 public class LogfileArchive {
 

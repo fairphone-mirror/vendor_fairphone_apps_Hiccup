@@ -25,12 +25,13 @@ import android.os.Bundle;
 import android.preference.Preference;
 import android.preference.PreferenceActivity;
 import android.preference.PreferenceManager;
-import android.support.v4.content.LocalBroadcastManager;
 import android.text.Html;
 import android.text.TextUtils;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
+
+import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 
 public class HiccupSettings extends PreferenceActivity implements SharedPreferences.OnSharedPreferenceChangeListener {

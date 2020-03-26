@@ -25,12 +25,15 @@ LOCAL_MODULE_TAGS := optional
 
 LOCAL_SRC_FILES := $(call all-java-files-under, src/main/java)
 
-LOCAL_JAVA_LIBRARIES := android-common\
+LOCAL_STATIC_ANDROID_LIBRARIES := \
+    androidx.appcompat_appcompat \
+    androidx.localbroadcastmanager_localbroadcastmanager \
+
+LOCAL_JAVA_LIBRARIES := android-common \
     com.fairphone.hiccup \
 
 LOCAL_STATIC_JAVA_LIBRARIES :=  \
-    android-support-v7-appcompat \
-    android-support-v4  \
+    androidx.annotation_annotation \
     hccompress \
     hcokhttp \
     hcokio \
