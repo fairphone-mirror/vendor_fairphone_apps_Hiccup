@@ -44,11 +44,11 @@ LOCAL_RESOURCE_DIR := \
     $(LOCAL_PATH)/src/main/res
 
 # Build against SetupWizard module
-include frameworks/opt/setupwizard/library/common.mk
-
-LOCAL_SDK_VERSION := current
+include frameworks/opt/setupwizard/library/common-platform-deprecated.mk
 
 LOCAL_PACKAGE_NAME := Hiccup
+
+LOCAL_PRIVATE_PLATFORM_APIS := true
 
 LOCAL_CERTIFICATE := platform
 
