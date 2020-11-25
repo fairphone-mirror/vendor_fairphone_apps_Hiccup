@@ -94,7 +94,7 @@ public class HiccupSettings extends PreferenceActivity implements SharedPreferen
         switch (setting){
             case "none": return IncludeLogFilesConfiguration.NONE;
             case "last_kmsg": return IncludeLogFilesConfiguration.LAST_KMSG;
-            case "ALL": return IncludeLogFilesConfiguration.ALL;
+            case "ALL": return IncludeLogFilesConfiguration.LAST_KMSG; // The ALL option was removed.
             default: return IncludeLogFilesConfiguration.NONE;
         }
     }
@@ -223,6 +223,5 @@ public class HiccupSettings extends PreferenceActivity implements SharedPreferen
     enum IncludeLogFilesConfiguration {
         NONE,
         LAST_KMSG,
-        ALL,
     }
 }

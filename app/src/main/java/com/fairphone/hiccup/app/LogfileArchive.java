@@ -95,9 +95,6 @@ public class LogfileArchive {
                 case LAST_KMSG:
                     logFiles = getLastKmesg();
                     break;
-                case ALL:
-                    logFiles = getAllLogFiles();
-                    break;
             }
         } catch (Exception e) {
             HiccupUtil.LOG("error talking to Hiccupd\n" + e.toString());
@@ -107,16 +104,6 @@ public class LogfileArchive {
         } else {
             HiccupUtil.LOG("Empty list received...");
         }
-        return logFiles;
-    }
-
-    private static List<LogFile> getAllLogFiles() {
-        List<LogFile> logFiles = new ArrayList<LogFile>();
-        HiccupdService hiccupd = HiccupdService.getInstance();
-        hiccupd.stopLogging();
-        logFiles = hiccupd.getLogs();
-        hiccupd.cleanLogs();
-        hiccupd.startLogging();
         return logFiles;
     }
 

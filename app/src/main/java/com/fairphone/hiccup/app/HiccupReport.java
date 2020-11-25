@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2016-2018 Fairphone B.V.
+ * Copyright (C) 2016-2020 Fairphone B.V.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -93,7 +93,6 @@ public class HiccupReport {
             case NONE:
                 break;
             case LAST_KMSG:
-            case ALL:
                  logfiles = LogfileArchive.fetchCrashReportLogfiles(ctx,configuration);
                 if (logfiles != null)
                     report.logfilesPath = logfiles.getCrashReportFile().getAbsolutePath();
