@@ -16,8 +16,11 @@
 
 package com.fairphone.hiccup.app;
 
+import android.app.job.JobInfo;
+import android.app.job.JobScheduler;
 import android.content.ClipData;
 import android.content.ClipboardManager;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
@@ -27,6 +30,8 @@ import android.os.UserManager;
 import android.preference.PreferenceManager;
 import android.util.Log;
 import android.widget.Toast;
+
+import androidx.annotation.NonNull;
 
 import com.fairphone.hiccup.HiccupdService;
 
@@ -38,8 +43,6 @@ import java.util.Date;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import androidx.annotation.NonNull;
-
 class HiccupUtil {
     private static final String FILENAME_PROC_CPUINFO = "/proc/cpuinfo";
     private static final String BINARY_GETPROP = "/system/bin/getprop";
@@ -47,6 +50,7 @@ class HiccupUtil {
     private static final String SYSTEM_PROP_FINGERPRINT = "ro.build.fingerprint";
     private static final String SYSTEM_PROP_BASEBAND_VERSION = "gsm.version.baseband";
     private static final String SYSTEM_PROP_FORCE_ENABLE_HICCUP = "ro.fp.hiccup.force_enable";
+    private static final long HEARTBEAT_INTERVAL_MS = 24*60*60*1000;
 
     static void LOG(String msg) {
         Log.i("HICCUP", msg);
@@ -173,8 +177,7 @@ class HiccupUtil {
     }
 
 
-    public static boolean isOwner(Context ctx)
-    {
+    public static boolean isOwner(Context ctx) {
         UserHandle userHandle = android.os.Process.myUserHandle();
         UserManager userManager = (UserManager) ctx.getSystemService(Context.USER_SERVICE);
         if(null != userManager)
@@ -210,5 +213,51 @@ class HiccupUtil {
         if (clipboard == null) return;
         ClipData clip = ClipData.newPlainText(label, text);
         clipboard.setPrimaryClip(clip);
+    }
+
+    public static boolean wasProperlyShutdown(@NonNull Context context) {
+        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(context);
+        return preferences.getBoolean(context.getString(R.string.PREF_KEY_WAS_PROPERLY_SHUTDOWN), true);
+    }
+
+    public static void setWasProperlyShutdown(@NonNull Context context, boolean wasProperlyShutdown) {
+        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(context);
+        SharedPreferences.Editor editor = preferences.edit();
+        editor.putBoolean(context.getString(R.string.PREF_KEY_WAS_PROPERLY_SHUTDOWN), wasProperlyShutdown);
+        editor.apply();
+    }
+
+    public static void checkAndSetHeartbeatTimer(@NonNull Context context) {
+        Date lastHeartbeatDate = HiccupSettings.getLastHeartbeatDate(context);
+        Date now = new Date();
+        if (now.getTime() - lastHeartbeatDate.getTime() > HEARTBEAT_INTERVAL_MS || now.getTime() < lastHeartbeatDate.getTime()) {
+            HiccupReport.createHeartbeatReport(context);
+            HiccupSettings.setLastHeartbeatDate(context, now);
+            lastHeartbeatDate = now;
+        }
+        scheduleHeartbeatTimer(context, lastHeartbeatDate);
+    }
+
+    private static void scheduleHeartbeatTimer(@NonNull Context context, Date lastHeartbeatDate) {
+        long timeTillFutureJob = lastHeartbeatDate.getTime() + HEARTBEAT_INTERVAL_MS - new Date().getTime();
+        ComponentName serviceName = new ComponentName(context.getPackageName(), HiccupService.class.getName());
+        JobInfo jobInfo = new JobInfo.Builder(0, serviceName)
+                .setPeriodic(HEARTBEAT_INTERVAL_MS)
+                .build();
+
+        JobScheduler jobScheduler = (JobScheduler) context.getSystemService(Context.JOB_SCHEDULER_SERVICE);
+        jobScheduler.schedule(jobInfo);
+    }
+
+    public static void detectAndRegisterCrash(@NonNull Context context) {
+        HiccupUtil.LOG("Reboot complete: Checking reboot state.");
+        if (!HiccupUtil.wasProperlyShutdown(context)
+                && HiccupSettings.isCrashReportingEnabled(context)
+                && HiccupUtil.isHiccupdRunning()) {
+            HiccupUtil.LOG("Reboot complete: Crash detected.");
+            HiccupReport.createCrashReport(context);
+        } else {
+            HiccupUtil.LOG("Reboot complete: No Crash detected.");
+        }
     }
 }

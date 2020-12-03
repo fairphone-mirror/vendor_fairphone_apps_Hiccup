@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2016-2018 Fairphone B.V.
+ * Copyright (C) 2016-2020 Fairphone B.V.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -20,25 +20,27 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 
+import androidx.annotation.NonNull;
+
 public class HiccupReceiver extends BroadcastReceiver {
-    public HiccupReceiver() {
-    }
+
+    private static final String ACTION_CONNECTIVITY_CHANGE = "android.net.conn.CONNECTIVITY_CHANGE";
+    private static final String ACTION_SECRET_CODE = "android.provider.Telephony.SECRET_CODE";
+    private static final String ACTION_GENERATE_FAKE_REPORT = "com.fairphone.hiccup.app.action.SIMULATE_CRASH";
 
     @Override
     public void onReceive(Context context, Intent intent) {
-
-        if(!HiccupUtil.isOwner(context)) {
+        HiccupUtil.LOG("ACTION: " + intent.getAction() + " received");
+        if (!HiccupUtil.isOwner(context)) {
             return;
         }
 
-        if (intent.getAction().equals("android.net.conn.CONNECTIVITY_CHANGE")) {
-            Intent pushIntent = new Intent(context, HiccupService.class);
-            pushIntent.setAction(HiccupService.ACTION_CHECK_UPLOAD);
-            context.startService(pushIntent);
+        if (ACTION_CONNECTIVITY_CHANGE.equals(intent.getAction())) {
+            checkUpload(context);
         }
 
-        if (intent.getAction().equals("android.provider.Telephony.SECRET_CODE")) {
-            Intent activityIntent = new Intent(context,HiccupSettings.class);
+        if (ACTION_SECRET_CODE.equals(intent.getAction())) {
+            Intent activityIntent = new Intent(context, HiccupSettings.class);
             activityIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             context.startActivity(activityIntent);
         }
@@ -49,17 +51,30 @@ public class HiccupReceiver extends BroadcastReceiver {
             return;
         }
 
-        if (intent.getAction().equals(Intent.ACTION_BOOT_COMPLETED)) {
-            Intent pushIntent = new Intent(context, HiccupService.class);
-            pushIntent.setAction(HiccupService.ACTION_REBOOT_COMPLETE);
-            context.startService(pushIntent);
+        if (Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())) {
+            handleBootComplete(context);
         }
 
-        if (intent.getAction().equals(Intent.ACTION_SHUTDOWN)) {
-            Intent pushIntent = new Intent(context, HiccupService.class);
-            pushIntent.setAction(HiccupService.ACTION_SHUTDOWN);
-            context.startService(pushIntent);
+        if (Intent.ACTION_SHUTDOWN.equals(intent.getAction())) {
+            handleShutdown(context);
         }
 
+        if (ACTION_GENERATE_FAKE_REPORT.equals(intent.getAction())) {
+            HiccupReport.createFakeCrashReport(context);
+        }
+    }
+
+    private void checkUpload(@NonNull Context context) {
+        HiccupUploader.trigger(context);
+    }
+
+    private void handleBootComplete(@NonNull Context context) {
+        HiccupUtil.detectAndRegisterCrash(context);
+        HiccupUtil.checkAndSetHeartbeatTimer(context);
+        HiccupUtil.setWasProperlyShutdown(context, false);
+    }
+
+    private void handleShutdown(@NonNull Context context) {
+        HiccupUtil.setWasProperlyShutdown(context, true);
     }
 }
