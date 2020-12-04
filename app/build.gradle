@@ -63,6 +63,7 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.1.0'
     implementation 'androidx.annotation:annotation:1.1.0'
     implementation 'androidx.localbroadcastmanager:localbroadcastmanager:1.0.0'
+    implementation "androidx.preference:preference:1.1.1"
     // TODO: Replace local jar files with automatic dependency management
     //       when switching to out-of-tree builds.
     //compile 'org.apache.commons:commons-compress:1.12'

@@ -28,6 +28,7 @@ LOCAL_SRC_FILES := $(call all-java-files-under, src/main/java)
 LOCAL_STATIC_ANDROID_LIBRARIES := \
     androidx.appcompat_appcompat \
     androidx.localbroadcastmanager_localbroadcastmanager \
+    androidx.preference_preference \
 
 LOCAL_JAVA_LIBRARIES := android-common \
     com.fairphone.hiccup \
@@ -39,8 +40,9 @@ LOCAL_STATIC_JAVA_LIBRARIES :=  \
     hcokio \
 
 LOCAL_MANIFEST_FILE = src/main/AndroidManifest.xml
+LOCAL_USE_AAPT2 := false
 LOCAL_AAPT_FLAGS := --auto-add-overlay
-LOCAL_AAPT_FLAGS += --extra-packages android.support.v7.appcompat
+LOCAL_AAPT_FLAGS += --extra-packages android.support.v7.appcompat --extra-packages android.support.compat
 
 LOCAL_RESOURCE_DIR := \
     frameworks/support/v7/appcompat/res \

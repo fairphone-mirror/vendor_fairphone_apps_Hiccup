@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2016-2018 Fairphone B.V.
+ * Copyright (C) 2016-2020 Fairphone B.V.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -16,7 +16,6 @@
 
 package com.fairphone.hiccup.app;
 
-import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.Html;
@@ -26,10 +25,12 @@ import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AppCompatActivity;
+
 import com.android.setupwizardlib.util.WizardManagerHelper;
 import com.android.setupwizardlib.util.ResultCodes;
 
-public class HiccupUserConsentWizardActivity extends Activity implements View.OnClickListener, CompoundButton.OnCheckedChangeListener {
+public class HiccupUserConsentWizardActivity extends AppCompatActivity implements View.OnClickListener, CompoundButton.OnCheckedChangeListener {
 
     static final int REQUEST_CODE = 1;
 
