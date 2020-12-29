@@ -50,7 +50,10 @@ class HiccupUtil {
     private static final String SYSTEM_PROP_FINGERPRINT = "ro.build.fingerprint";
     private static final String SYSTEM_PROP_BASEBAND_VERSION = "gsm.version.baseband";
     private static final String SYSTEM_PROP_FORCE_ENABLE_HICCUP = "ro.fp.hiccup.force_enable";
+    // Send a heartbeat once within 24h (HEARTBEAT_INTERVAL_MS). Try keeping mostly identical
+    // intervals by setting a small HEARTBEAT_FLEX_MS.
     private static final long HEARTBEAT_INTERVAL_MS = 24*60*60*1000;
+    private static final long HEARTBEAT_FLEX_MS = 15*60*1000;
 
     static void LOG(String msg) {
         Log.i("HICCUP", msg);
@@ -228,23 +231,29 @@ class HiccupUtil {
     }
 
     public static void checkAndSetHeartbeatTimer(@NonNull Context context) {
-        Date lastHeartbeatDate = HiccupSettings.getLastHeartbeatDate(context);
-        Date now = new Date();
-        if (now.getTime() - lastHeartbeatDate.getTime() > HEARTBEAT_INTERVAL_MS || now.getTime() < lastHeartbeatDate.getTime()) {
-            HiccupReport.createHeartbeatReport(context);
-            HiccupSettings.setLastHeartbeatDate(context, now);
-            lastHeartbeatDate = now;
-        }
-        scheduleHeartbeatTimer(context, lastHeartbeatDate);
+        // Ensure to create a heartbeat once directly after boot if needed.
+        checkAndCreateHeartbeatReport(context);
+        scheduleHeartbeatTimer(context);
     }
 
-    private static void scheduleHeartbeatTimer(@NonNull Context context, Date lastHeartbeatDate) {
-        long timeTillFutureJob = lastHeartbeatDate.getTime() + HEARTBEAT_INTERVAL_MS - new Date().getTime();
+    public static void checkAndCreateHeartbeatReport(@NonNull Context context) {
+        Date lastHeartbeatDate = HiccupSettings.getLastHeartbeatDate(context);
+        Date now = new Date();
+        if (now.getTime() - lastHeartbeatDate.getTime() > HEARTBEAT_INTERVAL_MS - HEARTBEAT_FLEX_MS
+            || now.getTime() < lastHeartbeatDate.getTime()) {
+            HiccupUtil.LOG("Creating heartbeat");
+            HiccupReport.createHeartbeatReport(context);
+            HiccupSettings.setLastHeartbeatDate(context, now);
+        } else {
+            HiccupUtil.LOG("Skipping heartbeat, not due yet.");
+        }
+    }
+
+    private static void scheduleHeartbeatTimer(@NonNull Context context) {
         ComponentName serviceName = new ComponentName(context.getPackageName(), HiccupService.class.getName());
         JobInfo jobInfo = new JobInfo.Builder(0, serviceName)
-                .setPeriodic(HEARTBEAT_INTERVAL_MS)
+                .setPeriodic(HEARTBEAT_INTERVAL_MS, HEARTBEAT_FLEX_MS)
                 .build();
-
         JobScheduler jobScheduler = (JobScheduler) context.getSystemService(Context.JOB_SCHEDULER_SERVICE);
         jobScheduler.schedule(jobInfo);
     }
