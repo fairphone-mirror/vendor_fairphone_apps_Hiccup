@@ -26,7 +26,7 @@ public class HiccupService extends JobService {
         if (!HiccupSettings.isCrashReportingEnabled(this)) {
             return false;
         }
-        HiccupUtil.checkAndSetHeartbeatTimer(this);
+        HiccupUtil.checkAndCreateHeartbeatReport(this);
         return true;
     }
 
