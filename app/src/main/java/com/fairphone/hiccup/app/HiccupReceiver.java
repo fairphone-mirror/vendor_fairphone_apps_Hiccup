@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2016-2020 Fairphone B.V.
+ * Copyright (C) 2016-2021 Fairphone B.V.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -55,10 +55,6 @@ public class HiccupReceiver extends BroadcastReceiver {
             handleBootComplete(context);
         }
 
-        if (Intent.ACTION_SHUTDOWN.equals(intent.getAction())) {
-            handleShutdown(context);
-        }
-
         if (ACTION_GENERATE_FAKE_REPORT.equals(intent.getAction())) {
             HiccupReport.createFakeCrashReport(context);
         }
@@ -71,10 +67,5 @@ public class HiccupReceiver extends BroadcastReceiver {
     private void handleBootComplete(@NonNull Context context) {
         HiccupUtil.detectAndRegisterCrash(context);
         HiccupUtil.checkAndSetHeartbeatTimer(context);
-        HiccupUtil.setWasProperlyShutdown(context, false);
-    }
-
-    private void handleShutdown(@NonNull Context context) {
-        HiccupUtil.setWasProperlyShutdown(context, true);
     }
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2016-2020 Fairphone B.V.
+ * Copyright (C) 2016-2021 Fairphone B.V.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -50,6 +50,7 @@ class HiccupUtil {
     private static final String SYSTEM_PROP_FINGERPRINT = "ro.build.fingerprint";
     private static final String SYSTEM_PROP_BASEBAND_VERSION = "gsm.version.baseband";
     private static final String SYSTEM_PROP_FORCE_ENABLE_HICCUP = "ro.fp.hiccup.force_enable";
+    private static final String SYSTEM_PROP_SHUTDOWN_CLEAN = "runtime.last_shutdown_was_clean";
     // Send a heartbeat once within 24h (HEARTBEAT_INTERVAL_MS). Try keeping mostly identical
     // intervals by setting a small HEARTBEAT_FLEX_MS.
     private static final long HEARTBEAT_INTERVAL_MS = 24*60*60*1000;
@@ -218,16 +219,8 @@ class HiccupUtil {
         clipboard.setPrimaryClip(clip);
     }
 
-    public static boolean wasProperlyShutdown(@NonNull Context context) {
-        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(context);
-        return preferences.getBoolean(context.getString(R.string.PREF_KEY_WAS_PROPERLY_SHUTDOWN), true);
-    }
-
-    public static void setWasProperlyShutdown(@NonNull Context context, boolean wasProperlyShutdown) {
-        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(context);
-        SharedPreferences.Editor editor = preferences.edit();
-        editor.putBoolean(context.getString(R.string.PREF_KEY_WAS_PROPERLY_SHUTDOWN), wasProperlyShutdown);
-        editor.apply();
+    public static boolean wasProperlyShutdown() {
+        return "1".equals(HiccupUtil.getSystemProperty(SYSTEM_PROP_SHUTDOWN_CLEAN));
     }
 
     public static void checkAndSetHeartbeatTimer(@NonNull Context context) {
@@ -260,9 +253,14 @@ class HiccupUtil {
 
     public static void detectAndRegisterCrash(@NonNull Context context) {
         HiccupUtil.LOG("Reboot complete: Checking reboot state.");
-        if (!HiccupUtil.wasProperlyShutdown(context)
-                && HiccupSettings.isCrashReportingEnabled(context)
-                && HiccupUtil.isHiccupdRunning()) {
+        boolean wasProperlyShutdown = HiccupUtil.wasProperlyShutdown();
+        boolean isCrashReportingEnabled = HiccupSettings.isCrashReportingEnabled(context);
+        boolean isHiccupdRunning = HiccupUtil.isHiccupdRunning();
+        HiccupUtil.LOG(
+                "wasProperlyShutdown: " + wasProperlyShutdown + ", " +
+                "isCrashReportingEnabled: " + isCrashReportingEnabled + ", " +
+                "isHiccupdRunning: " + isHiccupdRunning);
+        if (!wasProperlyShutdown && isCrashReportingEnabled && isHiccupdRunning) {
             HiccupUtil.LOG("Reboot complete: Crash detected.");
             HiccupReport.createCrashReport(context);
         } else {
