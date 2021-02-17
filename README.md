@@ -2,6 +2,11 @@
 
 ## Development
 
+A simulated crash can be triggered via adb:
+```
+adb shell am broadcast -a com.fairphone.hiccup.app.action.SIMULATE_CRASH com.fairphone.hiccup.app/.HiccupReceiver
+```
+
 ### Tests
 
 To run the unit tests:
