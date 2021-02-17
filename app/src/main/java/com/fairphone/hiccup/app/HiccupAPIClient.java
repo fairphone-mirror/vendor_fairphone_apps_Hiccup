@@ -192,11 +192,12 @@ public class HiccupAPIClient
             }
             requestBuilder.post(RequestBody.create(MediaType.parse("application/json"),
                     requestData.toString()));
-            Response response = client.newCall(requestBuilder.build()).execute();
-            if (!response.isSuccessful()) {
-                throw new HiccupServerCommunicationException();
+            try (Response response = client.newCall(requestBuilder.build()).execute()) {
+                if (!response.isSuccessful()) {
+                    throw new HiccupServerCommunicationException();
+                }
+                return new JSONObject(response.body().string());
             }
-            return new JSONObject(response.body().string());
         } catch(IOException | JSONException e) {
             throw new HiccupServerCommunicationException();
         }
@@ -229,9 +230,10 @@ public class HiccupAPIClient
                             + "/logfile_put/logfile_archive.zip/"));
             requestBuilder.addHeader("Authorization", "Token " + mToken);
             requestBuilder.post(multipartBodyBuilder.build());
-            Response response = client.newCall(requestBuilder.build()).execute();
-            if (response.isSuccessful()) {
-                return;
+            try (Response response = client.newCall(requestBuilder.build()).execute()) {
+                if (response.isSuccessful()) {
+                    return;
+                }
             }
         } catch (MalformedURLException e) {
             e.printStackTrace();
