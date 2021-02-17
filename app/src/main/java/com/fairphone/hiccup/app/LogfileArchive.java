@@ -148,6 +148,7 @@ public class LogfileArchive {
             zipOutputStream.write(data, 0, count);
         }
         inputStream.close();
+        logFile.close();
     }
 
     static private String getCrashReportName(Date date) {
