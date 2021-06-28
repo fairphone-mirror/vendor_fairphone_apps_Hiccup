@@ -19,13 +19,13 @@ package com.fairphone.hiccup.app;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.net.ConnectivityManager;
+import android.provider.Telephony;
 
 import androidx.annotation.NonNull;
 
 public class HiccupReceiver extends BroadcastReceiver {
 
-    private static final String ACTION_CONNECTIVITY_CHANGE = "android.net.conn.CONNECTIVITY_CHANGE";
-    private static final String ACTION_SECRET_CODE = "android.provider.Telephony.SECRET_CODE";
     private static final String ACTION_GENERATE_FAKE_REPORT = "com.fairphone.hiccup.app.action.SIMULATE_CRASH";
 
     @Override
@@ -35,11 +35,11 @@ public class HiccupReceiver extends BroadcastReceiver {
             return;
         }
 
-        if (ACTION_CONNECTIVITY_CHANGE.equals(intent.getAction())) {
+        if (ConnectivityManager.CONNECTIVITY_ACTION.equals(intent.getAction())) {
             checkUpload(context);
         }
 
-        if (ACTION_SECRET_CODE.equals(intent.getAction())) {
+        if (Telephony.Sms.Intents.SECRET_CODE_ACTION.equals(intent.getAction())) {
             Intent activityIntent = new Intent(context, HiccupSettings.class);
             activityIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             context.startActivity(activityIntent);
