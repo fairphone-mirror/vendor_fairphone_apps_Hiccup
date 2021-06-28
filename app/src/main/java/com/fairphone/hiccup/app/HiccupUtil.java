@@ -22,9 +22,11 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.ComponentName;
 import android.content.Context;
+import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.net.ConnectivityManager;
 import android.os.UserHandle;
 import android.os.UserManager;
 import android.preference.PreferenceManager;
@@ -227,6 +229,12 @@ class HiccupUtil {
         // Ensure to create a heartbeat once directly after boot if needed.
         checkAndCreateHeartbeatReport(context);
         scheduleHeartbeatTimer(context);
+    }
+
+    public static void registerNetworkChangeReceiver(@NonNull Context context) {
+        HiccupReceiver receiver = new HiccupReceiver();
+        IntentFilter filter = new IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION);
+        context.registerReceiver(receiver, filter);
     }
 
     public static void checkAndCreateHeartbeatReport(@NonNull Context context) {
