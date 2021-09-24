@@ -40,12 +40,9 @@ LOCAL_STATIC_JAVA_LIBRARIES :=  \
     hcokio \
 
 LOCAL_MANIFEST_FILE = src/main/AndroidManifest.xml
-LOCAL_USE_AAPT2 := false
-LOCAL_AAPT_FLAGS := --auto-add-overlay
-LOCAL_AAPT_FLAGS += --extra-packages android.support.v7.appcompat --extra-packages android.support.compat
+LOCAL_USE_AAPT2 := true
 
 LOCAL_RESOURCE_DIR := \
-    frameworks/support/v7/appcompat/res \
     $(LOCAL_PATH)/src/main/res
 
 # Build against SetupWizard module
