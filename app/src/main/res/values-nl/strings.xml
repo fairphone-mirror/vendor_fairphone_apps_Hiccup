@@ -20,7 +20,8 @@
     <string name="upload_crashreport_notification_title">Fairphone Hiccup</string>
     <string name="upload_error_notification_title">Fairphone Hiccup</string>
     <string name="uuid_copied_to_clipboard">UUID naar klembord gekopiëerd</string>
-    <string name="wizard_consent_question"><![CDATA[<p>Door het automatisch sturen van diagnostische data naar Fairphone, help je ons software team met het verbeteren van de Fairphone 2. Er worden geen persoonlijke gegevens verstuurd. Voor meer informatie kijk op <b>fairphone.com/stability-reporting</b>.</p><p>Je kunt deze optie altijd wijzigen in Instellingen -&gt; Onderhoud -&gt; Hiccup Stabiliteit Rapportage.</p>]]></string>
+    <string name="wizard_consent_hint">Je kunt deze optie altijd wijzigen in Instellingen -&gt; Onderhoud -&gt; Hiccup Stabiliteit Rapportage.</string>
+    <string name="wizard_consent_question"><![CDATA[Door het automatisch sturen van diagnostische data naar Fairphone, help je ons software team met het verbeteren van de Fairphone 2. Er worden geen persoonlijke gegevens verstuurd. Voor meer informatie kijk op <b>fairphone.com/stability-reporting</b>.]]></string>
     <string name="wizard_greeting">Help ons om jouw Fairphone ervaring te verbeteren</string>
     <string name="wizard_header">Help ons om jouw Fairphone ervaring te verbeteren</string>
     <string name="yes_i_would_like_to_help">Ja, ik wil helpen</string>
