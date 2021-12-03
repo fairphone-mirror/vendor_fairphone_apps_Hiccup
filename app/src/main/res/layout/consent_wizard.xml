@@ -4,8 +4,8 @@
     android:id="@+id/user_consent_wizard"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="com.fairphone.app.com.fairphone.hiccup.app.HiccupUserConsentWizardActivity"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    tools:context="com.fairphone.hiccup.app.HiccupUserConsentWizardActivity">
 
     <include layout="@layout/header_wizard" />
 
@@ -31,34 +31,34 @@
             style="@style/TextRegular14BlueDark"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/wizard_consent_question"
             android:layout_alignParentTop="true"
             android:layout_marginLeft="5dp"
             android:layout_marginRight="5dp"
-            android:lineSpacingExtra="4sp" />
+            android:lineSpacingExtra="4sp"
+            android:text="@string/wizard_consent_question" />
 
         <TextView
             android:id="@+id/instructions_note"
             style="@style/TextRegular14BlueDark"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/wizard_consent_hint"
             android:layout_below="@id/instructions"
-            android:layout_marginTop="25sp"
             android:layout_marginLeft="5dp"
+            android:layout_marginTop="25sp"
             android:layout_marginRight="5dp"
-            android:lineSpacingExtra="4sp" />
+            android:lineSpacingExtra="4sp"
+            android:text="@string/wizard_consent_hint" />
 
         <CheckBox
+            android:id="@+id/iWantToHelpcheckBox"
             style="@style/TextRegular14BlueDark"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:id="@+id/iWantToHelpcheckBox"
-            android:checked="true"
-            android:text="@string/yes_i_would_like_to_help"
             android:layout_below="@+id/instructions_note"
             android:layout_alignStart="@+id/instructions"
-            android:layout_marginTop="25sp" />
+            android:layout_marginTop="25sp"
+            android:checked="true"
+            android:text="@string/yes_i_would_like_to_help" />
 
     </RelativeLayout>
 
